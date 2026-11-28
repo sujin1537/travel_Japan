@@ -406,7 +406,7 @@ footer a{color:var(--muted)}
         <li><span class="t">09:00쯤</span><div><b>하카타 → 유후인 · 특급 유후 (유후인노모리)</b><span>약 2시간 10분, 지정석. 큰 캐리어는 하카타 호텔에 맡기고(12/9에 다시 묵어요) 기내용 가방만</span><br><button class="pl" data-p="yufust">유후인역</button></div></li>
         <li><span class="t">11:30</span><div><b>점심 · 우동 또는 장어덮밥</b><span>코하루 우동은 점심만(11:00~14:30), 줄 생길 수 있어요</span><br><button class="pl" data-p="koharu">코하루 우동</button><button class="pl" data-p="shin">유후마부시 신</button></div></li>
         <li><span class="t">13:00</span><div><b>유노쓰보 거리 → 긴린코 호수</b><span>역에서 호수까지 약 1.5km 한 줄. 롤케이크, 고로케, 푸딩 하나씩. 호수 옆 카페에서 쉬기(라뤼슈는 수요일 휴무라 화요일 OK)</span><br><button class="pl" data-p="yunotsubo">유노쓰보 거리</button><button class="pl" data-p="bspeak">B-speak</button><button class="pl" data-p="kinsho">금상 고로케</button><button class="pl" data-p="kinrin">긴린코</button><button class="pl" data-p="laruche">라뤼슈</button><button class="pl" data-p="tenjo">텐조사지키</button></div></li>
-        <li><span class="t">15:00</span><div><b>료칸 체크인 · 온천</b><span>유카타로 갈아입고 노천탕. 송영이 있으면 역에서 불러요</span></div></li>
+        <li><span class="t">15:00</span><div><b>바이엔 체크인 · 온천</b><span>긴린코에서 걸어서 15분쯤. <b>저녁 포함이라 19시 전에 꼭 체크인.</b> 전세 노천탕(무료 2곳)은 미리 예약. 숙박세 1인 ¥250은 현장에서 카드로</span></div></li>
         <li><span class="t">18:00</span><div><b>가이세키 저녁 → 일찍 자기</b><span>다음 날 아침 벳푸로 가요</span></div></li>
       </ul></div></article>
 
@@ -1016,6 +1016,7 @@ fetch('https://open.er-api.com/v6/latest/JPY').then(r=>r.json()).then(j=>{if(j&&
 const R1=(()=>{const Y=y=>Math.round(y*YEN);
   // [이름, 식사, 메모, WON, 라쿠텐, 쟈란, 부킹, 링크, R키]
   return [
+  ['⭐ 바이엔 본관 (예약 예정)','2식','본관 화양실 36㎡ · 싱글침대 2 + 이불 3 · 욕실 공용(방엔 비데 화장실) · 전세 노천탕 2곳 무료(예약제) · 부킹 8.7 (625)',393025,Y(70180),Y(70180),504458,'https://wontravel.tourvis.com/hotel/detail/20140?type=HOTEL&division=hotel&id=20140&guests=2&in=2026-12-08&out=2026-12-09&nationCode=JP&pageType=quickSearch',''],
   ['KOU 미야비노사토','2식','객실 4개 · 전세 가족탕 3곳 · 역 걸어서 12분 · 쟈란 4.8 (276)',null,null,Y(29260),null,'https://www.jalan.net/yad390265/','kou'],
   ['유후인 클럽','2식','역 5분 · 40㎡ 침대 트윈 · 쟈란 4.2',null,Y(34000),Y(32400),null,'https://www.jalan.net/yad308342/','yufuclub'],
   ['벳소 시키사이','2식','언덕 위 · 역 걸어서 22분(셔틀) · 부킹 8.0 (565) · 시설이 낡았다는 후기',178974,Y(35600),Y(36600),334612,'https://wontravel.tourvis.com/hotel/detail/30816',''],
