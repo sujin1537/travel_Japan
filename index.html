@@ -523,7 +523,7 @@ footer a{color:var(--muted)}
       <li><b>연박</b> · 같은 료칸에 2박이면 짐 풀고 푹 쉬어요. 둘째 날 가이세키 메뉴를 바꿔주는 곳이 많아요</li>
     </ul></div>
 
-    <div class="rgn"><h3>유후인 료칸 · 12/8(화) 1박</h3><small>2인 1실<br>저녁 포함</small></div>
+    <div class="rgn"><h3>유후인 료칸 · 12/8(화) 1박 · ✅ 예약 완료</h3><small>2인 1실<br>저녁 포함</small></div>
     <p class="note" style="margin-top:0">유후인 바이엔 가든 리조트 본관 화양실(36㎡, 싱글침대 2 + 이불 3). 저녁 가이세키 + 아침 포함. 욕실은 공용이고 전세 노천탕 2곳은 무료(체크인 때 예약). <b>저녁 먹으려면 19시 전 체크인.</b></p>
     <div class="tw"><table class="fwt sct"><thead><tr><th>료칸</th><th class="r">1박 2인</th><th>어디서</th></tr></thead><tbody id="r1Stay"></tbody></table></div>
     <button class="morelink" data-go2="scmp">🏷️ 사이트별 가격 보기</button>
@@ -721,7 +721,7 @@ footer a{color:var(--muted)}
     <ul class="check" id="check">
       <li><label><input type="checkbox" data-k="course"><span><b>코스 정하기</b><small>엄마랑 상의</small></span></label></li>
       <li><label><input type="checkbox" data-k="air"><span><b>항공권 예약 (2명)</b><small>우리카드 앱 → WON트래블 항공 · 에어서울 왕복 RS457 12/6 14:25 + RS434 12/10 10:00 · <b>할인석</b>(15kg 짐 포함) · 우리카드 특가 1인 ₩268,200 · 남은 좌석 2석</small></span></label></li>
-      <li><label><input type="checkbox" data-k="ryokan"><span><b>숙소 예약 (WON트래블, 11/30까지)</b><small>① 바이엔 12/8 본관 JAPANESE WESTERN, TWIN BEDS, 3 FUTON BEDS, MAIN BUILDING 조/석식 (내 계정) · ② 하카타 그린 호텔 1호관 12/6~8 2박 트윈 (내 계정) · ③ 하카타 그린 호텔 1호관 12/9 1박 트윈 (엄마 계정, 쿠폰 먼저 받기) · 예약 후 호텔에 캐리어 보관 부탁</small></span></label></li>
+      <li><label><input type="checkbox" data-k="ryokan"><span><b>숙소 예약 (WON트래블, 11/30까지)</b><small>✅ ① 바이엔 12/8 본관 (예약 완료) ·  JAPANESE WESTERN, TWIN BEDS, 3 FUTON BEDS, MAIN BUILDING 조/석식 (내 계정) · ② 하카타 그린 호텔 1호관 12/6~8 2박 트윈 (내 계정) · ③ 하카타 그린 호텔 1호관 12/9 1박 트윈 (엄마 계정, 쿠폰 먼저 받기) · 예약 후 호텔에 캐리어 보관 부탁</small></span></label></li>
       <li><label><input type="checkbox" data-k="bus"><span><b>특급 지정석</b><small>12/8 하카타 → 유후인 특급 유후 (09:00쯤) · 12/9 벳푸 → 하카타 특급 소닉 (13:30쯤). JR큐슈 인터넷 예약에서, 시간은 예약할 때 확인</small></span></label></li>
       <li><label><input type="checkbox" data-k="vjw"><span><b>Visit Japan Web 등록 (2명)</b></span></label></li>
       <li><label><input type="checkbox" data-k="esim"><span><b>eSIM · 트래블카드 · 엔화 현금</b><small>시골 가게·공중탕은 현금만 받는 곳도 있어요</small></span></label></li>
@@ -1027,7 +1027,7 @@ fetch('https://open.er-api.com/v6/latest/JPY').then(r=>r.json()).then(j=>{if(j&&
 const R1=(()=>{const Y=y=>Math.round(y*YEN);
   // [이름, 식사, 메모, WON, 라쿠텐, 쟈란, 부킹, 링크, R키]
   return [
-  ['바이엔 가든 리조트 · 본관','2식','본관 화양실 36㎡ · 싱글침대 2 + 이불 3 · 욕실 공용(방엔 비데 화장실) · 전세 노천탕 2곳 무료(예약제) · 부킹 8.7 (625)',389149,Y(70180),Y(70180),504458,'https://wontravel.tourvis.com/hotel/detail/20140?type=HOTEL&division=hotel&id=20140&guests=2&in=2026-12-08&out=2026-12-09&nationCode=JP&pageType=quickSearch',''],
+  ['✅ 바이엔 가든 리조트 · 본관 (예약 완료)','2식','본관 화양실 36㎡ · 싱글침대 2 + 이불 3 · 욕실 공용(방엔 비데 화장실) · 전세 노천탕 2곳 무료(예약제) · 부킹 8.7 (625)',389149,Y(70180),Y(70180),504458,'https://wontravel.tourvis.com/hotel/detail/20140?type=HOTEL&division=hotel&id=20140&guests=2&in=2026-12-08&out=2026-12-09&nationCode=JP&pageType=quickSearch',''],
   ].map(r=>{const v=r.slice(3,7);const lo=Math.min(...v.filter(x=>x!=null));const si=['WON트래블','라쿠텐','쟈란','부킹닷컴'][v.indexOf(lo)];return {r,v,lo,si}}).sort((a,b)=>a.lo-b.lo)})();
 (function(){
   const Y=y=>Math.round(y*YEN);const W=v=>v==null?'<span class="eq">–</span>':'₩'+v.toLocaleString('ko-KR');
