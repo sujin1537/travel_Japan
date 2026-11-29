@@ -337,6 +337,55 @@ footer a{color:var(--muted)}
 .ytp .pl0{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:13px;font-weight:700;padding:4px 9px;border-radius:999px}
 .ytf{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;display:block}
 .ytm b{display:block;font-size:13px;line-height:1.35}.ytm small{display:block;font-size:12px;opacity:.75;margin-top:2px}.ytm a{display:inline-block;margin-top:4px;font-size:12px;color:#b3261e}
+/* 지출 */
+.xs-top{background:var(--black);color:#fff;border-radius:20px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+.xs-top .sub{font-size:12.5px;opacity:.72;font-weight:600}
+.xs-top .big{font:900 32px/1.15 var(--f);letter-spacing:-.03em;margin:4px 0 2px}
+.xs-top .row2{display:flex;gap:18px;margin-top:12px;font-size:13px}
+.xs-top .row2 b{display:block;font-size:16px}
+.xs-bar{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:14px 0 8px;background:rgba(255,255,255,.12)}
+.xs-bar i{display:block;height:100%}
+.xs-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
+.xs-leg span{display:inline-flex;align-items:center;gap:5px;opacity:.9}
+.xs-leg i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.xs-seg{display:flex;gap:6px;margin:16px 0 10px;overflow-x:auto;scrollbar-width:none}
+.xs-seg button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:700 13px var(--f);color:var(--ink);cursor:pointer}
+.xs-seg button.on{background:var(--soft-ink);border-color:var(--soft-ink);color:#fff}
+.xs-seg button.add{background:var(--accent);border-color:var(--accent);color:#fff}
+.xs-day{display:flex;justify-content:space-between;align-items:baseline;margin:18px 4px 6px}
+.xs-day h4{margin:0;font-size:15px}
+.xs-day small{color:var(--muted);font-size:12.5px;font-weight:700}
+.xs-list{background:var(--paper);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.xs-it{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer}
+.xs-it:first-child{border-top:0}
+.xs-ic{flex:0 0 36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.xs-t{flex:1;min-width:0}
+.xs-t b{display:block;font-size:14.5px;line-height:1.35}
+.xs-t small{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:2px}
+.xs-a{text-align:right;white-space:nowrap}
+.xs-a b{display:block;font-size:15px}
+.xs-a small{color:var(--muted);font-size:11.5px}
+.xs-more{display:none;padding:0 14px 12px 61px;font-size:12.5px;color:var(--muted)}
+.xs-more.on{display:block}
+.xs-more a{color:var(--soft-ink);font-weight:700}
+.xs-more button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font:700 12px var(--f);margin:6px 6px 0 0;cursor:pointer}
+.xs-cat{display:grid;gap:8px}
+.xs-cr{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;background:var(--paper);border-radius:14px;padding:11px 13px;box-shadow:var(--shadow)}
+.xs-cr .bg{height:6px;border-radius:9px;background:var(--soft);margin-top:5px;overflow:hidden}
+.xs-cr .bg i{display:block;height:100%}
+.xs-form{background:var(--paper);border-radius:18px;padding:16px;box-shadow:var(--shadow);display:grid;gap:12px}
+.xs-form label{font-size:12.5px;font-weight:800;color:var(--muted);display:block;margin-bottom:5px}
+.xs-form input,.xs-form select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font:600 15px var(--f);color:var(--ink);background:#fff}
+.xs-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xs-amt{display:flex;gap:6px}.xs-amt select{width:84px;flex:0 0 84px}
+.xs-chips{display:flex;flex-wrap:wrap;gap:6px}
+.xs-chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font:700 13px var(--f);cursor:pointer;color:var(--ink)}
+.xs-chips button.on{background:var(--black);color:#fff;border-color:var(--black)}
+.xs-save{border:0;background:var(--accent);color:#fff;border-radius:13px;padding:13px;font:800 16px var(--f);cursor:pointer}
+.xs-st{font-size:12px;color:var(--muted);margin:8px 4px}
+.xs-st.ok{color:var(--good)}
+#v-cost [hidden]{display:none!important}
+@media (max-width:420px){.xs-2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -359,6 +408,7 @@ footer a{color:var(--muted)}
 
   <nav><div class="chips" id="chips">
     <button data-v="kyushu" class="on">📅 일정</button>
+    <button data-v="cost">💴 지출</button>
     <button data-v="stay">🏨 숙소</button>
     <button data-v="move">🚆 교통</button>
     <button data-v="food">🍣 먹거리</button>
@@ -713,6 +763,40 @@ footer a{color:var(--muted)}
       <div class="plw"></div>
     </div>
     <p class="note">면세 제도 출처: 일본 관광청 「免税制度の見直し」, nippon.com (2026-11 조회).</p>
+  </section>
+
+  <section class="view" id="v-cost">
+    <h2>💴 지출</h2>
+    <p class="lead">엄마랑 여행에서 어디에 뭘 썼는지 날짜별로 모아 둬요. 나눠 낼 계산은 없고 기록만 해요.</p>
+    <div class="xs-top" id="xsTop"></div>
+    <div class="xs-seg" id="xsSeg" role="tablist" aria-label="지출 보기">
+      <button data-x="list" class="on">날짜별</button>
+      <button data-x="cat">분류별</button>
+      <button data-x="add" class="add">＋ 추가</button>
+    </div>
+    <div id="xsPane-list"><div class="xs-chips" id="xsFilter" style="margin:0 2px 4px"></div><div id="xsList"></div></div>
+    <div id="xsPane-cat" hidden><div class="xs-cat" id="xsCat"></div></div>
+    <div id="xsPane-add" hidden>
+      <form class="xs-form" id="xsForm" autocomplete="off">
+        <div><label for="xsTitle">무엇</label><input id="xsTitle" required placeholder="예: 이치란 라멘 2인, 유후인노모리 특급권"></div>
+        <div class="xs-2">
+          <div><label for="xsPlace">어디서</label><input id="xsPlace" placeholder="예: 하카타역, 캐널시티"></div>
+          <div><label for="xsDate">날짜</label><input id="xsDate" type="date" min="2026-11-01" max="2026-12-31"></div>
+        </div>
+        <div><label>분류</label><div class="xs-chips" id="xsCatPick"></div></div>
+        <div class="xs-2">
+          <div><label for="xsAmt">금액</label><div class="xs-amt"><input id="xsAmt" inputmode="decimal" required placeholder="0"><select id="xsCur"><option value="JPY">엔</option><option value="KRW">원</option></select></div></div>
+          <div><label for="xsKrw">원화 <small id="xsRateTxt"></small></label><input id="xsKrw" inputmode="numeric" placeholder="자동 계산 · 카드 청구액으로 고쳐도 돼요"></div>
+        </div>
+        <div><label>결제</label><div class="xs-chips" id="xsPayPick"></div></div>
+        <div><label>누가 냈나</label><div class="xs-chips" id="xsAcctPick"></div></div>
+        <div><label for="xsMemo">메모</label><input id="xsMemo" placeholder="예: 엄마가 좋아하심, 면세"></div>
+        <div id="xsFileRow"><label for="xsFile">영수증 사진</label><input id="xsFile" type="file" accept="image/*,application/pdf"></div>
+        <button type="submit" class="xs-save" id="xsSave">저장</button>
+        <button type="button" class="morelink" id="xsCancel" hidden>수정 취소</button>
+      </form>
+      <p class="xs-st" id="xsSt"></p>
+    </div>
   </section>
 
   <section class="view" id="v-prep">
@@ -1163,6 +1247,106 @@ fetch('won-flights.json?'+Date.now()).then(r=>r.json()).then(d=>{
 
 // 체크리스트
 (function(){const K='mom-onsen';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}QA('#check input').forEach(i=>{i.checked=!!st[i.dataset.k];i.addEventListener('change',()=>{st[i.dataset.k]=i.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}})})})();
+</script>
+<script>
+// 💴 지출 기록 · Apps Script 연결 전엔 이 휴대폰에만 저장
+(()=>{
+const EXP_URL=''; // apps-script/expenses.gs 배포 후 웹 앱 URL을 넣으면 여러 기기에서 같이 봐요
+const LS='jp-exp-v1';
+const Q=s=>document.querySelector(s),QA=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>'₩'+Math.round(n).toLocaleString('ko-KR');
+const yen=n=>'¥'+Math.round(n).toLocaleString('ko-KR');
+const rate=()=>{try{return typeof RATE==='number'&&RATE>0?RATE:8.44}catch(e){return 8.44}};
+const CAT={fly:['✈️','항공','#2c3a63'],stay:['🏨','숙소','#c8553d'],move:['🚆','교통','#2f7d55'],food:['🍜','식비','#e09a2b'],cafe:['☕','카페·간식','#c98b5a'],shop:['🛍️','쇼핑','#8a5cc2'],see:['⛩️','입장·체험','#3a8fb7'],etc:['🧾','기타','#9aa1ad']};
+const PAY=['카드','현금','트래블카드','교통카드','포인트'];
+const ACCT=['나','엄마'];
+const DAYS={'2026-12-06':'1일차 · 하카타 도착','2026-12-07':'2일차 · 다자이후·텐진','2026-12-08':'3일차 · 유후인','2026-12-09':'4일차 · 벳푸·캐널시티','2026-12-10':'5일차 · 귀국'};
+const SEED=[
+ {id:'s-fly-mom',date:'2026-11-29',title:'에어서울 왕복 항공권 (엄마)',place:'우리 WON트래블',cat:'fly',amount:317600,cur:'KRW',krw:277600,pay:'카드',acct:'엄마',memo:'RS457 12/6 14:25 인천→후쿠오카 · RS434 12/10 10:00 후쿠오카→인천 · 위탁 15kg 포함 · 정가 ₩317,600에서 쿠폰 4만원'},
+ {id:'s-fly-me',date:'2026-11-29',title:'에어서울 왕복 항공권 (나)',place:'우리 WON트래블',cat:'fly',amount:336600,cur:'KRW',krw:296600,pay:'카드',acct:'나',memo:'같은 편 · 위탁 15kg 포함 · 정가 ₩336,600에서 쿠폰 4만원'},
+ {id:'s-green2',date:'2026-11-29',title:'하카타 그린 호텔 1호관 12/6~8 2박',place:'우리 WON트래블',cat:'stay',amount:381136,cur:'KRW',krw:303967,pay:'카드',acct:'엄마',memo:'Superior Twin Non Smoking (2Nights Plan/Room Only) · 기본 5% + 해외 10% + 2만원 쿠폰 · 환불불가 · 숙박세 1인 1박 ¥200 현지 결제'},
+ {id:'s-baien',date:'2026-11-29',title:'유후인 바이엔 가든 리조트 12/8 1박 (조·석식)',place:'우리 WON트래블',cat:'stay',amount:545531,cur:'KRW',krw:389149,pay:'카드+포인트',acct:'나',memo:'본관 JAPANESE WESTERN, TWIN BEDS, 3 FUTON BEDS · 연말 20% + 2만원 쿠폰 · 카드 ₩168,514 + 꿀머니 ₩220,635 · 입욕세 약 ¥500 현지 결제'},
+ {id:'s-green1',date:'2026-11-29',title:'하카타 그린 호텔 1호관 12/9 1박',place:'우리 WON트래블',cat:'stay',amount:231956,cur:'KRW',krw:187164,pay:'카드',acct:'나',memo:'Superior Twin Non Smoking (Room Only) · 기본 5% + 해외 10% + 1만원 쿠폰 · 환불불가'}
+].map(x=>({...x,_seed:1}));
+let mine=[];try{mine=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){}
+let remote=null,filter='all',editId=null;
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(mine))}catch(e){}};
+const items=()=>SEED.concat(remote||mine);
+const K=x=>Number(x.krw)||0;
+const dayLabel=d=>d<'2026-12-06'?'출발 전 예약':(DAYS[d]||d.slice(5).replace('-','/'));
+const dshort=d=>{const t=new Date(d+'T00:00:00');return (t.getMonth()+1)+'/'+t.getDate()+'('+'일월화수목금토'[t.getDay()]+')'};
+
+function top(){
+  const A=items(),tot=A.reduce((s,x)=>s+K(x),0),pre=A.filter(x=>x.date<'2026-12-06').reduce((s,x)=>s+K(x),0);
+  const by={};A.forEach(x=>{by[x.cat]=(by[x.cat]||0)+K(x)});
+  const ks=Object.keys(CAT).filter(k=>by[k]);
+  Q('#xsTop').innerHTML='<div class="sub">지금까지 쓴 돈 · '+A.length+'건</div><div class="big">'+won(tot)+'</div>'+
+   '<div class="row2"><div><span class="sub">1인으로 치면</span><b>'+won(tot/2)+'</b></div><div><span class="sub">출발 전 예약</span><b>'+won(pre)+'</b></div><div><span class="sub">여행 중</span><b>'+won(tot-pre)+'</b></div></div>'+
+   '<div class="xs-bar">'+ks.map(k=>'<i style="width:'+(by[k]/tot*100)+'%;background:'+CAT[k][2]+'"></i>').join('')+'</div>'+
+   '<div class="xs-leg">'+ks.map(k=>'<span><i style="background:'+CAT[k][2]+'"></i>'+CAT[k][1]+' '+Math.round(by[k]/tot*100)+'%</span>').join('')+'</div>';
+}
+function row(x){
+  const c=CAT[x.cat]||CAT.etc,sub=[x.place,x.pay,x.acct==='엄마'?'엄마 계정':x.acct==='나'?'내 계정':''].filter(Boolean).join(' · ');
+  const orig=x.cur==='JPY'?yen(x.amount):(Number(x.amount)>K(x)?'정가 '+won(x.amount):'');
+  return '<div class="xs-it" data-id="'+esc(x.id)+'"><div class="xs-ic" style="background:'+c[2]+'1f">'+c[0]+'</div><div class="xs-t"><b>'+esc(x.title)+'</b><small>'+esc(sub)+'</small></div><div class="xs-a"><b>'+won(K(x))+'</b><small>'+orig+'</small></div></div>'+
+   '<div class="xs-more" data-more="'+esc(x.id)+'">'+(x.memo?esc(x.memo):'메모 없음')+(x.receiptView||x.receipt?' · <a href="'+esc(x.receiptView||x.receipt)+'" target="_blank" rel="noopener">영수증 보기</a>':'')+(x._seed?'':'<div><button data-ed="'+esc(x.id)+'">고치기</button><button data-del="'+esc(x.id)+'">지우기</button></div>')+'</div>';
+}
+function list(){
+  Q('#xsFilter').innerHTML=['all'].concat(Object.keys(CAT)).filter(k=>k==='all'||items().some(x=>x.cat===k)).map(k=>'<button data-f="'+k+'"'+(filter===k?' class="on"':'')+'>'+(k==='all'?'전체':CAT[k][0]+' '+CAT[k][1])+'</button>').join('');
+  const A=items().filter(x=>filter==='all'||x.cat===filter).sort((a,b)=>(a.date+(a.ts||'')).localeCompare(b.date+(b.ts||'')));
+  const G={};A.forEach(x=>{const k=x.date<'2026-12-06'?'pre':x.date;(G[k]=G[k]||[]).push(x)});
+  const keys=Object.keys(G).sort((a,b)=>a==='pre'?-1:b==='pre'?1:a.localeCompare(b));
+  Q('#xsList').innerHTML=keys.length?keys.map(k=>{const L=G[k];return '<div class="xs-day"><h4>'+(k==='pre'?'출발 전 예약':dshort(k)+' '+dayLabel(k))+'</h4><small>'+L.length+'건 · '+won(L.reduce((s,x)=>s+K(x),0))+'</small></div><div class="xs-list">'+L.map(row).join('')+'</div>'}).join(''):'<p class="note">아직 기록이 없어요. ＋ 추가를 눌러 첫 지출을 적어 보세요.</p>';
+}
+function cats(){
+  const A=items(),tot=A.reduce((s,x)=>s+K(x),0)||1,by={},n={};A.forEach(x=>{by[x.cat]=(by[x.cat]||0)+K(x);n[x.cat]=(n[x.cat]||0)+1});
+  Q('#xsCat').innerHTML=Object.keys(CAT).filter(k=>by[k]).sort((a,b)=>by[b]-by[a]).map(k=>'<div class="xs-cr"><span style="font-size:20px">'+CAT[k][0]+'</span><div><b>'+CAT[k][1]+'</b> <small class="muted">'+n[k]+'건</small><div class="bg"><i style="width:'+(by[k]/tot*100)+'%;background:'+CAT[k][2]+'"></i></div></div><b>'+won(by[k])+'</b></div>').join('');
+}
+function render(){top();list();cats()}
+function pane(v){QA('#xsSeg button').forEach(b=>b.classList.toggle('on',b.dataset.x===v));['list','cat','add'].forEach(k=>{Q('#xsPane-'+k).hidden=k!==v})}
+// form
+let pick={cat:'food',pay:'카드',acct:'나'};
+const chips=(el,arr,key,lab)=>{Q(el).innerHTML=arr.map(v=>'<button type="button" data-p="'+key+'" data-v="'+v+'"'+(pick[key]===v?' class="on"':'')+'>'+(lab?lab(v):v)+'</button>').join('')};
+function formChips(){chips('#xsCatPick',Object.keys(CAT),'cat',k=>CAT[k][0]+' '+CAT[k][1]);chips('#xsPayPick',PAY,'pay');chips('#xsAcctPick',ACCT,'acct')}
+const today=()=>{const d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10)};
+function calc(){const a=parseFloat(String(Q('#xsAmt').value).replace(/,/g,''))||0;if(Q('#xsKrw').dataset.touched)return;Q('#xsKrw').value=a?Math.round(Q('#xsCur').value==='JPY'?a*rate():a):''}
+function resetForm(){editId=null;Q('#xsForm').reset();Q('#xsKrw').dataset.touched='';Q('#xsDate').value=today();pick={cat:'food',pay:'카드',acct:'나'};formChips();Q('#xsCancel').hidden=true;Q('#xsSave').textContent='저장';Q('#xsRateTxt').textContent='(100엔 = '+(rate()*100).toFixed(1)+'원)'}
+async function load(){
+  if(!EXP_URL){Q('#xsFileRow').hidden=true;Q('#xsSt').textContent='지금은 이 휴대폰에만 저장돼요. 다른 기기에서도 보려면 구글 시트 연결이 필요해요.';render();return}
+  Q('#xsSt').textContent='기록 불러오는 중…';
+  try{const r=await fetch(EXP_URL+'?action=list',{cache:'no-store'});const j=await r.json();remote=j.items||[];Q('#xsSt').textContent='구글 시트와 연결돼 있어요. 어느 기기에서 적어도 같이 보여요.';Q('#xsSt').className='xs-st ok'}
+  catch(e){Q('#xsSt').textContent='시트를 못 불러왔어요. 잠시 뒤 새로고침해 주세요.'}
+  render();
+}
+const fileData=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res({name:f.name,type:f.type,data:String(r.result).split(',')[1]});r.onerror=rej;r.readAsDataURL(f)});
+Q('#xsForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const amt=parseFloat(String(Q('#xsAmt').value).replace(/,/g,''));if(!amt)return;
+  const old=editId&&items().find(x=>x.id===editId);
+  const it={id:editId||('x'+Date.now().toString(36)),ts:(old&&old.ts)||new Date().toISOString(),date:Q('#xsDate').value||today(),title:Q('#xsTitle').value.trim(),place:Q('#xsPlace').value.trim(),cat:pick.cat,amount:amt,cur:Q('#xsCur').value,krw:Math.round(parseFloat(String(Q('#xsKrw').value).replace(/,/g,''))||(Q('#xsCur').value==='JPY'?amt*rate():amt)),pay:pick.pay,acct:pick.acct,memo:Q('#xsMemo').value.trim(),receipt:(old&&old.receipt)||'',receiptView:(old&&old.receiptView)||''};
+  Q('#xsSave').disabled=true;Q('#xsSave').textContent='저장 중…';
+  try{
+    if(EXP_URL){const body={action:editId?'edit':'add',item:it};const f=Q('#xsFile').files[0];if(f)body.receipt=await fileData(f);const r=await fetch(EXP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();remote=j.items||remote}
+    else{mine=mine.filter(x=>x.id!==it.id).concat(it);saveLocal()}
+    resetForm();render();pane('list');Q('#xsSt').textContent='저장했어요 · '+it.title+' '+won(it.krw);
+  }catch(err){Q('#xsSt').textContent='저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}
+  Q('#xsSave').disabled=false;Q('#xsSave').textContent=editId?'고친 내용 저장':'저장';
+});
+Q('#v-cost').addEventListener('click',async e=>{
+  const t=e.target;
+  const sb=t.closest('#xsSeg button');if(sb){pane(sb.dataset.x);return}
+  const fb=t.closest('[data-f]');if(fb){filter=fb.dataset.f;list();return}
+  const pb=t.closest('[data-p]');if(pb){pick[pb.dataset.p]=pb.dataset.v;formChips();return}
+  const ed=t.closest('[data-ed]');if(ed){const x=items().find(y=>y.id===ed.dataset.ed);if(!x)return;editId=x.id;Q('#xsTitle').value=x.title;Q('#xsPlace').value=x.place||'';Q('#xsDate').value=x.date;Q('#xsAmt').value=x.amount;Q('#xsCur').value=x.cur||'JPY';Q('#xsKrw').value=x.krw;Q('#xsKrw').dataset.touched='1';Q('#xsMemo').value=x.memo||'';pick={cat:x.cat,pay:x.pay,acct:x.acct};formChips();Q('#xsCancel').hidden=false;Q('#xsSave').textContent='고친 내용 저장';pane('add');return}
+  const dl=t.closest('[data-del]');if(dl){const id=dl.dataset.del;dl.textContent='지우는 중…';if(EXP_URL){try{const r=await fetch(EXP_URL+'?action=del&id='+encodeURIComponent(id));const j=await r.json();remote=j.items||remote}catch(err){}}else{mine=mine.filter(x=>x.id!==id);saveLocal()}render();return}
+  const it=t.closest('.xs-it');if(it){const m=Q('[data-more="'+CSS.escape(it.dataset.id)+'"]');if(m)m.classList.toggle('on')}
+});
+Q('#xsCancel').addEventListener('click',()=>{resetForm();pane('list')});
+Q('#xsAmt').addEventListener('input',calc);Q('#xsCur').addEventListener('change',calc);
+Q('#xsKrw').addEventListener('input',()=>{Q('#xsKrw').dataset.touched=Q('#xsKrw').value?'1':''});
+resetForm();load();
+})();
 </script>
 </body>
 </html>
