@@ -1019,7 +1019,7 @@ fetch('https://open.er-api.com/v6/latest/JPY').then(r=>r.json()).then(j=>{if(j&&
 const R1=(()=>{const Y=y=>Math.round(y*YEN);
   // [이름, 식사, 메모, WON, 라쿠텐, 쟈란, 부킹, 링크, R키]
   return [
-  ['바이엔 가든 리조트 · 본관','2식','본관 화양실 36㎡ · 싱글침대 2 + 이불 3 · 욕실 공용(방엔 비데 화장실) · 전세 노천탕 2곳 무료(예약제) · 부킹 8.7 (625)',393025,Y(70180),Y(70180),504458,'https://wontravel.tourvis.com/hotel/detail/20140?type=HOTEL&division=hotel&id=20140&guests=2&in=2026-12-08&out=2026-12-09&nationCode=JP&pageType=quickSearch',''],
+  ['바이엔 가든 리조트 · 본관','2식','본관 화양실 36㎡ · 싱글침대 2 + 이불 3 · 욕실 공용(방엔 비데 화장실) · 전세 노천탕 2곳 무료(예약제) · 부킹 8.7 (625)',389149,Y(70180),Y(70180),504458,'https://wontravel.tourvis.com/hotel/detail/20140?type=HOTEL&division=hotel&id=20140&guests=2&in=2026-12-08&out=2026-12-09&nationCode=JP&pageType=quickSearch',''],
   ].map(r=>{const v=r.slice(3,7);const lo=Math.min(...v.filter(x=>x!=null));const si=['WON트래블','라쿠텐','쟈란','부킹닷컴'][v.indexOf(lo)];return {r,v,lo,si}}).sort((a,b)=>a.lo-b.lo)})();
 (function(){
   const Y=y=>Math.round(y*YEN);const W=v=>v==null?'<span class="eq">–</span>':'₩'+v.toLocaleString('ko-KR');
