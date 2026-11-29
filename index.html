@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TRIPBOOK · 엄마랑 일본 온천</title>
-<meta name="description" content="엄마랑 12월 일본 온천 여행 · 규슈 / 오사카·아리마 / 가고시마·이부스키 / 마쓰야마·도고">
+<meta name="description" content="엄마랑 12/6~10 후쿠오카·유후인 온천 4박 5일 · 일정·예약·지출">
 <meta property="og:title" content="엄마랑 일본 온천 여행">
-<meta property="og:description" content="12/6~10 엄마랑 후쿠오카·히타·유후인 온천 4박 5일">
+<meta property="og:description" content="12/6~10 엄마랑 후쿠오카·유후인 온천 4박 5일 · 벳푸·히타·다자이후 버스투어">
 <meta property="og:image" content="img/hero.jpg">
 <meta name="theme-color" content="#f4f5f8">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -386,6 +386,20 @@ footer a{color:var(--muted)}
 .xs-st.ok{color:var(--good)}
 #v-cost [hidden]{display:none!important}
 @media (max-width:420px){.xs-2{grid-template-columns:1fr}}
+
+/* 예약 */
+.bk{background:var(--paper);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);margin-top:12px}
+.bk-h{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center}
+.bk-d{font-size:12px;font-weight:800;color:var(--soft-ink);background:var(--soft);border-radius:8px;padding:3px 8px;white-space:nowrap}
+.bk-h b{font-size:15.5px;line-height:1.35}
+.bk-s{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.bk-s.ok{background:#e4f6ea;color:#1f6b43}.bk-s.wait{background:var(--best);color:#8a5a00}
+.bk p{margin:10px 0 6px;font-size:14px}
+.bk ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink)}
+.bk li{margin:3px 0}.bk li.lose{color:var(--accent)}
+.bk .pl{margin-top:8px}
+@media (max-width:420px){.bk-h{grid-template-columns:1fr auto}.bk-h b{grid-column:1/-1;grid-row:2}}
+.check li.ck-h{list-style:none;font-size:12.5px;font-weight:800;color:var(--muted);margin:14px 4px 4px;padding:0;background:none;box-shadow:none}
 </style>
 </head>
 <body>
@@ -409,13 +423,11 @@ footer a{color:var(--muted)}
   <nav><div class="chips" id="chips">
     <button data-v="kyushu" class="on">📅 일정</button>
     <button data-v="cost">💴 지출</button>
-    <button data-v="stay">🏨 숙소</button>
+    <button data-v="stay">🎫 예약</button>
     <button data-v="move">🚆 교통</button>
     <button data-v="food">🍣 먹거리</button>
     <button data-v="see">⛩️ 볼거리</button>
     <button data-v="shop">🛍️ 쇼핑</button>
-    <button data-v="fly">✈️ 항공 가격</button>
-    <button data-v="scmp">🏷️ 숙소 가격</button>
     <button data-v="prep">✅ 준비</button>
   </div></nav>
 
@@ -423,14 +435,14 @@ footer a{color:var(--muted)}
 
   <!-- ================= ① 규슈 ================= -->
   <section class="view on" id="v-kyushu">
-    <div class="cover"><img src="img/kinrin.jpg" alt="유후인 긴린코"><div class="cap"><b>① 후쿠오카 · 다자이후 · 유후인 · 벳푸</b><span>12/6(일)~10(목) 4박 5일 · 하카타 2박 + 유후인 료칸 1박 + 하카타 1박</span></div></div>
-    <div class="facts"><div><small>항공 1인 (짐 포함)</small><strong>28.7만원</strong></div><div><small>숙소 이동</small><strong>2번</strong></div><div><small>1인 예산</small><strong>100만~125만</strong></div></div>
-    <p class="note" style="margin:-4px 2px 10px">1인 예산 = 항공 약 27만(15kg 짐 포함) + 유후인 료칸 1박 9만~25만 + 하카타 호텔 3박 약 18만(방만) + 특급 열차 약 11만 + 식비·쇼핑 20만 안팎</p>
-    <div class="fly"><div class="hd"><b>✈️ 항공편 · 인천 ↔ 후쿠오카</b><small>직항 · 에어서울 왕복 · 우리 WON트래블</small></div><div class="fo pick"><div class="ft"><b>12/6(일) ~ 12/10(목) · 4박 5일</b><span class="bd rec">✅ 발권 완료</span></div><div class="lg"><span class="dir">가는 편</span><span class="tm">14:25→15:55</span><span class="cd">RS457 에어서울</span><span class="dt">12/6 일</span><span class="pz">할인석</span></div><div class="lg"><span class="dir">오는 편</span><span class="tm">10:00→11:30</span><span class="cd">RS434 에어서울</span><span class="dt">12/10 목</span><span class="pz">할인석</span></div><div class="sum">✅ 결제 2인 <b>₩574,200</b> <small>(엄마 ₩277,600 · 나 ₩296,600, 쿠폰 4만원씩)</small></div><ul class="im"><li class="ok">🧳 <b>둘 다 15kg 위탁 수하물 포함</b> (에어서울 <b>할인석</b>). 같은 시간 <b>특가석</b>은 짐이 없으니 운임 이름 꼭 확인.</li><li class="lose">⏰ 남은 좌석이 2석뿐이라 빨리 결제해야 해요.</li><li class="ok">WON트래블은 <b>우리카드 앱 → WON트래블 → 항공권 검색</b>으로 들어가야 회원 쿠폰·카드 할인이 붙어요. 회원 쿠폰(4만원)이 결제 화면에서 더 빠질 수 있어요.</li><li class="lose">기내용 가방엔 100ml 넘는 액체(명란 소스·사케·유자후추) 못 넣어요. 돌아올 때 캐리어 15kg 넘지 않게.</li><li class="lose">마지막 날 7시 반쯤 호텔에서 나와야 해요. 아침은 공항에서.</li></ul></div><p class="note" style="margin:8px 0 0"><b>✈️ 항공 가격</b> 탭은 구글 항공권 기준(짐 없는 최저 운임)이라 WON트래블 값과 달라요. 가격이 오르내리는 흐름만 참고하세요.</p><button class="morelink" data-go2="fly">✈️ 항공 가격 흐름 보기</button></div>
-    <div class="why"><b>이 코스가 좋은 이유</b><ul><li>비행 1시간 반, 일본에서 온천 마을이 가장 많이 모인 곳</li><li>후쿠오카 시내·다자이후·유후인·벳푸를 하루에 한 곳씩</li><li>유후인 료칸 1박으로 온천 + 가이세키, 다음 날 벳푸 지옥순례 들렀다 하카타로</li><li>하카타 호텔은 같은 곳에 묵어서 큰 캐리어는 맡겨 두고 기내용 가방만 들고 다녀요</li></ul></div>
+    <div class="cover"><img src="img/kinrin.jpg" alt="유후인 긴린코"><div class="cap"><b>후쿠오카 · 유후인 · 벳푸 · 히타 · 다자이후</b><span>12/6(일)~10(목) 4박 5일 · 하카타 2박 + 유후인 료칸 1박 + 하카타 1박</span></div></div>
+    <div class="facts"><div><small>예약 끝낸 돈 · 1인</small><strong>80.7만원</strong></div><div><small>항공·숙소·이동</small><strong>✅ 전부</strong></div><div><small>엔화 환전</small><strong>2만엔</strong></div></div>
+    <p class="note" style="margin:-4px 2px 10px">1인 80.7만원 = 항공 28.7만 + 하카타 그린 호텔 3박 24.6만 + 유후인 바이엔 19.5만 + 고속버스 2.7만 + 버스투어 5.2만. 남은 건 식비·쇼핑·지하철이에요. <button class="morelink" data-go2="cost" style="display:inline;padding:0;margin:0;background:none;border:0;color:var(--soft-ink);font-weight:800">💴 지출 보기</button></p>
+    <div class="fly"><div class="hd"><b>✈️ 항공편 · 인천 ↔ 후쿠오카</b><small>직항 · 에어서울 왕복</small></div><div class="fo pick"><div class="ft"><b>12/6(일) ~ 12/10(목) · 4박 5일</b><span class="bd rec">✅ 발권 완료</span></div><div class="lg"><span class="dir">가는 편</span><span class="tm">14:25→15:55</span><span class="cd">RS457 에어서울</span><span class="dt">12/6 일</span><span class="pz">할인석</span></div><div class="lg"><span class="dir">오는 편</span><span class="tm">10:00→11:30</span><span class="cd">RS434 에어서울</span><span class="dt">12/10 목</span><span class="pz">할인석</span></div><div class="sum">✅ 결제 2인 <b>₩574,200</b> <small>(엄마 ₩277,600 · 나 ₩296,600, 쿠폰 4만원씩)</small></div><ul class="im"><li class="ok">🧳 <b>둘 다 15kg 위탁 수하물 포함</b> (에어서울 할인석). 기내용 가방은 따로 1개씩.</li><li class="ok">예약번호·e티켓은 우리카드 앱 → WON트래블 → 예약내역. 출발 72시간 전에 시간 변경 없는지 한 번 확인.</li><li class="lose">기내용 가방엔 100ml 넘는 액체(명란 소스·사케·유자후추) 못 넣어요. 돌아올 때 캐리어 15kg 넘지 않게.</li><li class="lose">마지막 날 7시 반쯤 호텔에서 나와야 해요. 아침은 공항에서.</li></ul></div><button class="morelink" data-go2="stay">🎫 예약 내역 한눈에 보기</button></div>
+    <div class="why"><b>이 코스가 좋은 이유</b><ul><li>비행 1시간 반, 일본에서 온천 마을이 가장 많이 모인 곳</li><li>12/7은 후쿠오카 시내를 천천히, 12/8은 고속버스로 유후인 가서 료칸 1박</li><li>12/9는 버스투어 하나로 벳푸 지옥·히타 옛 거리·다자이후를 다 보고 하카타까지 와요. 갈아탈 일이 없어요</li><li>하카타 호텔은 같은 곳(그린 1호관)이라 큰 캐리어는 하카타에 두고 기내용 가방만 들고 다녀요</li></ul></div>
 
     <h3>일정 · 느긋한 4박 5일</h3>
-    <p class="lead">하루에 한 곳만, 오후엔 쉬는 리듬으로 짰어요.</p>
+    <p class="lead">✅ 표시는 예약을 끝낸 거예요. 나머지는 그날 컨디션 보고 바꿔도 돼요.</p>
     <div class="daynav" data-for="kyushu"><button data-d="all" class="on">모두 펼치기</button><button data-d="1">D1</button><button data-d="2">D2</button><button data-d="3">D3</button><button data-d="4">D4</button><button data-d="5">D5</button></div>
 
     <article class="day" data-c="kyushu" data-d="1"><button class="day-top"><div class="th"><img src="img/yatai.jpg" alt=""><i>DAY 1</i></div><div class="di"><span class="d">12/6 일 · 도착 · 하카타</span><b>하카타역 구경 · 첫 저녁</b><span>에어서울 15:55 도착 · 역 빵집 · 데이토스 라멘 · 백화점 지하</span></div><div class="chev">›</div></button>
@@ -461,7 +473,7 @@ footer a{color:var(--muted)}
         <li><span class="t">13:40</span><div><b>점심 · 우동 또는 솥밥</b><span>코하루 우동은 14:30까지라 내리자마자 바로 가기. 늦으면 유후마부시 신(17:30까지)</span><br><button class="pl" data-p="koharu">코하루 우동</button><button class="pl" data-p="shin">유후마부시 신</button></div></li>
         <li><span class="t">14:40</span><div><b>유노쓰보 거리 → 긴린코 호수</b><span>역에서 호수까지 약 1.5km 한 줄. 롤케이크, 고로케, 푸딩 하나씩. 호수 옆 카페에서 쉬기(라뤼슈는 수요일 휴무라 화요일 OK)</span><br><button class="pl" data-p="yunotsubo">유노쓰보 거리</button><button class="pl" data-p="bspeak">B-speak</button><button class="pl" data-p="kinsho">금상 고로케</button><button class="pl" data-p="milch">밀히 푸딩</button><button class="pl" data-p="kinrin">긴린코</button><button class="pl" data-p="laruche">라뤼슈</button><button class="pl" data-p="tenjo">텐조사지키</button></div></li>
         <li><span class="t">16:30</span><div><b>바이엔 체크인 · 온천</b><span>긴린코에서 걸어서 15분쯤. <b>저녁 포함이라 19시 전에 꼭 체크인.</b> 전세 노천탕(무료 2곳)은 미리 예약. 숙박세 1인 ¥250은 현장에서 카드로</span></div></li>
-        <li><span class="t">18:00</span><div><b>가이세키 저녁 → 일찍 자기</b><span>다음 날 아침 벳푸로 가요</span></div></li>
+        <li><span class="t">18:00</span><div><b>가이세키 저녁 → 일찍 자기</b><span>다음 날 10:15 버스투어 집합이에요</span></div></li>
       </ul></div></article>
 
     <article class="day" data-c="kyushu" data-d="4"><button class="day-top"><div class="th"><img src="img/beppu.jpg" alt=""><i>DAY 4</i></div><div class="di"><span class="d">12/9 수 · 유후인 → 하카타 버스투어</span><b>벳푸 지옥 · 히타 · 다자이후 · 캐널시티</b><span>마이리얼트립 편도 버스투어 · 가마도지옥 · 마메다마치 · 텐만구</span></div><div class="chev">›</div></button>
@@ -471,11 +483,11 @@ footer a{color:var(--muted)}
         <li><span class="t">10:30</span><div><b>✅ 유후인 출발 편도 버스투어 (확정 대기)</b><span>마이리얼트립 · 2인 ₩104,080 · 유후인 → 하카타역</span></div></li>
         <li><span class="t">10:40</span><div><b>유후다케 · 차창 관광</b><span>내리지 않고 버스에서 봐요</span></div></li>
         <li><span class="t">11:20</span><div><b>벳푸 가마도지옥 · 40분 자유</b><span>온천 증기 체험, 온천 달걀·사이다. 입장료는 투어에 포함인지 확인</span><br><button class="pl" data-p="umijigoku">우미지고쿠</button></div></li>
-        <li><span class="t">13:00</span><div><b>히타 마메다마치 · 1시간 30분 자유</b><span>에도 시대 옛 거리. 점심은 여기서 히타 야키소바나 간단히</span></div></li>
-        <li><span class="t">15:30</span><div><b>다자이후 텐만구 · 1시간 20분 자유</b><span>여기서 내려도 돼요. 우메가에모치 먹기</span></div></li>
+        <li><span class="t">13:00</span><div><b>히타 마메다마치 · 1시간 30분 자유 · 점심</b><span>에도 시대 옛 거리. 점심은 BOWL 덮밥 세트(14:00까지)나 토마리기 정식. 장어는 12/7에 먹으니 센야 히타마부시는 선택. 야키소바 소노다는 수요일 휴무. 쿤초 양조장 사케 시음·사케 소프트</span><br><button class="pl" data-p="bowl">BOWL 마메다</button><button class="pl" data-p="tomarigi">토마리기</button><button class="pl" data-p="chiya">센야</button><button class="pl" data-p="kuncho">쿤초 양조장</button></div></li>
+        <li><span class="t">15:30</span><div><b>다자이후 텐만구 · 1시간 20분 자유</b><span>학문의 신을 모신 신사. 참배길에서 갓 구운 찹쌀떡 우메가에모치, 구마 겐고가 설계한 나무 스타벅스. 여기서 내려도 돼요</span></div></li>
         <li><span class="t">17:20</span><div><b>하카타역 도착 · 캐리어 찾고 그린 1호관 체크인</b><span>호텔 프런트 또는 역 코인로커에 맡긴 짐 찾기</span></div></li>
         <li><span class="t">18:00</span><div><b>캐널시티 하카타</b><span>하카타역에서 걸어서 10~15분. 분수쇼, 쇼핑(10:00~21:00)</span><br><button class="pl" data-p="canal">캐널시티</button></div></li>
-        <li><span class="t">19:30</span><div><b>마지막 저녁 · 스시 타가미(예약) 또는 빈초</b><span>타가미는 일요일만 쉬어요. 모츠쇼는 수요일 휴무. 가볍게 가려면 스시 사카바 사시스</span><br><button class="pl" data-p="tagami">스시 타가미</button><button class="pl" data-p="sashisu">사시스</button><button class="pl" data-p="bincho">히츠마부시 빈초</button></div></li>
+        <li><span class="t">19:30</span><div><b>마지막 저녁 · 스시 또는 치킨난반</b><span>스시 타가미(예약) 또는 가볍게 스시 사카바 사시스. 치킨난반 이치무진도 저녁 20:50까지. 모츠쇼는 수요일 휴무</span><br><button class="pl" data-p="tagami">스시 타가미</button><button class="pl" data-p="sashisu">사시스</button><button class="pl" data-p="ichimujin">이치무진</button></div></li>
       </ul></div></article>
 
     <article class="day" data-c="kyushu" data-d="5"><button class="day-top"><div class="th"><img src="img/p/ohori.jpg" alt=""><i>DAY 5</i></div><div class="di"><span class="d">12/10 목 · 귀국</span><b>하카타 → 인천</b><span>오전 10시 에어서울 · 아침 일찍 공항으로</span></div><div class="chev">›</div></button>
@@ -485,11 +497,6 @@ footer a{color:var(--muted)}
         <li><span class="t">10:00</span><div><b>후쿠오카 → 인천 · RS434</b><span>에어서울 · 11:30 도착 · 큰 캐리어 1개만 부쳐요(사전구매 15kg)</div></li>
       </ul></div></article>
 
-    <h3>가이세키 료칸 · 유후인</h3>
-    <p class="note" style="margin-top:0">12/8(화) 1박 · 2인 1실 · <b>저녁 포함</b> · 사이트 중 가장 싼 값 (11/29 조회)</p>
-    <div id="ryoSum"></div>
-    <button class="morelink" data-go2="stay">🏨 숙소 사진 · 예약 링크 보기</button>
-    <p class="note">방에서 먹는지, 송영이 있는지는 플랜마다 달라요. 예약할 때 확인하세요.</p>
 
     <h3>스시 · 맛집 · 카페</h3>
     <div class="grid2">
@@ -526,78 +533,57 @@ footer a{color:var(--muted)}
 
 
   <!-- ================= 항공 가격 ================= -->
-  <section class="view" id="v-fly">
-    <h2>✈️ 항공 가격</h2>
-    <div id="wonFly"></div>
-    <div id="gFly" style="display:none"><p class="lead">매일 아침 Google 항공권에서 직항 가격을 다시 확인해 여기에 올려요. 조건은 <b>가는 날 16:30 이전 출발</b>, <b>오는 날 10:00~18:00 출발</b>이에요. 1인 편도 가격이에요. 순위는 <b>오는 편 짐 15kg 포함 가격</b> 기준(에어서울 특가 +₩40,000).</p>
-    <div class="box fwtop" id="fwTop"><p class="muted">불러오는 중…</p></div>
-    <h3 id="fwOutH">가는 편</h3>
-    <div class="tw"><table class="fwt"><thead><tr><th>편명</th><th>시간</th><th class="r">오늘<br><small>운임만</small></th><th class="r">짐 15kg<br><small>1개 포함</small></th><th class="r">어제 대비</th></tr></thead><tbody id="fwOut"></tbody></table></div>
-    <h3 id="fwRetH">오는 편</h3>
-    <div class="tw"><table class="fwt"><thead><tr><th>편명</th><th>시간</th><th class="r">오늘<br><small>운임만</small></th><th class="r">짐 15kg<br><small>1개 포함</small></th><th class="r">어제 대비</th></tr></thead><tbody id="fwRet"></tbody></table></div>
-    <h3>다른 날짜로 가면? (12/5~10 사이 3·4박)</h3>
-    <div class="tw"><table class="fwt"><thead><tr><th>날짜</th><th>가장 싼 편 (가는 / 오는 · 짐 포함 기준)</th><th class="r">1인 합계<br><small>짐 15kg 포함</small></th></tr></thead><tbody id="fwCombo"></tbody></table></div>
-    <p class="note" id="fwComboNote"></p>
-    <h3>확정 조합 가격 흐름</h3>
-    <div class="box"><div id="fwChart"></div><p class="note" id="fwHist" style="margin:6px 0 0"></p></div>
-    <p class="note" id="fwSrc"></p>
-    </div>
-  </section>
 
 
   <!-- ================= 숙소 가격 비교 ================= -->
-  <section class="view" id="v-scmp">
-    <h2>🏷️ 숙소 가격 비교</h2>
-    <p class="lead">같은 방을 <b>우리 WON트래블 · 아고다 · 부킹닷컴 · 라쿠텐 · 쟈란 · 트립닷컴</b>에서 같은 날짜로 찾아 나란히 놓았어요. 모두 <b>2인 1실 · 세금 포함 총액</b>이에요. 엔 가격은 100엔=844원으로 바꿨어요.</p>
-    <div class="box fwtop" id="scTop"></div>
-    <h3>유후인 료칸 · 12/8(화) 1박 · 저녁 포함</h3>
-    <p class="note" style="margin-top:0">같은 날짜·저녁+아침 포함 기준으로 사이트별 가격이에요. 초록색이 가장 싼 값이에요.</p>
-    <div class="tw"><table class="fwt sct"><thead><tr><th>료칸</th><th class="r">WON<br><small>할인가</small></th><th class="r">라쿠텐</th><th class="r">쟈란</th><th class="r">부킹</th></tr></thead><tbody id="scRyo"></tbody></table></div>
-    <p class="note" id="scRyoNote"></p>
-    <h3>하카타 호텔 · 12/6~8 연박 + 12/9 · 트윈 · 방만</h3>
-    <p class="note" style="margin-top:0">WON트래블 쿠폰가(11/29 16시). 내 계정 연말 20%·2만원 쿠폰은 바이엔에 썼어요. 그래서 12/6~8 2박은 <b>엄마 계정</b>(쿠폰 + 2만원), 12/9 1박은 <b>내 계정</b>(해외 10%)으로 나눠 예약하는 기준이에요. 연말 20%는 정가 50만원, 연박 20%는 2박 정가 60만원 이상일 때만 붙어요.</p>
-    <div class="tw"><table class="fwt sct"><thead><tr><th>호텔</th><th class="r">12/6~8 2박<br><small>엄마 계정</small></th><th class="r">12/9 1박<br><small>내 계정</small></th><th class="r">3박</th></tr></thead><tbody id="scHB"></tbody></table></div>
-    <h3>WON트래블 쿠폰 정리</h3>
-    <div class="box"><ul class="im" style="margin:0">
-      <li class="ok"><b>기본 5%</b>는 모든 방에 자동으로 붙어요.</li>
-      <li class="ok"><b>연말 20%</b> (50만원 이상, 최대 15만) · <b>연박 20%</b> (2박 60만원 이상, 최대 18만) · <b>해외 10%</b> (20만원 이상, 최대 7만) 중 <b>하나만</b> 자동으로 골라 붙어요. 75만원이 넘는 방은 연박 쿠폰이 더 많이 깎여요.</li>
-      <li class="lose">쿠폰가는 거의 <b>환불불가</b>예요. 아고다(12/2까지 무료취소)와 차이가 작으면 취소 되는 쪽이 나을 수 있어요.</li>
-      <li class="lose">쿠폰 받기·예약은 <b>11/30까지</b>. 결제 화면에서 최종 금액을 꼭 다시 보세요.</li>
-    </ul></div>
-    <p class="note">11/29 새벽 조회. 우리 WON트래블은 우리카드 앱 → WON트래블 (웹: wontravel.tourvis.com, 로그인 필요). 가격은 수시로 바뀌어요.</p>
-  </section>
 
   <!-- ================= 숙소 ================= -->
   <section class="view" id="v-stay">
-    <h2>🏨 숙소</h2>
-    <p class="lead">67년생 엄마랑 가기 편한 곳 위주로 골랐어요. 한국인 후기가 많은 곳, 방이나 개별실에서 저녁 먹는 곳, 전세탕·객실 노천탕이 있는 곳.</p>
-    <div class="why"><b>엄마랑 료칸 고를 때 볼 것</b><ul>
-      <li><b>탕</b> · 객실 노천탕이나 무료 가족 전세탕(가시키리)이 있으면 대욕장이 부담스러워도 OK</li>
-      <li><b>저녁</b> · 방에서 먹는 헤야쇼쿠(部屋食)나 개별 식사실</li>
-      <li><b>잠자리</b> · 바닥 이불이 힘드시면 침대 있는 화양실(和洋室)</li>
-      <li><b>이동</b> · 역 송영이 있는지, 엘리베이터가 있는지, 계단이 많은지</li>
-      <li><b>연박</b> · 같은 료칸에 2박이면 짐 풀고 푹 쉬어요. 둘째 날 가이세키 메뉴를 바꿔주는 곳이 많아요</li>
-    </ul></div>
+    <h2>🎫 예약</h2>
+    <p class="lead">예약한 것 6건을 날짜 순서로 모았어요. 예약번호·좌석·집합 장소는 여기서 보면 돼요. 예약번호 원본은 각 앱·메일에 있어요.</p>
 
-    <div class="rgn"><h3>유후인 료칸 · 12/8(화) 1박 · ✅ 예약 완료</h3><small>2인 1실<br>저녁 포함</small></div>
-    <p class="note" style="margin-top:0">유후인 바이엔 가든 리조트 본관 화양실(36㎡, 싱글침대 2 + 이불 3). 저녁 가이세키 + 아침 포함. 욕실은 공용이고 전세 노천탕 2곳은 무료(체크인 때 예약). <b>저녁 먹으려면 19시 전 체크인.</b></p>
-    <div class="tw"><table class="fwt sct"><thead><tr><th>료칸</th><th class="r">1박 2인</th><th>어디서</th></tr></thead><tbody id="r1Stay"></tbody></table></div>
-    <button class="morelink" data-go2="scmp">🏷️ 사이트별 가격 보기</button>
-
-    <div class="rgn"><h3>하카타 호텔 · 12/6 · 12/7 · 12/9</h3><small>2인 1실 · 방만</small></div>
-    <div class="box"><b style="font-size:16px">⭐ 하카타 그린 호텔 1호관</b><p class="muted" style="margin:4px 0 8px;font-size:13.5px">하카타역 지쿠시 출구 쪽 265m(걸어서 3분) · 슈페리어 트윈 금연(침대 2개) · 아고다 8.7 · 구글 4.1 · 2024년 리모델링</p>
-      <ul class="im" style="margin:0">
-        <li class="ok">✅ <b>12/6~8 연박 (2박)</b> · 엄마 계정 · Superior Twin Non Smoking (2Nights Plan/Room Only) · 해외 10% + 2만원 → <b>₩303,967 결제 완료</b></li>
-        <li class="ok">✅ <b>12/9 (1박)</b> · 내 계정 · Superior Twin Non Smoking (Room Only) · 해외 10% + 1만원 → <b>₩187,164 결제 완료</b></li>
-        <li class="ok">3박 합계 <b>₩491,131</b> · 예약 완료 · 환불불가 · 조식 없음</li>
-        <li class="lose">쿠폰은 <b>1인 1회</b>. 내 계정 연말 20%·2만원 쿠폰은 바이엔에 썼고, 해외 10%는 12/9에 써요. 엄마 계정은 해외 10% + 2만원을 하카타 2박에 써요 (<b>11/30까지</b>).</li>
-        <li class="lose">예약이 둘로 나뉘어서 12/8 아침 체크아웃 → 12/9 다시 체크인이에요. 그 사이 큰 캐리어는 <b>프런트에 유료로 맡기거나(리뷰상 ¥2,000 안팎)</b> <b>하카타역 코인로커</b>에 넣어요. 유후인엔 1박 짐만 작은 가방에.</li>
-        <li class="lose">숙박세 1인 1박 ¥200(1박 2만엔 미만) 체크인 때 따로.</li>
-      </ul>
+    <div class="bk">
+      <div class="bk-h"><span class="bk-d">12/6 일</span><b>✈️ 가는 비행기 · 에어서울 RS457</b><span class="bk-s ok">발권 완료</span></div>
+      <p><b>14:25 인천 T2 → 15:55 후쿠오카 국제선</b> · 할인석 · 위탁 15kg씩 포함</p>
+      <ul><li>엄마 ₩277,600(엄마 계정) · 나 ₩296,600(내 계정) · 우리 WON트래블</li><li>e티켓·예약번호: 우리카드 앱 → WON트래블 → 예약내역</li><li>도착 후 국제선 1층 니시테쓰 직행버스로 하카타역 ¥400</li></ul>
     </div>
 
-    <h3>💳 우리 WON트래블 비교</h3>
-    <div class="box"><p class="muted" style="margin:0;font-size:13.5px">WON트래블 쿠폰가와 다른 사이트 가격을 나란히 정리했어요.</p><button class="morelink" data-go2="scmp">🏷️ 숙소 가격 비교 보기</button></div>
+    <div class="bk">
+      <div class="bk-h"><span class="bk-d">12/6~8 · 12/9</span><b>🏨 하카타 그린 호텔 1호관</b><span class="bk-s ok">예약 확정</span></div>
+      <p><b>하카타역 지쿠시 출구 쪽 265m</b> · Superior Twin 금연(침대 2개) · 방만(조식 없음)</p>
+      <ul><li>12/6~8 2박 · 엄마 계정 · ₩303,967 (2Nights Plan/Room Only)</li><li>12/9 1박 · 내 계정 · ₩187,164 (Room Only) · 예약이 둘이라 12/8 아침 체크아웃 → 12/9 저녁 다시 체크인</li><li>숙박세 1인 1박 ¥200 체크인 때 현장 결제 · 둘 다 환불불가</li><li class="lose">12/8 큰 캐리어: 체크아웃 후 짐 보관이 유료(리뷰상 ¥2,000 안팎). 하카타역 코인로커도 방법</li></ul>
+      <a class="pl" href="https://www.google.com/maps/search/?api=1&query=博多グリーンホテル1号館" target="_blank" rel="noopener">📍 지도</a>
+    </div>
+
+    <div class="bk">
+      <div class="bk-h"><span class="bk-d">12/8 화</span><b>🚌 고속버스 유후인호 · 하카타 → 유후인</b><span class="bk-s ok">예약 완료</span></div>
+      <p><b>11:18 하카타 버스터미널 → 13:30쯤 유후인역 앞 버스센터</b> · 48212편 1호차</p>
+      <ul><li>좌석 <b>05C · 10D</b> (떨어져 있어요) · 2인 ¥6,500 · highwaybus.com</li><li>하카타역 바로 옆 버스터미널 3층 고속버스 승강장. 10분 전 도착</li><li class="lose">예약 메일의 결제 링크로 결제를 끝냈는지 확인. 미결제면 자동 취소될 수 있어요</li></ul>
+      <a class="pl" href="https://www.google.com/maps/search/?api=1&query=博多バスターミナル" target="_blank" rel="noopener">📍 하카타 버스터미널</a>
+    </div>
+
+    <div class="bk">
+      <div class="bk-h"><span class="bk-d">12/8 화</span><b>♨️ 유후인 바이엔 가든 리조트 · 본관</b><span class="bk-s ok">예약 확정</span></div>
+      <p><b>JAPANESE WESTERN, TWIN BEDS, 3 FUTON BEDS, MAIN BUILDING</b> · 저녁 가이세키 + 아침 포함</p>
+      <ul><li>본관 화양실 36㎡ · 싱글침대 2 + 이불 3 · 욕실은 공용, 방엔 비데 화장실</li><li>₩389,149 (카드 ₩168,514 + 꿀머니 ₩220,635) · 내 계정 · 12/3 17:00 이후 환불불가</li><li class="lose"><b>저녁 먹으려면 19시 전 체크인</b> · 도착 24시간 전까지 숙소에 도착 시간 연락</li><li>무료 전세 노천탕 2곳은 체크인 때 시간 예약 · 입욕세 1인 ¥250 현장 결제</li></ul>
+      <a class="pl" href="https://www.google.com/maps/search/?api=1&query=由布院 梅園 ガーデンリゾート" target="_blank" rel="noopener">📍 지도</a>
+    </div>
+
+    <div class="bk">
+      <div class="bk-h"><span class="bk-d">12/9 수</span><b>🚐 유후인 출발 편도 버스투어 · 유후인 → 하카타</b><span class="bk-s wait">확정 대기</span></div>
+      <p><b>10:15~10:25 집합 · 세이키치차야(勢吉茶屋) 주차장</b> (조이풀 레스토랑 건너편) · 10:30 출발</p>
+      <ul><li>유후다케 차창 → 11:20 벳푸 가마도지옥(40분) → 13:00 히타 마메다마치(1시간 30분) → 15:30 다자이후 텐만구(1시간 20분) → 17:20 하카타역</li><li>2인 ₩104,080 · 마이리얼트립 · 내 계정 · 주문번호는 앱 "내 여행"</li><li class="lose">확정 알림 오는지 확인 · 기내용 가방 실을 수 있는지, 가마도지옥 입장료 포함인지 문의</li></ul>
+      <a class="pl" href="https://www.google.com/maps/search/?api=1&query=勢吉茶屋 由布院" target="_blank" rel="noopener">📍 집합 장소 (세이키치차야)</a>
+    </div>
+
+    <div class="bk">
+      <div class="bk-h"><span class="bk-d">12/10 목</span><b>✈️ 오는 비행기 · 에어서울 RS434</b><span class="bk-s ok">발권 완료</span></div>
+      <p><b>10:00 후쿠오카 국제선 → 11:30 인천 T2</b> · 할인석 · 위탁 15kg씩</p>
+      <ul><li>07:30 호텔 출발 → 하카타역 지쿠시 출구 쪽 국제선 직행버스 ¥400 → 8시쯤 공항</li><li>면세품 환급은 짐 부치기 전에 세관 키오스크에서</li></ul>
+    </div>
+
+    <div class="callout" style="margin-top:14px">예약 6건 합계 <b>₩1,613,063</b> · 1인 약 80.7만원<br><small style="opacity:.8">현지에서 쓰는 돈은 💴 지출 탭에 적어요.</small></div>
+    <button class="morelink" data-go2="cost">💴 지출 탭으로</button>
   </section>
 
   <!-- ================= 준비 ================= -->
@@ -634,35 +620,6 @@ footer a{color:var(--muted)}
       <div class="leg"><span class="t">대안</span><div><b>지하철 + 무료 셔틀</b><span>지하철 하카타 → 공항(국내선) ¥260, 거기서 국제선 무료 셔틀(약 10분). 공항이 셔틀 혼잡을 공지하고 있어서 짐 많은 날은 직행버스가 나아요.</span></div><span class="c">¥260</span></div>
       <div class="tot"><span>1인 합계 (택시 빼고)</span><b>¥4,470 + ₩52,040</b></div>
     </div>
-    <h3>특급 요금 (1인)</h3>
-    <div class="tw"><table>
-      <thead><tr><th>구간</th><th class="r">자유석</th><th class="r">지정석</th><th>날짜</th></tr></thead>
-      <tbody>
-        <tr><td>하카타 → 유후인 (✅ 고속버스, 예약 완료)</td><td class="r">-</td><td class="r"><b>¥3,250</b></td><td>12/8</td></tr>
-        <tr><td>유후인 → 하카타 (✅ 버스투어)</td><td class="r">-</td><td class="r"><b>₩52,040</b></td><td>12/9</td></tr>
-        <tr><td><b>합계</b></td><td class="r">-</td><td class="r"><b>¥3,250 + ₩52,040</b></td><td></td></tr>
-      </tbody></table></div>
-    <p class="note">지정석은 시기에 따라 조금 달라져요. 소닉은 JR큐슈 인터넷 예약 할인표(큐슈 넷킷푸 지정석 ¥3,500, 3일 전까지 사는 넷 早特3 ¥2,950)가 훨씬 싸요.</p>
-
-    <h3>북큐슈 레일패스, 살까?</h3>
-    <div class="box">
-      <div class="vs">
-        <div class="win"><small>표 따로 사기 (지정석)</small><b>¥12,540</b></div>
-        <div><small>북큐슈 레일패스 3일</small><b>¥15,000</b></div>
-      </div>
-      <p style="margin:10px 0 0;font-size:13.5px">특급을 타는 날이 12/8, 12/9 이틀뿐이라 표를 따로 사면 지정석 ¥12,540, 소닉을 인터넷 할인표로 사면 ¥9,130이에요. <b>3일권 ¥15,000보다 싸요.</b></p>
-    </div>
-
-    <h3>표 사는 법</h3>
-    <div class="box">
-      <ol class="steps">
-        <li><b>JR큐슈 인터넷 열차 예약</b>(한국어 있음)에서 날짜·구간·지정석을 고르고 카드 결제. 보통 한 달 전부터 예약할 수 있어요.</li>
-        <li>당일 하카타역 지정석 발권기에 예약 번호·카드를 넣고 종이 표를 받아요. 12/9 벳푸→하카타 소닉 표도 같이 한 번에 뽑을 수 있어요.</li>
-        <li>역 창구(미도리노 마도구치)에서 사도 돼요. 메모를 보여주면 쉬워요: <b>「特急ゆふ 指定席 大人2枚」</b></li>
-      </ol>
-      <p class="note" style="margin-top:8px">유후인노모리(관광열차)는 인기라 금방 차요. 우리 시간대엔 일반 특급 유후로 계획했어요.</p>
-    </div>
-
     <h3>공항 ↔ 하카타 3가지</h3>
     <div class="tw"><table>
       <thead><tr><th>방법</th><th style="white-space:nowrap">시간</th><th class="r">1인</th></tr></thead>
@@ -672,27 +629,27 @@ footer a{color:var(--muted)}
         <tr><td><b>무료 셔틀 + 지하철</b><small>국제선 5번 승강장 → 국내선역 → 지하철 2정거장</small></td><td style="white-space:nowrap">약 25분</td><td class="r">¥260</td></tr>
         <tr><td><b>택시</b><small>2명이 짐 많을 때</small></td><td style="white-space:nowrap">약 15분</td><td class="r">미터</td></tr>
       </tbody></table></div>
-    <p class="note">출처: JR큐슈 특급 유후 운임표, JR큐슈 레일패스 안내, 후쿠오카공항 교통 안내, 후쿠오카시 지하철 운임 (2026-11 조회).</p>
+    <p class="note">출처: highwaybus.com 예약 메일, 마이리얼트립 상품 안내, 후쿠오카공항 교통 안내, 후쿠오카시 지하철 운임 (2026-11 조회).</p>
   </section>
 
   <section class="view" id="v-food">
     <h2>🍣 먹거리</h2>
     <p class="lead">우리가 그 동네에 있는 날짜에 맞춰 휴무를 표시했어요. 눌러서 자세히 보기, 지도 번호는 목록 번호와 같아요.</p>
-    <div class="callout">👭 <b>예슬·연하·지영 추천 맛집</b>은 목록 맨 위 분홍 표시예요. 예슬 지도 목록 30곳 중 우리 동선에 맞는 곳을 다 넣었어요.<br><small style="opacity:.85">예슬 한마디: 미즈타키(닭백숙)는 "돈 아까워" · 텐진 지하상가는 굳이 안 가도 됨</small><br><br><small style="opacity:.85">12/6(일) 저녁 → 오스시마치·우오덴·오오야마 본점 (타가미는 일요일 휴무) · 12/8(화) 점심 → 코하루 우동 · 12/9(수) 점심 → 이치무진 치킨난반, 저녁 → 스시 타가미(예약) 또는 히츠마부시 빈초 · 카구라 스키야키</small></div>
+    <div class="callout">👭 <b>예슬·연하·지영 추천 맛집</b>은 목록 맨 위 분홍 표시예요. 예슬 지도 목록 30곳 중 우리 동선에 맞는 곳을 다 넣었어요.<br><small style="opacity:.85">예슬 한마디: 미즈타키(닭백숙)는 "돈 아까워" · 텐진 지하상가는 굳이 안 가도 됨</small><br><br><small style="opacity:.85">12/6(일) 저녁 → 신신 라멘·오스시마치 (타가미는 일요일 휴무) · <b>12/7(월) 점심 → 히츠마부시 빈초 ⭐</b>, 저녁 → 오오야마 모츠나베·카구라 스키야키 · 12/8(화) 점심 → 코하루 우동 · 12/9(수) 히타 점심 → BOWL·토마리기, 저녁 → 스시 타가미(예약)·사시스·이치무진</small></div>
     <div id="foodBox">
       <div class="seg"><button data-cat="meal" class="on">🍣 식사</button><button data-cat="snack">🍡 간식</button><button data-cat="coffee">☕ 커피</button></div>
-      <div class="seg sm"><button data-rg="fuk" class="on">후쿠오카</button><button data-rg="hita">히타 (이번엔 안 가요)</button><button data-rg="yufu">유후인 (12/7~9)</button><button data-rg="all">전체</button></div>
+      <div class="seg sm"><button data-rg="fuk" class="on">후쿠오카</button><button data-rg="hita">히타 (12/9 점심)</button><button data-rg="yufu">유후인 (12/8~9)</button><button data-rg="all">전체</button></div>
       <div class="map"></div>
       <div class="plw"></div>
     </div>
-    <div class="kai" style="margin-top:14px"><b>저녁은 어디서?</b> 12/7·12/8 저녁은 료칸 가이세키. 밖에서 먹는 저녁은 <b>12/6(일)</b>, <b>12/9(수)</b> 두 번이에요. 일요일엔 타가미가 쉬어서 12/6은 모츠나베나 오스시마치, 12/9에 스시 타가미나 빈초. 모츠쇼는 수요일 휴무예요.</div>
+    <div class="kai" style="margin-top:14px"><b>저녁은 어디서?</b> 12/8 저녁만 료칸 가이세키. 밖에서 먹는 저녁은 <b>12/6(일)</b>, <b>12/7(월)</b>, <b>12/9(수)</b> 세 번이에요. 타가미는 일요일, 모츠쇼는 수요일에 쉬어요.</div>
   </section>
 
   <section class="view" id="v-see">
     <h2>⛩️ 볼거리</h2>
     <p class="lead">걷는 거리가 짧은 곳 위주예요. 지도 번호는 목록 번호와 같아요.</p>
     <div id="seeBox">
-      <div class="seg sm"><button data-rg="fuk" class="on">후쿠오카</button><button data-rg="hita">히타</button><button data-rg="yufu">유후인</button><button data-rg="beppu">벳푸 (선택)</button></div>
+      <div class="seg sm"><button data-rg="fuk" class="on">후쿠오카</button><button data-rg="hita">히타</button><button data-rg="yufu">유후인</button><button data-rg="beppu">벳푸 (12/9)</button></div>
       <div class="map"></div>
       <div class="plw"></div>
     </div>
@@ -700,7 +657,7 @@ footer a{color:var(--muted)}
 
   <section class="view" id="v-shop">
     <h2>🛍️ 쇼핑</h2>
-    <p class="lead">무거운 건 마지막 날 하카타에서. 히타 간장·유후인 롤케이크는 그 동네에서만 사요.</p>
+    <p class="lead">무거운 건 12/9 저녁 하카타에서. 유후인 롤케이크는 12/8, 히타 간장·사케는 12/9 투어 중에만 살 수 있어요.</p>
 
     <div class="callout"><b>11월부터 면세가 바뀌었어요</b><br>가게에서 세금 포함 가격으로 결제하고, 출국할 때 공항에서 돌려받는 방식이에요.</div>
     <div class="box">
@@ -713,7 +670,7 @@ footer a{color:var(--muted)}
         <li class="lose">영수증 하나에 있는 물건 중 하나라도 빠지면 그 영수증 전체가 환급 안 돼요. 다 들고 가기.</li>
         <li class="lose">일본에서 먹거나 쓴 물건은 환급 안 돼요.</li>
         <li class="ok">예전 소모품 ¥50만 한도는 없어졌어요.</li>
-        <li class="ok">한큐 백화점 면세 카운터는 30분~1시간 줄이 생길 수 있어요. 12/9 오후에 여유 있게.</li>
+        <li class="ok">한큐 백화점 면세 카운터는 30분~1시간 줄이 생길 수 있어요. 12/7 텐진 쇼핑 때 몰아서 사거나 12/9 저녁에.</li>
       </ul>
     </div>
 
@@ -722,7 +679,7 @@ footer a{color:var(--muted)}
       <li><b>명란젓 · 다시팩</b> · 하카타<small>후쿠야(데이토스, 8:00~21:00), 쇼보안·가야노야 다시팩(데이토스 1층). 명란은 보냉 포장, 마지막 날 사기.</small></li>
       <li><b>낱개 포장 과자 · 야메차</b> · 하카타<small>한큐 백화점 지하. 조금씩 골라 담기 좋아요.</small></li>
       <li><b>약 · 화장품 · 과자</b> · 하카타<small>돈키호테 나카스점(24시간).</small></li>
-      <li><b>간장 · 폰즈 · 은어간장</b> · 히타<small>하라지로자에몬(마메다마치점은 수·목 휴무, 우리 날짜 12/7 월요일 OK), 히나고텐 시음. 마루마타쇼유는 현지인이 사는 집, 평일만.</small></li>
+      <li><b>간장 · 폰즈 · 은어간장</b> · 히타<small>12/9(수) 투어 자유시간에. 하라지로자에몬 <b>마메다마치점은 수·목 휴무라 우리 날짜엔 닫혀요</b>(본점은 매일). 히나고텐 시음, 마루마타쇼유는 평일 영업. 액체라 부치는 짐에.</small></li>
       <li><b>사케</b> · 히타<small>쿤초 양조장에서 시음하고 고르기.</small></li>
       <li><b>유자후추 · 롤케이크 · 쿠키</b> · 유후인<small>유노쓰보 거리. B-speak 롤케이크(보냉팩), 링곤 쿠키(개별 포장, 수 휴무).</small></li>
     </ul>
@@ -782,7 +739,7 @@ footer a{color:var(--muted)}
     <div id="xsPane-cat" hidden><div class="xs-cat" id="xsCat"></div></div>
     <div id="xsPane-add" hidden>
       <form class="xs-form" id="xsForm" autocomplete="off">
-        <div><label for="xsTitle">무엇</label><input id="xsTitle" required placeholder="예: 이치란 라멘 2인, 유후인노모리 특급권"></div>
+        <div><label for="xsTitle">무엇</label><input id="xsTitle" required placeholder="예: 이치란 라멘 2인, 하카타역 코인로커"></div>
         <div class="xs-2">
           <div><label for="xsPlace">어디서</label><input id="xsPlace" placeholder="예: 하카타역, 캐널시티"></div>
           <div><label for="xsDate">날짜</label><input id="xsDate" type="date" min="2026-11-01" max="2026-12-31"></div>
@@ -807,10 +764,18 @@ footer a{color:var(--muted)}
     <h2>✅ 준비</h2>
     <p class="lead">체크 표시는 이 휴대폰에만 저장돼요.</p>
     <ul class="check" id="check">
-      <li><label><input type="checkbox" data-k="course"><span><b>코스 정하기</b><small>엄마랑 상의</small></span></label></li>
-      <li><label><input type="checkbox" data-k="air"><span><b>✅ 항공권 발권 완료 (2명)</b><small>에어서울 왕복 RS457 12/6 14:25 + RS434 12/10 10:00 · 짐 15kg 포함 · 엄마 ₩277,600 · 나 ₩296,600 (쿠폰 4만원씩) · 예약번호는 WON트래블 앱 예약내역에서 확인</small></span></label></li>
-      <li><label><input type="checkbox" data-k="ryokan"><span><b>숙소 예약 (WON트래블, 11/30까지)</b><small>✅ ① 바이엔 12/8 본관 (예약 완료) ·  JAPANESE WESTERN, TWIN BEDS, 3 FUTON BEDS, MAIN BUILDING 조/석식 (내 계정) · ✅ ② 하카타 그린 호텔 1호관 12/6~8 2박 (엄마 계정, ₩303,967) · ✅ ③ 같은 방 12/9 1박 (내 계정, ₩187,164) · 12/8 캐리어는 호텔 유료 보관 또는 역 코인로커</small></span></label></li>
-      <li><label><input type="checkbox" data-k="bus"><span><b>특급 지정석</b><small>12/8 하카타 → 유후인 특급 유후 (09:00쯤) · 12/9 벳푸 → 하카타 특급 소닉 (13:30쯤). JR큐슈 인터넷 예약에서, 시간은 예약할 때 확인</small></span></label></li>
+      <li class="ck-h">예약 · 끝</li>
+      <li><label><input type="checkbox" data-k="air"><span><b>✅ 항공권 발권 (2명)</b><small>에어서울 RS457 12/6 14:25 · RS434 12/10 10:00 · 짐 15kg 포함</small></span></label></li>
+      <li><label><input type="checkbox" data-k="ryokan"><span><b>✅ 숙소 3건</b><small>그린 1호관 12/6~8(엄마 계정) · 바이엔 12/8 · 그린 1호관 12/9(내 계정)</small></span></label></li>
+      <li><label><input type="checkbox" data-k="bus2"><span><b>✅ 12/8 고속버스 유후인호</b><small>11:18 하카타 버스터미널 · 좌석 05C·10D</small></span></label></li>
+      <li><label><input type="checkbox" data-k="fx"><span><b>✅ 환전 ¥20,000</b><small>11/29 · 100엔 = 838.51원</small></span></label></li>
+      <li class="ck-h">출발 전에 할 일</li>
+      <li><label><input type="checkbox" data-k="buspay"><span><b>고속버스 결제 끝났는지 확인</b><small>highwaybus 예약 메일의 결제 링크 · 미결제면 자동 취소될 수 있어요</small></span></label></li>
+      <li><label><input type="checkbox" data-k="tour"><span><b>12/9 버스투어 확정 알림 받기</b><small>마이리얼트립 "내 여행" · 기내용 가방 실을 수 있는지, 가마도지옥 입장료 포함인지 문의</small></span></label></li>
+      <li><label><input type="checkbox" data-k="bincho"><span><b>히츠마부시 빈초 12/7(월) 12:00 예약</b><small>2인 · 히토사라 온라인 또는 전화</small></span></label></li>
+      <li><label><input type="checkbox" data-k="baien"><span><b>바이엔에 도착 시간 연락 (12/7까지)</b><small>12/8 16:30쯤 도착 · 19시 전 체크인 · 전세탕 예약 부탁</small></span></label></li>
+      <li><label><input type="checkbox" data-k="tagami"><span><b>(선택) 스시 타가미 12/9 저녁 예약</b></span></label></li>
+      <li class="ck-h">챙길 것</li>
       <li><label><input type="checkbox" data-k="vjw"><span><b>Visit Japan Web 등록 (2명)</b></span></label></li>
       <li><label><input type="checkbox" data-k="esim"><span><b>eSIM · 트래블카드 · 엔화 현금</b><small>시골 가게·공중탕은 현금만 받는 곳도 있어요</small></span></label></li>
       <li><label><input type="checkbox" data-k="coat"><span><b>따뜻한 외투 · 미끄럽지 않은 신발</b><small>온천 거리는 언덕·돌길이 많아요</small></span></label></li>
@@ -1111,106 +1076,12 @@ annotate(document.querySelector('.wrap'));calc();
 fetch('https://open.er-api.com/v6/latest/JPY').then(r=>r.json()).then(j=>{if(j&&j.rates&&j.rates.KRW){RATE=j.rates.KRW;Q('#rateSrc').textContent='100엔 = '+(RATE*100).toFixed(1)+'원 (실시간)';refreshWon()}}).catch(()=>{});
 
 
-// 숙소 가격 비교 (11/29 조회 · 2인 1박, 원)
-const R1=(()=>{const Y=y=>Math.round(y*YEN);
-  // [이름, 식사, 메모, WON, 라쿠텐, 쟈란, 부킹, 링크, R키]
-  return [
-  ['✅ 바이엔 가든 리조트 · 본관 (예약 완료)','2식','본관 화양실 36㎡ · 싱글침대 2 + 이불 3 · 전세 노천탕 2곳 무료(예약제) · 결제 카드 ₩168,514 + 꿀머니 ₩220,635 · 입욕세 ¥500 현지 결제',389149,Y(70180),Y(70180),504458,'https://wontravel.tourvis.com/hotel/detail/20140?type=HOTEL&division=hotel&id=20140&guests=2&in=2026-12-08&out=2026-12-09&nationCode=JP&pageType=quickSearch',''],
-  ].map(r=>{const v=r.slice(3,7);const lo=Math.min(...v.filter(x=>x!=null));const si=['WON트래블','라쿠텐','쟈란','부킹닷컴'][v.indexOf(lo)];return {r,v,lo,si}}).sort((a,b)=>a.lo-b.lo)})();
-(function(){
-  const Y=y=>Math.round(y*YEN);const W=v=>v==null?'<span class="eq">–</span>':'₩'+v.toLocaleString('ko-KR');
-  const nm=r=>'<a href="'+r[7]+'" target="_blank" rel="noopener">'+r[0]+'</a>';
-  const meal=r=>r[1]==='석식'?'🍱 석식 (아침은 플랜 따라)':'🍱 저녁+아침';
-  Q('#scRyo').innerHTML=R1.map(({r,v,lo},i)=>'<tr'+(i<2?' class="fwpk"':'')+'><td class="code"><b>'+nm(r)+'</b><small>'+meal(r)+' · '+r[2]+'</small></td>'+v.map(x=>'<td class="r'+(x===lo?' lo':'')+'">'+W(x)+'</td>').join('')+'</tr>').join('');
-  Q('#scRyoNote').innerHTML='WON트래블 할인가(기본 5% + 연말 쿠폰 + 추가 쿠폰)이고 <b>환불불가</b>예요. 예약할 방 이름은 <b>JAPANESE WESTERN, TWIN BEDS, 3 FUTON BEDS, MAIN BUILDING</b> (조/석식 포함). 엔 가격은 100엔=844원.';
-  const r1=Q('#r1Stay');if(r1)r1.innerHTML=R1.slice(0,10).map(({r,lo,si},i)=>'<tr'+(i<2?' class="fwpk"':'')+'><td class="code"><b>'+nm(r)+'</b><small>'+meal(r)+' · '+r[2]+'</small></td><td class="r"><b>'+W(lo)+'</b></td><td>'+si+'</td></tr>').join('');
-  const rs=Q('#ryoSum');if(rs)rs.innerHTML='<div class="tw"><table><thead><tr><th>료칸 (12/8 1박)</th><th class="r">2인 · 저녁 포함</th></tr></thead><tbody>'+R1.slice(0,6).map(({r,lo,si})=>'<tr><td><b>'+nm(r)+'</b><small style="display:block;color:var(--muted)">'+r[2]+'</small></td><td class="r"><b>'+W(lo)+'</b><small style="display:block;color:var(--muted)">'+si+'</small></td></tr>').join('')+'</tbody></table></div>';
-  // [이름, 메모, [12/6 WON, 타사], [12/7 WON, 타사], [12/9 WON, 타사], 타사 이름, HB키]
-  // [이름, 메모, 2박(쿠폰 적용), 2박 쿠폰, 12/9(해외 10%)]
-  const HT=[
-    ['하카타 그린 호텔 1호관','하카타역 265m · 슈페리어 트윈 금연 · 아고다 8.7 · 구글 4.1',303966,'해외 10% + 2만',197163],
-    ['프린스 스마트 인 하카타','역 484m · 트윈 · 아고다 8.7 · 구글 4.2',362643,'연말 20% + 2만',222842],
-    ['시즈테츠 호텔 프레지오 하카타','역 532m · 트윈 금연 · 환불 가능 · 아고다 8.6 · 구글 4.2',387900,'연말 20% + 2만',248393],
-    ['하카타 그린 호텔 아넥스','역 218m · 할리우드 트윈 금연 · 아고다 8.8 · 구글 4.2',489854,'연박 20% + 2만',213634]
-  ];
-  Q('#scHB').innerHTML=HT.map((h,i)=>'<tr'+(i===0?' class="fwpk"':'')+'><td class="code"><b>'+(i===0?'⭐ ':'')+h[0]+'</b><small>'+h[1]+'</small></td><td class="r">'+W(h[2])+'<small style="display:block;color:var(--muted)">'+h[3]+'</small></td><td class="r">'+W(h[4])+'</td><td class="r"><b>'+W(h[2]+h[4])+'</b></td></tr>').join('');
-  // 상단 요약
-  const FL=574200,CL=303967+187164;
-  const P=R1.slice(0,1).map(x=>['바이엔 본관 ('+x.si+') + 하카타 그린 호텔 1호관 3박',x.lo+CL]);
-  Q('#scTop').innerHTML='<div class="row"><div><div class="sub">예약 예정 · 2인 숙소 4박</div><div class="big">₩'+P[0][1].toLocaleString('ko-KR')+'</div></div><div style="text-align:right"><div class="sub">항공(짐 포함) 더하면</div><b>₩'+(P[0][1]+FL).toLocaleString('ko-KR')+'</b><div class="sub">1인 ₩'+Math.round((P[0][1]+FL)/2).toLocaleString('ko-KR')+'</div></div></div>'+
-    '<table class="rpt" style="margin-top:8px"><tbody>'+P.map((p,i)=>'<tr'+(i===0?' class="lo"':'')+'><td>'+p[0]+'</td><td class="r">숙소 ₩'+p[1].toLocaleString('ko-KR')+'</td><td class="r"><b>1인 '+man1((p[1]+FL)/2)+'</b></td></tr>').join('')+'</tbody></table><p class="sub" style="margin:4px 0 0">하카타 12/6·7·9 + 유후인 12/8. 1인 금액은 항공 ₩574,200(2인 결제액, 에어서울 왕복 짐 포함)을 더해 반으로 나눈 값. 식비·교통 제외.</p>';
-})();
-
-
-// WON트래블 항공 (won-flights.json)
-fetch('won-flights.json?'+Date.now()).then(r=>r.json()).then(d=>{
-  const W=v=>'₩'+v.toLocaleString('ko-KR');const L=d.list;const pk=L.find(x=>x.o===d.picked.o&&x.r===d.picked.r)||L[0];
-  const row=(x,i)=>'<tr'+(x===pk?' class="fwpk"':'')+'><td class="code"><b>'+x.o+'</b> '+x.on+'<small>'+x.od+'→'+x.oa+' · '+x.ofare+(x.seats<=3?' · <span style="color:var(--bad)">잔여 '+x.seats+'석</span>':'')+'</small></td><td class="code"><b>'+x.r+'</b> '+x.rn+'<small>'+x.rd+'→'+x.ra+' · '+x.rfare+'</small></td><td class="r"><b>'+W(x.woori)+'</b><small style="display:block;color:var(--muted)">기본 '+W(x.base)+'</small></td><td class="r">'+W(x.woori*2)+'</td></tr>';
-  Q('#wonFly').innerHTML='<p class="lead"><b>우리 WON트래블</b>에서 12/6(일) → 12/10(목) 왕복 직항을 조회했어요. 조건은 <b>가는 날 11:00~16:00 출발</b>, <b>오는 날 10:00~17:00 출발</b>, <b>왕복 모두 위탁 짐 포함 운임</b>만. 가격은 1인 왕복이고 우리카드로 결제할 때 값이에요.</p>'+
-   '<div class="box fwtop"><div class="row"><div><div class="sub">예약 예정 · '+pk.o+' + '+pk.r+(d.special?' · 우리카드 특가':'')+'</div><div class="big">1인 '+W(d.special||pk.woori)+'</div></div><div style="text-align:right"><div class="sub">2인</div><b>'+W((d.special||pk.woori)*2)+'</b><div class="sub">짐 15kg씩 포함</div></div></div>'+
-   '<p class="sub" style="margin:6px 0 0">'+pk.on+' '+pk.od+' 출발 → '+pk.oa+' 도착 · 오는 날 '+pk.rd+' 출발 → '+pk.ra+' 도착 · 운임 <b>'+pk.ofare+'</b>'+(pk.seats<=3?' · <b style="color:var(--bad)">가는 편 남은 좌석 '+pk.seats+'석</b>':'')+'</p></div>'+
-   '<div class="tw"><table class="fwt"><thead><tr><th>가는 편 12/6</th><th>오는 편 12/10</th><th class="r">1인 왕복<br><small>우리카드</small></th><th class="r">2인</th></tr></thead><tbody>'+L.slice(0,30).map(row).join('')+'</tbody></table></div>'+
-   '<p class="note">'+d.updatedAt+' 조회 · '+d.source+'. 같은 비행기라도 <b>특가석</b>(짐 없음)이 따로 떠요. 위 운임 이름(할인석·STANDARD·스마트운임 등)을 확인하세요. 트래블월렛 체크카드로 결제하면 1인 1만원 더 싸고, 회원 쿠폰이 결제 화면에서 더 빠질 수 있어요. 가격·좌석은 수시로 바뀌어요. WON트래블은 <b>우리카드 앱 → WON트래블 → 항공권 검색</b>으로 들어가야 할인이 붙어요.</p>';
-}).catch(()=>{Q('#gFly').style.display=''});
-
-// 항공 가격 모니터링 (flight-watch.json)
-(function(){
-  const fmt=n=>'₩'+Number(n).toLocaleString('ko-KR');
-  const man=n=>(Math.round(n/1000)/10).toFixed(1)+'만원';
-  // 부치는 짐 15kg 1개 (항공사 규정 · 2026-11-27 확인)
-  const BAG={LJ:{inc:1,t:'15kg 포함 (모든 운임)'},KE:{inc:1,t:'포함'},OZ:{inc:1,t:'포함'},
-    ZE:{fee:45000,t:'특가엔 없음 · 15kg 사전구매 ₩45,000'},RS:{fee:40000,t:'특가엔 없음 · 15kg 사전구매 ₩40,000 (48시간 이내 ₩45,000)'},
-    BX:{fee:37000,t:'특가엔 없음 · 15kg 스마트 번들 ₩37,000 (좌석 지정 포함)'},'7C':{fee:40000,t:'베이직 운임엔 없음 · 15kg 사전구매 ₩40,000 (공항 ₩75,000)'},TW:{fee:40000,t:'이벤트 운임엔 없음 · 15kg 사전구매 ₩40,000'}};
-  // 짐값 출처: 비건뉴스 2026-10-16(제주항공), baby.tali.kr 2026-11-02 수정(9/29 기준 항공사별 15kg 사전구매) · 결제 화면에서 다시 확인
-  const bag=c=>BAG[c.slice(0,2)]||{fee:null,t:'확인 필요'};
-  const withBag=x=>{const b=bag(x.c);return b.inc?x.p:(b.fee!=null?x.p+b.fee:null)};
-  fetch('flight-watch.json?'+Date.now()).then(r=>r.json()).then(fw=>{
-    const H=fw.history||[];const last=H[H.length-1]||{out:{},ret:{}};const prev=H.length>1?H[H.length-2]:null;
-    const price=(side,c)=>(fw[side].find(x=>x.c===c)||{}).p;
-    // 일정 탭 가격 채우기
-    QA('[data-fw]').forEach(el=>{const [side,c]=el.dataset.fw.split(':');const v=price(side,c);if(v)el.textContent=fmt(v)});
-    const sum=spec=>spec.split(',').reduce((a,x)=>{const [side,c]=x.split(':');return a+(price(side,c)||0)},0);
-    QA('[data-fwsum]').forEach(el=>{const v=sum(el.dataset.fwsum);if(v)el.textContent=fmt(v)});
-    QA('[data-fwsum2]').forEach(el=>{const v=sum(el.dataset.fwsum2);if(v)el.textContent=fmt(v*2)});
-    QA('[data-fwman]').forEach(el=>{const v=sum(el.dataset.fwman);if(v)el.textContent=man(v)});
-    QA('[data-fwdate]').forEach(el=>el.textContent=fw.updatedAt.slice(5,10).replace('-','/'));
-    // 상단 요약
-    const po=fw.picked.out,pr=fw.picked.ret;const cur=(price('out',po)||0)+(price('ret',pr)||0);
-    const pv=prev?((prev.out[po]||0)+(prev.ret[pr]||0)):0;const d=pv?cur-pv:0;
-    const minO=[...fw.out].sort((a,b)=>a.p-b.p)[0],minR=[...fw.ret].sort((a,b)=>a.p-b.p)[0];
-    const dtxt=d>0?'<span class="up">▲ '+fmt(d)+'</span>':d<0?'<span class="dn">▼ '+fmt(-d)+'</span>':'<span class="eq">변동 없음</span>';
-    Q('#fwTop').innerHTML='<div class="row"><div><div class="sub">확정 조합 1인 · 운임만, 짐 빼고 ('+po+' + '+pr+')</div><div class="big">'+fmt(cur)+'</div></div><div style="text-align:right"><div class="sub">어제 대비</div>'+dtxt+'<div class="sub">2인 운임 '+fmt(cur*2)+'</div></div></div>'+
-      '<p class="sub" style="margin:8px 0 0">운임만 보면 최저 조합: '+minO.c+' '+minO.d+' ('+fmt(minO.p)+') + '+minR.c+' '+minR.d+' ('+fmt(minR.p)+') = <b>'+fmt(minO.p+minR.p)+'</b></p>'+
-      (()=>{const fo=bag(po).inc?0:bag(po).fee,fr=bag(pr).inc?0:bag(pr).fee;if(fo==null||fr==null)return '';const t=cur*2+fo+fr;return '<p class="sub" style="margin:8px 0 0">🧳 <b>우리 계획 (2인 · 큰 캐리어 1개만 부침)</b><br>운임 '+fmt(cur*2)+' + 짐 가는 편 '+fmt(fo)+' + 오는 편 '+fmt(fr)+' = <b>'+fmt(t)+'</b> (1인당 '+fmt(t/2)+')<br><small>각자 1개씩 부치면 1인 '+fmt(cur+fo+fr)+'</small></p>'})()+'<p class="sub" style="margin:4px 0 0">마지막 확인 '+fw.updatedAt+' (한국 시간)</p>';
-    const rows=(side,pick)=>[...fw[side]].sort((a,b)=>a.p-b.p).map(x=>{const pvv=prev&&prev[side][x.c];const dd=pvv?x.p-pvv:null;
-      const dt=dd==null?'<span class="eq">새로 보임</span>':Math.abs(dd)<1000?'<span class="eq">–</span>':dd>0?'<span class="up">▲'+(dd/1000).toFixed(1)+'천</span>':dd<0?'<span class="dn">▼'+(-dd/1000).toFixed(1)+'천</span>':'<span class="eq">–</span>';
-      const b=bag(x.c),wb=withBag(x);return '<tr'+(x.c===pick?' class="fwpk"':'')+'><td class="code"><b>'+x.c+(x.c===pick?' ⭐':'')+'</b><small>'+x.a+'</small><small class="bg'+(b.inc?' ok':'')+'">🧳 '+b.t+'</small></td><td>'+x.d+' → '+x.r+'</td><td class="r">'+fmt(x.p)+'</td><td class="r"><b>'+(wb?fmt(wb):'확인')+'</b></td><td class="r">'+dt+'</td></tr>'}).join('');
-    Q('#fwOut').innerHTML=rows('out',po);Q('#fwRet').innerHTML=rows('ret',pr);
-    Q('#fwOutH').textContent='가는 편 · '+fw.rules.out.label+' · '+fw.rules.out.from+'~'+fw.rules.out.to+' 출발';
-    Q('#fwRetH').textContent='오는 편 · '+fw.rules.ret.label+' · '+fw.rules.ret.from+'~'+fw.rules.ret.to+' 출발';
-    // 다른 날짜 조합
-    if(fw.combos){const base=cur+(withBag(fw.ret.find(x=>x.c===pr)||{c:'',p:0})||0)-((fw.ret.find(x=>x.c===pr)||{}).p||0);
-      const cs=fw.combos.map(c=>{const o=c.out.list[0];const rs=(c.ret.list||[]).filter(x=>withBag(x));const r=rs.sort((a,b)=>withBag(a)-withBag(b))[0];if(!o||!r)return null;return {c,o,r,t:o.p+withBag(r),f:o.p+(c.ret.list[0]?c.ret.list[0].p:r.p)}}).filter(Boolean).sort((a,b)=>a.t-b.t);
-      Q('#fwCombo').innerHTML=cs.map(({c,o,r,t,f},i)=>{const isPick=c.out.date===fw.rules.out.date&&c.ret.date===fw.rules.ret.date;const dd=t-base;
-      const ph=prev&&prev.combos&&prev.combos[c.key];
-      return '<tr'+(isPick?' class="fwpk"':'')+'><td><b>'+(i+1)+'. '+c.label+'</b>'+(isPick?'<small style="display:block;color:var(--accent)">확정 일정</small>':'')+'</td><td>'+o.c+' '+o.d+' <small>'+fmt(o.p)+'</small><br>'+r.c+' '+r.d+' <small>'+fmt(r.p)+(bag(r.c).inc?' · 짐 포함':' + 짐 '+fmt(bag(r.c).fee))+'</small></td><td class="r"><b>'+fmt(t)+'</b><small style="display:block" class="eq">운임만 '+fmt(f)+'</small>'+(isPick?'':'<small style="display:block" class="'+(dd<0?'dn':'up')+'">'+(dd<0?'▼ ':'▲ ')+fmt(Math.abs(dd))+'</small>')+'</td></tr>'}).join('');
-      Q('#fwComboNote').textContent=fw.comboNote}
-    // 차트
-    const pts=H.map(h=>({d:h.date.slice(5).replace('-','/'),v:(h.out[po]||0)+(h.ret[pr]||0)})).filter(x=>x.v);
-    if(pts.length){const W=320,Hh=120,P=24;const vs=pts.map(x=>x.v);let mn=Math.min(...vs),mx=Math.max(...vs);if(mx-mn<20000){mn-=10000;mx+=10000}
-      const X=i=>P+(pts.length===1?(W-2*P)/2:i*(W-2*P)/(pts.length-1)),Y=v=>Hh-P-(v-mn)/(mx-mn)*(Hh-2*P);
-      const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
-      Q('#fwChart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="확정 조합 가격 흐름"><path d="'+line+'" fill="none" stroke="var(--accent)" stroke-width="2.5"/>'+pts.map((p,i)=>'<circle cx="'+X(i)+'" cy="'+Y(p.v)+'" r="3.5" fill="var(--accent)"/><text x="'+X(i)+'" y="'+(Hh-6)+'" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">'+p.d+'</text><text x="'+X(i)+'" y="'+(Y(p.v)-8)+'" font-size="10" text-anchor="middle" fill="currentColor">'+(p.v/10000).toFixed(1)+'만</text>').join('')+'</svg>';
-      Q('#fwHist').textContent='날짜별 1인 합계 ('+po+' + '+pr+'). 매일 아침 한 점씩 늘어나요.'}
-    Q('#fwSrc').textContent='출처: '+fw.source+'. 표시 가격은 Google 항공권 검색 결과로, 항공사 앱·결제 단계 가격과 다를 수 있어요. 짐 규정: 이스타항공 위탁수하물 사전구매 안내(공식), 진에어 전 운임 15kg 포함(시사저널e 2024-10), 에어서울 특가 15kg ₩40,000(2023-11 규정 변경 기사), 에어부산 특가 무료 수하물 없음(2026-08). 가장 싼 운임 기준이라 결제 화면에서 한 번 더 확인하세요.';
-  }).catch(()=>{const t=Q('#fwTop');if(t)t.innerHTML='<p class="muted">가격 파일을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>'});
-})();
 // 지도 + 장소 목록 (먹거리·볼거리·쇼핑)
 (function(){
-  const RGN={fuk:{n:'후쿠오카 · 하카타',when:'12/6(일) 저녁 · 12/9(수) 오후 · 12/10(목) 아침',days:[0,3,4]},
-    hita:{n:'히타',when:'12/7(월) 낮',days:[1]},
-    yufu:{n:'유후인',when:'12/7(월) 저녁 ~ 12/9(수) 오전',days:[1,2,3]},
-    beppu:{n:'벳푸 (선택)',when:'12/8(화) 가고 싶으면',days:[2]}};
+  const RGN={fuk:{n:'후쿠오카 · 하카타',when:'12/6(일) 저녁 · 12/7(월) 종일 · 12/9(수) 저녁 · 12/10(목) 아침',days:[0,1,3,4]},
+    hita:{n:'히타',when:'12/9(수) 13:00~14:30 · 버스투어 자유시간',days:[3]},
+    yufu:{n:'유후인',when:'12/8(화) 13:30 ~ 12/9(수) 10:15',days:[2,3]},
+    beppu:{n:'벳푸',when:'12/9(수) 11:20~12:00 · 가마도지옥 40분',days:[3]}};
   const CAT={meal:['#c8553d','🍣'],snack:['#b7791f','🍡'],coffee:['#6b4f3a','☕'],sight:['#2c3a63','⛩️'],shop:['#2f7d55','🛍️']};
   const WD='일월화수목금토',DT={0:'12/6',1:'12/7',2:'12/8',3:'12/9',4:'12/10'};
   function warn(r,off){if(!off)return '';const hit=RGN[r].days.filter(d=>off.includes(d));if(!hit.length)return '';
