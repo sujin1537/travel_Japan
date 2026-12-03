@@ -406,6 +406,21 @@ footer a{color:var(--muted)}
 .pick-box ul{list-style:none;margin:0;padding:0}
 .pick-box li{padding:9px 0;border-top:1px solid var(--line)}
 .pick-box li b{font-size:14.5px}.pick-box li small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5;margin:2px 0 4px}
+
+.fp-h{display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 8px}
+.fp-h h3{margin:0;font-size:16px}.fp-h small{color:var(--muted);font-size:12px}
+.fp-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,62%);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:none}
+.fp-row::-webkit-scrollbar{display:none}
+.fp{scroll-snap-align:start;text-align:left;border:0;padding:0;background:var(--paper);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column}
+.fp img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--soft)}
+.fp .in{padding:9px 11px 11px}
+.fp .k{font-size:11.5px;color:var(--muted);font-weight:700}
+.fp b{display:block;font-size:14.5px;line-height:1.3;margin:2px 0 4px}
+.fp p{margin:0;font-size:12.5px;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fp .hr{font-size:11.5px;color:var(--soft-ink);font-weight:700;margin-top:6px}
+.fp .tg{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin:6px 4px 0 0;background:var(--best);color:#8a5a00}
+.fp .tg.ok{background:#e4f6ea;color:#1f6b43}.fp .tg.no{background:#fde8e4;color:#b3412b}
+@media (min-width:700px){.fp-row{grid-auto-columns:minmax(220px,32%)}}
 </style>
 </head>
 <body>
@@ -457,20 +472,20 @@ footer a{color:var(--muted)}
         <li><span class="t">14:25</span><div><b>✅ 인천 T2 → 후쿠오카 · 에어서울 RS457</b><span>15:55 도착. 위탁 15kg 포함</span></div></li>
         <li><span class="t">16:40</span><div><b>국제선 → 하카타역 · 니시테쓰 직행버스</b><span>국제선 1층, 약 20분 ¥400. 지쿠시 출구 쪽에 내려서 호텔까지 3분</span></div></li>
         <li><span class="t">17:30</span><div><b>✅ 하카타 그린 호텔 1호관 체크인 (2박)</b><span>짐 풀고 우산 챙겨서 다시 역으로</span></div></li>
-        <li><span class="t">18:30</span><div><b>저녁 · 키와미야 함바그 하카타역 지하가점</b><span>하카타역 지하라 비 안 맞아요. 줄이 길면 역 직결 사시스 마잉구점이나 토이치 돈카츠</span><br><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=極味や 博多駅地下街店" target="_blank" rel="noopener">📍 키와미야</a><button class="pl" data-p="sashisu">사시스 마잉구</button><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=とい市 博多" target="_blank" rel="noopener">📍 토이치</a></div></li>
+        <li><span class="t">18:30</span><div><b>저녁 · 키와미야 함바그 하카타역 지하가점</b><span>하카타역 지하라 비 안 맞아요. 줄이 길면 역 직결 사시스 마잉구점이나 토이치 돈카츠</span><br><button class="pl" data-p="kiwamiya">키와미야</button><button class="pl" data-p="sashisu">사시스 마잉구</button><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=とい市 博多" target="_blank" rel="noopener">📍 토이치</a></div></li>
         <li><span class="t">19:45</span><div><b>하카타역 구경 · 한큐 지하 · 드럭스토어</b><span>한큐 백화점 지하 식품관(20:00까지)에서 명란·과자 미리 보기, 지쿠시 출구 쪽 오가 드럭스토어. 일찍 쉬기</span><br><button class="pl" data-p="hankyu">하카타 한큐</button><button class="pl" data-p="fukuya">후쿠야 명란</button><button class="pl" data-p="ogadrug">오가 드럭</button></div></li>
-        <li><span class="t">밤</span><div><span class="opt">선택</span><b>하카타역 크리스마스 마켓</b><span>역 앞 광장(야외), 일요일 23:00까지. 호텔 바로 앞이라 비가 그치면 잠깐. 아니면 12/9 밤에</span><br><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=博多駅 クリスマスマーケット" target="_blank" rel="noopener">📍 크리스마스 마켓</a></div></li>
+        <li><span class="t">밤</span><div><span class="opt">선택</span><b>하카타역 크리스마스 마켓</b><span>역 앞 광장(야외), 일요일 23:00까지. 호텔 바로 앞이라 비가 그치면 잠깐. 아니면 12/9 밤에</span><br><button class="pl" data-p="xmas">크리스마스 마켓</button></div></li>
       </ul></div></article>
 
     <article class="day" data-c="kyushu" data-d="2"><button class="day-top"><div class="th"><img src="img/f/kushida.jpg" alt=""><i>DAY 2</i></div><div class="di"><span class="d">12/7 월 · 시내 · 텐진 ☔</span><b>정원 · 신사 · 텐진 · 빈초 · 캐널시티</b><span>비 오는 날이라 지하철·지하상가·아케이드 위주</span></div><div class="chev">›</div></button>
       <div class="db"><ul class="tl">
         <li><span class="t">08:00</span><div><b>아침 · 키스이마루 생선 정식</b><span>하카타역 지하, 7:30부터. 밥·명란·다카나 무한 리필. 코메다 커피 모닝도 가까워요</span><br><button class="pl" data-p="kisuimaru">키스이마루</button><button class="pl" data-p="komeda">코메다 커피</button></div></li>
-        <li><span class="t">09:30</span><div><b>라쿠스이엔 · (스미요시 신사)</b><span>하카타역에서 걸어서 15분, 비 많이 오면 택시. 입장 ¥100, 다다미방에서 말차 세트 ¥300 마시며 비 오는 정원 보기. 스미요시 신사는 바로 옆이라 비 약하면 같이</span><br><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=楽水園 博多" target="_blank" rel="noopener">📍 라쿠스이엔</a><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=住吉神社 博多" target="_blank" rel="noopener">📍 스미요시 신사</a></div></li>
+        <li><span class="t">09:30</span><div><b>라쿠스이엔 · (스미요시 신사)</b><span>하카타역에서 걸어서 15분, 비 많이 오면 택시. 입장 ¥100, 다다미방에서 말차 세트 ¥300 마시며 비 오는 정원 보기. 스미요시 신사는 바로 옆이라 비 약하면 같이</span><br><button class="pl" data-p="rakusuien">라쿠스이엔</button><button class="pl" data-p="sumiyoshi">스미요시 신사</button></div></li>
         <li><span class="t">10:45</span><div><b>구시다 신사 · 가와바타 아케이드</b><span>하카타 기온 야마카사 장식 가마. 지붕 있는 상점가 따라 나카스카와바타역 → 지하철 1정거장 텐진</span><br><button class="pl" data-p="kushida">구시다 신사</button></div></li>
         <li><span class="t">11:30</span><div><b>점심 · 스시 사카바 사시스 원빌딩점</b><span>텐진역 직결 · 현장 대기라 11:30 전 도착. 줄이 길면 효탄스시 본점(텐진역 2분, 현금만)</span><br><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=寿司 酒場 さしす ONE FUKUOKA BLDG" target="_blank" rel="noopener">📍 사시스 원빌딩</a><button class="pl" data-p="hyotan">효탄스시</button></div></li>
-        <li><span class="t">13:00</span><div><b>텐진 쇼핑</b><span>원 후쿠오카 빌딩 → 이와타야(카야노야 간장·폰즈·다시팩) → 미나 텐진. 텐진 지하상가로 이어서 걸어요. 다이묘는 비 약하면 잠깐</span><br><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=ONE FUKUOKA BLDG" target="_blank" rel="noopener">📍 원빌딩</a><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=岩田屋 本店 天神" target="_blank" rel="noopener">📍 이와타야</a><button class="pl" data-p="minatenjin">미나 텐진</button><button class="pl" data-p="imokin">이모야 킨지로</button></div></li>
-        <li><span class="t">15:30</span><div><b>오호리 공원 · 호숫가 스타벅스</b><span>텐진에서 지하철 공항선 2정거장(오호리코엔역). 호수가 통창으로 보이는 스타벅스 오호리코엔점에서 쉬기. 비 그치면 호숫가 조금 걷기(한 바퀴 2km). 커피는 아카사카의 코히샤 노다(옛날 킷사텐)로 바꿔도 돼요</span><br><button class="pl" data-p="ohori">오호리 공원</button><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=スターバックス 大濠公園店" target="_blank" rel="noopener">📍 스타벅스 오호리코엔점</a><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=珈琲舎のだ 大名本店" target="_blank" rel="noopener">📍 코히샤 노다</a></div></li>
-        <li><span class="t">18:00</span><div><b>⭐ 히츠마부시 빈초 나카스카와바타점</b><span>오호리코엔역에서 지하철 공항선 4정거장. 예슬 추천 장어덮밥 · 18:00 확정 대기. 안 되면 이치이 스시(17:30 오픈, 워크인)</span><br><button class="pl" data-p="bincho">빈초</button></div></li>
+        <li><span class="t">13:00</span><div><b>텐진 쇼핑</b><span>원 후쿠오카 빌딩 → 이와타야(카야노야 간장·폰즈·다시팩) → 미나 텐진. 텐진 지하상가로 이어서 걸어요. 다이묘는 비 약하면 잠깐</span><br><button class="pl" data-p="onebldg">원빌딩</button><button class="pl" data-p="iwataya">이와타야</button><button class="pl" data-p="minatenjin">미나 텐진</button><button class="pl" data-p="imokin">이모야 킨지로</button></div></li>
+        <li><span class="t">15:30</span><div><b>오호리 공원 · 호숫가 스타벅스</b><span>텐진에서 지하철 공항선 2정거장(오호리코엔역). 호수가 통창으로 보이는 스타벅스 오호리코엔점에서 쉬기. 비 그치면 호숫가 조금 걷기(한 바퀴 2km). 커피는 아카사카의 코히샤 노다(옛날 킷사텐)로 바꿔도 돼요</span><br><button class="pl" data-p="ohori">오호리 공원</button><button class="pl" data-p="sbohori">스타벅스 오호리코엔점</button><button class="pl" data-p="noda">코히샤 노다</button></div></li>
+        <li><span class="t">18:00</span><div><b>⭐ 히츠마부시 빈초 나카스카와바타점</b><span>오호리코엔역에서 지하철 공항선 4정거장. 예슬 추천 장어덮밥 · 18:00 확정 대기. 안 되면 같은 나카스의 요시즈카 우나기야(월요일 영업, 21:00까지)나 이치이 스시(17:30 오픈)</span><br><button class="pl" data-p="bincho">빈초</button><button class="pl" data-p="yoshizuka">요시즈카 우나기야</button><button class="pl" data-p="ichii">이치이 스시</button></div></li>
         <li><span class="t">19:30</span><div><b>캐널시티 하카타 · 분수쇼</b><span>빈초에서 걸어서 10분. 분수쇼 18:00~22:00 30분마다, 가게는 21:00까지</span><br><button class="pl" data-p="canal">캐널시티</button></div></li>
         <li><span class="t">21:00</span><div><b>나카스 강변 → 돈키호테 나카스점 → 하카타</b><span>비 그쳤으면 강변·포장마차 구경. 돈키호테는 24시간. 나카스카와바타역에서 지하철 2정거장 하카타</span><br><button class="pl" data-p="donki">돈키호테 나카스</button></div></li>
       </ul></div></article>
@@ -481,7 +496,7 @@ footer a{color:var(--muted)}
         <li><span class="t">10:00</span><div><b>그린 1호관 체크아웃 · 캐리어 보관</b><span>호텔 유료 보관 · 공식 LINE 친구추가하면 무료 쿠폰. 버스까지 시간이 남으니 역에서 버스 간식·음료 사기</span></div></li>
         <li><span class="t">11:18</span><div><b>✅ 고속버스 유후인호 · 하카타 버스터미널 3층</b><span>13:17 유후인역 도착 · 좌석 05C·10D(연석 보는 중)</span><br><button class="pl" data-p="yufust">유후인역</button></div></li>
         <li><span class="t">13:20</span><div><b>늦은 점심 · 유후마부시 신 역앞본점</b><span>역에서 1분. 분고규·닭·장어 솥밥 · 현금만</span><br><button class="pl" data-p="shin">유후마부시 신</button></div></li>
-        <li><span class="t">14:20</span><div><b>YURU CAFE</b><span>역 앞 2층 카페에서 쉬기</span><br><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=YURU CAFE 由布院" target="_blank" rel="noopener">📍 YURU CAFE</a></div></li>
+        <li><span class="t">14:20</span><div><b>YURU CAFE</b><span>역 앞 2층 카페에서 쉬기</span><br><button class="pl" data-p="yurucafe">YURU CAFE</button></div></li>
         <li><span class="t">15:00</span><div><b>✅ 바이엔 가든 리조트 체크인 · 택시 5분</b><span>역에서 1.3km. 전세 노천탕 체크인 때 예약. 1박 조·석식</span></div></li>
         <li><span class="t">18:00</span><div><b>가이세키 저녁 · 온천</b><span></span></div></li>
       </ul></div></article>
@@ -493,10 +508,10 @@ footer a{color:var(--muted)}
         <li><span class="t">10:30</span><div><b>체크아웃 → 택시로 유노쓰보 거리</b><span>기내용 가방만이라 들고 다녀요. 유후인역은 반대 방향이라 가지 않기</span></div></li>
         <li><span class="t">10:40</span><div><b>유노쓰보 간식 · 플로럴 빌리지</b><span>B-speak 롤케이크, 금상 고로케, 밀히 푸딩. 플로럴 빌리지는 영국 마을 콘셉트 상점가(지브리 소품)</span><br><button class="pl" data-p="bspeak">B-speak</button><button class="pl" data-p="kinsho">금상 고로케</button><button class="pl" data-p="milch">밀히</button><button class="pl" data-p="floral">플로럴 빌리지</button></div></li>
         <li><span class="t">11:00</span><div><b>코하루 우동</b><span>현금만. 줄 서면 번호표 받고 근처 구경</span><br><button class="pl" data-p="koharu">코하루 우동</button></div></li>
-        <li><span class="t">13:20</span><div><b>✅ 니코니코투어 합류 · 로손 유후인 카와카미점</b><span>코하루 우동에서 200m. 가마도지옥(입장권·온천 달걀·사이다 포함) 14:30쯤 → 다자이후 텐만구 16:30쯤 → 하카타 18:00~18:30. 하차 장소는 가이드에게 확인</span><br><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=ローソン 由布院川上店" target="_blank" rel="noopener">📍 합류 장소</a><button class="pl" data-p="umijigoku">벳푸 지옥</button></div></li>
+        <li><span class="t">13:20</span><div><b>✅ 니코니코투어 합류 · 로손 유후인 카와카미점</b><span>코하루 우동에서 200m. 가마도지옥(입장권·온천 달걀·사이다 포함) 14:30쯤 → 다자이후 텐만구 16:30쯤 → 하카타 18:00~18:30. 하차 장소는 가이드에게 확인</span><br><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=ローソン 由布院川上店" target="_blank" rel="noopener">📍 합류 장소</a><button class="pl" data-p="umijigoku">벳푸 지옥</button><button class="pl" data-p="kasanoya">우메가에모치</button><button class="pl" data-p="sbdazaifu">다자이후 스타벅스</button></div></li>
         <li><span class="t">18:30</span><div><b>하카타역 · 캐리어 찾고 재체크인 · 기념품</b><span>✅ 그린 1호관(1박). 다음 날 아침 일찍 나가니 명란(후쿠야)·카야노야(데이토스, 21:00까지)·한큐 지하(20:00까지)는 지금</span><br><button class="pl" data-p="fukuya">후쿠야</button><button class="pl" data-p="kayanoya">카야노야</button><button class="pl" data-p="hankyu">한큐</button></div></li>
-        <li><span class="t">19:30</span><div><b>저녁 · 야키니쿠</b><span>니쿠이치 하카타점 취소표 나오면 1순위(역 근처). 아니면 벤자민 케고점 / 야키니쿠 죠(텐진 쪽, 지하철 15분)</span><br><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=焼肉 にくいち 博多" target="_blank" rel="noopener">📍 니쿠이치 하카타</a><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=焼肉 ベンジャミン 警固" target="_blank" rel="noopener">📍 벤자민</a><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=焼肉 ジョー 渡辺通" target="_blank" rel="noopener">📍 야키니쿠 죠</a></div></li>
-        <li><span class="t">21:30</span><div><b>하카타역 크리스마스 마켓</b><span>역 앞 광장, 평일 23:00까지(L.O. 22:45). 호텔 바로 앞이라 마지막 밤 산책</span><br><a class="pl" href="https://www.google.com/maps/search/?api=1&amp;query=博多駅 クリスマスマーケット" target="_blank" rel="noopener">📍 크리스마스 마켓</a></div></li>
+        <li><span class="t">19:30</span><div><b>저녁 · 야키니쿠</b><span>숙소 근처가 편해요: 누루본(지쿠시 출구 2분, 12/9 예약 가능), 오레노 야키니쿠(3~4분, 카드 보증 없이 예약), 니쿠이치 하카타점(취소표 보는 중). 텐진 쪽 벤자민·야키니쿠 죠는 왕복 40분쯤. 아라타는 수요일 휴무</span><br><button class="pl" data-p="nurubon">누루본</button><button class="pl" data-p="oreno">오레노 야키니쿠</button><button class="pl" data-p="nikuichi">니쿠이치 하카타</button><button class="pl" data-p="benjamin">벤자민</button><button class="pl" data-p="yakinikujo">야키니쿠 죠</button></div></li>
+        <li><span class="t">21:30</span><div><b>하카타역 크리스마스 마켓</b><span>역 앞 광장, 평일 23:00까지(L.O. 22:45). 호텔 바로 앞이라 마지막 밤 산책</span><br><button class="pl" data-p="xmas">크리스마스 마켓</button></div></li>
       </ul></div></article>
 
     <article class="day" data-c="kyushu" data-d="5"><button class="day-top"><div class="th"><img src="img/p/ohori.jpg" alt=""><i>DAY 5</i></div><div class="di"><span class="d">12/10 목 · 귀국</span><b>하카타 → 인천</b><span>오전 10시 에어서울 · 아침 일찍 공항으로</span></div><div class="chev">›</div></button>
@@ -646,10 +661,10 @@ footer a{color:var(--muted)}
     <h2>🍣 먹거리</h2>
     <p class="lead">맨 위가 최종 후보예요. 전석 금연이고 후기를 확인한 곳만 모았어요.</p>
     <div class="callout">👭 <b>예슬·연하·지영 추천 맛집</b>은 목록 맨 위 분홍 표시예요. 예슬 지도 목록 30곳 중 우리 동선에 맞는 곳을 다 넣었어요.<br><small style="opacity:.85">예슬 한마디: 미즈타키(닭백숙)는 "돈 아까워" · 텐진 지하상가는 굳이 안 가도 됨</small><br><br><small style="opacity:.85">12/6(일) 저녁 → 키와미야 함바그·토이치 · 12/7(월) 점심 → 사시스, <b>저녁 18:00 → 히츠마부시 빈초 ⭐</b> · 12/8(화) → 유후마부시 신·밀히 · 12/9(수) 11:00 → 코하루 우동, 저녁 → 야키니쿠</small></div>
-    <div class="pick-box"><h3>✅ 최종 후보 · 전석 금연 · 후기 확인</h3><h4>🍱 장어</h4><ul><li><b>히츠마부시 빈초 나카스카와바타점 ⭐</b><small>나카스카와바타역 직결 · 전석 금연 · 카드 가능 · 1인 4,000~5,000엔대 · <b>12/7 18:00로 이동 대기</b></small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E3%81%B2%E3%81%A4%E3%81%BE%E3%81%B6%E3%81%97%20%E5%82%99%E9%95%B7%20%E4%B8%AD%E6%B4%B2%E5%B7%9D%E7%AB%AF%E5%BA%97" target="_blank" rel="noopener">📍 지도</a></div></li></ul><h4>🍣 스시</h4><ul><li><b>스시 사카바 사시스</b><small>전석 금연 · 예약 불가(현장 대기) · 카드 가능 · 1인 2,500~3,500엔대 · 원빌딩(텐진역 직결 66석) / 마잉구(하카타역 직결 41석) / KITTE(하카타역 직결 28석)</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E5%AF%BF%E5%8F%B8%20%E9%85%92%E5%A0%B4%20%E3%81%95%E3%81%97%E3%81%99%20ONE%20FUKUOKA%20BLDG" target="_blank" rel="noopener">📍 원빌딩</a><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E5%AF%BF%E5%8F%B8%20%E9%85%92%E5%A0%B4%20%E3%81%95%E3%81%97%E3%81%99%20%E5%8D%9A%E5%A4%9A%20%E3%83%9E%E3%82%A4%E3%83%B3%E3%82%B0" target="_blank" rel="noopener">📍 마잉구</a><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E5%AF%BF%E5%8F%B8%20%E9%85%92%E5%A0%B4%20%E3%81%95%E3%81%97%E3%81%99%20KITTE%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">📍 KITTE</a></div></li><li><b>하카타 타로스시</b><small>텐진역 걸어서 6분 · 전석 금연 · 점심 현장 대기(2인 3~5만 원대) / 저녁 온라인 예약(오토시 ¥550 별도, 1인 3,500~5,000엔대) · 카드 가능</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E3%81%9F%E3%82%8D%E3%81%86%E5%AF%BF%E5%8F%B8%20%E5%A4%A9%E7%A5%9E" target="_blank" rel="noopener">📍 지도</a></div></li><li><b>효탄스시 본점</b><small>텐진역 2분 · 전석 금연 · 예약 불가(대기 30~60분) · <b>현금만</b> · 1인 3,000~4,500엔대</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E3%81%B2%E3%82%87%E3%81%86%E3%81%9F%E3%82%93%E5%AF%BF%E5%8F%B8%20%E6%9C%AC%E5%BA%97%20%E5%A4%A9%E7%A5%9E" target="_blank" rel="noopener">📍 지도</a></div></li><li><b>이치이 스시</b><small>평점 좋음 · 전석 금연 · 월~토 17:30~22:00 저녁만 · 작은 가게라 워크인이면 17:30 오픈 직후 · 12/9(수) 저녁 후보 (빈초를 12시로 두면 12/7 저녁도 가능)</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%EC%9D%B4%EC%B9%98%EC%9D%B4%20%EC%8A%A4%EC%8B%9C%20%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4" target="_blank" rel="noopener">📍 지도</a></div></li><li><b>하카타 스시도코로 오노우에</b><small>하카타 · 전석 금연 · 저녁 예약 가능 · 2인 6.5~8.5만 원대</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%20%E9%AE%A8%E5%87%A6%20%E5%B0%BE%E3%81%AE%E4%B8%8A" target="_blank" rel="noopener">📍 지도</a></div></li><li><b>스시 기쇼텐케츠 하카타</b><small>하카타역 4분 · 카운터 10석 · 온라인 예약 · 오마카세 + 음료 무제한 1인 ¥11,000</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E9%AE%A8%20%E8%B5%B7%E6%89%BF%E8%BB%A2%E7%B5%90%20%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">📍 지도</a></div></li></ul><h4>🥩 야키니쿠 · 12/9 저녁 후보</h4><ul><li><b>벤자민 케고점</b><small>텐진·아카사카 · 전석 금연 · 35년 노포 · 2인 7~10만 원 · 24시간 전부터 취소료 1인 ¥5,000</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89%20%E3%83%99%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%9F%E3%83%B3%20%E8%AD%A6%E5%9B%BA" target="_blank" rel="noopener">📍 지도</a></div></li><li><b>야키니쿠 죠</b><small>와타나베도리역 3분 · 전석 금연 · 2인 9~13만 원 · TableCheck 카드 보증(24시간 내 취소 2인 ¥10,000)</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89%20%E3%82%B8%E3%83%A7%E3%83%BC%20%E6%B8%A1%E8%BE%BA%E9%80%9A" target="_blank" rel="noopener">📍 지도</a></div></li><li><b>니쿠이치 (하카타점 / 야쿠인점)</b><small>전석 금연 · 12월 매진, 취소표 보는 중</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89%20%E3%81%AB%E3%81%8F%E3%81%84%E3%81%A1%20%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">📍 하카타점</a><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89%20%E3%81%AB%E3%81%8F%E3%81%84%E3%81%A1%20%E8%96%AC%E9%99%A2" target="_blank" rel="noopener">📍 야쿠인점</a></div></li></ul><h4>🌙 하카타 저녁 · 야식</h4><ul><li><b>키와미야 함바그</b><small>하카타역 지하가점 우선 · 12/6 저녁 후보</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E6%A5%B5%E5%91%B3%E3%82%84%20%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%9C%B0%E4%B8%8B%E8%A1%97%E5%BA%97" target="_blank" rel="noopener">📍 지하가점</a></div></li><li><b>토이치</b><small>돈카츠 · 12/6 저녁 후보</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%81%84%E5%B8%82%20%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">📍 지도</a></div></li><li><b>토리키조쿠 치쿠시구치점</b><small>꼬치 이자카야 · 전석 금연 · 새벽 4시까지</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E9%B3%A5%E8%B2%B4%E6%97%8F%20%E5%8D%9A%E5%A4%9A%E7%AD%91%E7%B4%AB%E5%8F%A3%E5%BA%97" target="_blank" rel="noopener">📍 지도</a></div></li><li><b>멘도코로 이치나리</b><small>라멘 · 평일 24시간</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%87%A6%20%E4%B8%80%E6%88%90%20%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">📍 지도</a></div></li></ul><h4>☕ 텐진 카페</h4><ul><li><b>코히샤 노다 다이묘 본점</b><small>아카사카역 2분 · 전석 금연 킷사텐 · 12/7 오후</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E7%8F%88%E7%90%B2%E8%88%8E%E3%81%AE%E3%81%A0%20%E5%A4%A7%E5%90%8D%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">📍 지도</a></div></li><li><b>카페 코튼</b><small>텐진빌딩 B1F · 전석 금연</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%83%95%E3%82%A7%20%E3%82%B3%E3%83%83%E3%83%88%E3%83%B3%20%E5%A4%A9%E7%A5%9E%E3%83%93%E3%83%AB" target="_blank" rel="noopener">📍 지도</a></div></li><li><b>키르페봉</b><small>타르트 · 18시 마감(L.O. 17시)</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%AB%E3%83%95%E3%82%A7%E3%83%9C%E3%83%B3%20%E7%A6%8F%E5%B2%A1" target="_blank" rel="noopener">📍 지도</a></div></li></ul><h4>♨️ 유후인</h4><ul><li><b>코하루 우동</b><small>역에서 걸어서 15~18분 · 11:00~14:30 · <b>현금만</b> · 12/9 11:00 오픈런</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%98%A5%E3%81%86%E3%81%A9%E3%82%93%20%E7%94%B1%E5%B8%83%E9%99%A2" target="_blank" rel="noopener">📍 지도</a></div></li><li><b>유후마부시 신 역앞점</b><small>역 1분 · 낮 금연 · <b>현금만</b> · 2,850~3,200엔</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E7%94%B1%E5%B8%83%E3%81%BE%E3%81%B6%E3%81%97%20%E5%BF%83%20%E9%A7%85%E5%89%8D%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">📍 지도</a></div></li><li><b>유노타케안</b><small>전석 금연 · 카드 가능 · 3,000~5,000엔대</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E6%B9%AF%E3%81%AE%E5%B2%B3%E5%BA%B5%20%E7%94%B1%E5%B8%83%E9%99%A2" target="_blank" rel="noopener">📍 지도</a></div></li><li><b>YURU CAFE · 밀히 본점 · 센케</b><small>YURU CAFE는 역 앞 2층 · 12/8 오후</small><div><a class="pl" href="https://www.google.com/maps/search/?api=1&query=YURU%20CAFE%20%E7%94%B1%E5%B8%83%E9%99%A2" target="_blank" rel="noopener">📍 YURU</a><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Milch%20%E7%94%B1%E5%B8%83%E9%99%A2%20%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">📍 밀히</a><a class="pl" href="https://www.google.com/maps/search/?api=1&query=%E7%94%B1%E5%B8%83%E9%99%A2%20%E5%8D%83%E5%AE%B6" target="_blank" rel="noopener">📍 센케</a></div></li></ul><p class="note">이 목록이 기준이에요. 아래 지도 목록은 예전에 모은 전체 후보예요.</p></div>
+    <div id="finalPicks"></div>
     <div id="foodBox">
       <div class="seg"><button data-cat="meal" class="on">🍣 식사</button><button data-cat="snack">🍡 간식</button><button data-cat="coffee">☕ 커피</button></div>
-      <div class="seg sm"><button data-rg="fuk" class="on">후쿠오카</button><button data-rg="hita">히타 (이번엔 안 가요)</button><button data-rg="yufu">유후인 (12/8~9)</button><button data-rg="all">전체</button></div>
+      <div class="seg sm"><button data-rg="fuk" class="on">후쿠오카</button><button data-rg="hita">히타 (이번엔 안 가요)</button><button data-rg="yufu">유후인 (12/8~9)</button><button data-rg="dazai">다자이후 (12/9)</button><button data-rg="all">전체</button></div>
       <div class="map"></div>
       <div class="plw"></div>
     </div>
@@ -660,7 +675,7 @@ footer a{color:var(--muted)}
     <h2>⛩️ 볼거리</h2>
     <p class="lead">걷는 거리가 짧은 곳 위주예요. 지도 번호는 목록 번호와 같아요.</p>
     <div id="seeBox">
-      <div class="seg sm"><button data-rg="fuk" class="on">후쿠오카</button><button data-rg="hita">히타</button><button data-rg="yufu">유후인</button><button data-rg="beppu">벳푸 (12/9)</button></div>
+      <div class="seg sm"><button data-rg="fuk" class="on">후쿠오카</button><button data-rg="hita">히타</button><button data-rg="yufu">유후인</button><button data-rg="beppu">벳푸 (12/9)</button><button data-rg="dazai">다자이후 (12/9)</button></div>
       <div class="map"></div>
       <div class="plw"></div>
     </div>
@@ -669,6 +684,27 @@ footer a{color:var(--muted)}
   <section class="view" id="v-shop">
     <h2>🛍️ 쇼핑</h2>
     <p class="lead">무거운 건 12/9 저녁 하카타에서. 유후인 롤케이크·유자후추는 12/8~9 오전에.</p>
+    <div id="shopPicks"></div>
+    <div class="pick-box">
+      <h3>쇼핑 성지 정리</h3>
+      <h4>① 텐진 · 12/7(월)</h4><ul>
+        <li><b>원 후쿠오카 빌딩</b><small>텐진역 직결. 2F 나이키·살로몬·메종키츠네·베이프·MoMA / 3F 비숍(단톤)·나카가와 마사시치 상점 / 4F 스노우피크·츠타야·이토야(문구)·TIENA(헤어제품). 3F 면세 카운터에서 한 번에 처리</small></li>
+        <li><b>이와타야 본점</b> 10:00~20:00<small>신관 7F에서 여권 보여주면 5% 게스트 카드(일부 제외). 지하 식품관 카야노야 다시팩·조미료, 엄마 선물로 좋아요</small></li>
+        <li><b>미나 텐진</b> 10:00~20:00<small>1~2F 유니클로 / 3F GU / 4F 로프트 / 6F 세리아(100엔샵)·니토리·북오프</small></li>
+        <li><b>텐진 지하상가</b> 10:00~20:00<small>칼디(10~21시), 마츠모토키요시(9~22:30), 이모야 킨지로(고구마 스틱). 비 오는 날 이동에 최고</small></li></ul>
+      <h4>② 다이묘 거리 · 11:00~19:00/20:00</h4><ul>
+        <li><b>스트리트</b><small>스투시(면세 O) · 휴먼메이드(토요일 입고) · 베이프(금·토 입고) · 칼하트 윕(면세 O·카페) · 슈프림(면세 X) · 노스페이스(퍼플라벨, 21시까지) · 나나미카 · 캐피탈 · 아크테릭스</small></li>
+        <li><b>빈티지·편집숍</b><small>래그태그(2F 여성 명품 중고·면세 O) · 세컨드스트리트(면세 O) · JAM(칼하트 빈티지) · KAKAVAKA(랄프로렌 등)</small></li></ul>
+      <h4>③ 하카타역 · 12/6, 12/9 저녁</h4><ul>
+        <li><b>하카타 한큐</b> 10:00~20:00<small>1F·M3F에서 여권 보여주면 5% 게스트 쿠폰(7일 여러 번). 1F 명품·손수건(1,100엔~) / 4F 롱샴·코치 / 6F 포터 / B1 식품관(멘베이·도시락)</small></li>
+        <li><b>아뮤플라자 · 한즈</b><small>한즈 1~5F 문구·주방·뷰티·규슈 잡화, 단톤 단독매장(4F), 포켓몬센터(8F), 빔즈</small></li>
+        <li><b>데이토스 1F 미야게몬 시장 · 마잉구</b> 8:00~21:00<small>하카타 토리몬, 후쿠타로 멘베이, 히요코 만주, 쓰쿠시모치, 야마야 명란 / 마잉구 1F 사누이오리모노(하카타오리 파우치·지갑)</small></li>
+        <li><b>요도바시 카메라</b> 9:30~22:00 · 지쿠시 출구<small>전자제품 / 4F 로피아 마트(현지인 가성비 마트, 술·과자·안주, 현금만)</small></li></ul>
+      <h4>④ 캐널시티 · 돈키호테 · 드럭스토어</h4><ul>
+        <li><b>캐널시티</b> 10:00~21:00<small>알펜(1~3F)·아식스·오니츠카타이거·ABC마트, 무인양품, 산리오, 분수쇼 · 12/7 빈초 뒤</small></li>
+        <li><b>돈키호테</b> 24시간<small>나카스점(12/7 빈초 근처) / 텐진 본점(더 크고 쾌적)</small></li>
+        <li><b>드럭스토어</b><small>마츠모토키요시·스기약국·오가·츠루하. 한국 반입 안 되는 성분이 있으니 살 때 물어보기</small></li></ul>
+    </div>
 
     <div class="callout"><b>11월부터 면세가 바뀌었어요</b><br>가게에서 세금 포함 가격으로 결제하고, 출국할 때 공항에서 돌려받는 방식이에요.</div>
     <div class="box">
@@ -925,6 +961,44 @@ G.push(['tagami','meal','fuk',33.59175,130.40510,[0]],['bincho','meal','fuk',33.
  ['mitsukoshi','shop','fuk',33.58870,130.39996],['stdprod','shop','fuk',33.59135,130.41919],['riverain','shop','fuk',33.59510,130.40584],['tokineri','shop','fuk',33.59495,130.40601],['sunny','shop','fuk',33.59795,130.41027],['parco','shop','fuk',33.59074,130.39867],['natkitchen','shop','fuk',33.59244,130.39845],
  ['marineworld','sight','fuk',33.66085,130.36341]);
 
+Object.assign(P,{
+ kiwamiya:{img:'f/kiwamiya',n:'키와미야 함바그 (하카타역 지하가점)',k:'하카타역 지하 · 함바그',d:'뜨거운 돌판에 직접 구워 먹는 와규 함바그. 밥·샐러드·된장국 리필.',h:'11:00~21:00 · 매일',tip:'12/6 저녁 1순위. 줄이 길어요. 역 지하라 비 안 맞아요.',q:'極味や 博多駅地下街店'},
+ yoshizuka:{img:'f/yoshizuka',n:'요시즈카 우나기야',k:'나카스 · 장어',d:'1873년 창업 하카타 장어집. 강가 2층 창가 자리. 2층 키오스크에서 번호표 뽑고 QR로 순서 확인.',h:'10:00~21:00 · 화·수 휴무',tip:'¥3,000~5,000. 빈초가 안 되면 대안(같은 나카스, 월요일 영업). 구글 4.4(9,500개).',q:'吉塚うなぎ屋'},
+ ichii:{img:'f/ichii',n:'이치이 스시',k:'와타나베도리 · 스시',d:'노부부가 하는 카운터 스시집. 셰프 오마카세 10관 ¥2,500 안팎, 구글 4.7.',h:'17:30~22:00 · 일 휴무',tip:'전석 금연. 작은 가게라 17:30 오픈 직후 또는 예약.',q:'いちい寿し 渡辺通'},
+ taro:{img:'f/taro',n:'하카타 타로스시',k:'텐진(마이즈루) · 스시',d:'현지인이 많은 스시집. 한국어 메뉴 있어요.',h:'평일 11:00~14:00 · 17:00~21:00 · 토 저녁만 · 일 휴무',tip:'전석 금연 · 점심 현장 대기, 저녁 온라인 예약(오토시 ¥550) · 카드 가능.',q:'博多太郎寿司'},
+ onoue:{img:'f/onoue',n:'하카타 스시도코로 오노우에',k:'하카타역 앞 · 스시',d:'부부가 하는 작은 스시집. 오마카세 가성비가 좋다는 평.',h:'점심 11:30~12:30 · 저녁 17:30~20:30 · 일 휴무',tip:'전석 금연 · 저녁 예약 가능 · 2인 6.5~8.5만 원.',q:'博多寿司処 尾之上'},
+ kisho:{img:'f/kisho',n:'스시 기쇼텐케츠 하카타',k:'하카타역 남쪽 · 오마카세',d:'카운터 10석 오마카세 + 음료 무제한.',h:'18:00~23:00 · 주말 점심도',tip:'온라인 예약 · 1인 ¥11,000.',q:'鮨 起承転結 博多'},
+ nikuichi:{img:'f/nikuichi',n:'야키니쿠 니쿠이치 하카타점',k:'하카타역 남쪽 · 야키니쿠',d:'후쿠오카에서 제일 유명한 야키니쿠집. 조갈비(上カルビ)가 인기. 구글 4.5(2,500개).',h:'16:00~24:00 · 매일',tip:'전석 금연 · 12월 예약 매진(취소표 보는 중). 예약 없으면 30~60분 대기.',q:'焼肉 にくいち 博多'},
+ nurubon:{img:'f/nurubon',n:'하카타 야키니쿠 누루본(늘봄)',k:'하카타역 지쿠시 출구 · 야키니쿠',d:'숙소에서 걸어서 2분. 한국어 메뉴·개인룸, 환기가 좋아 옷에 냄새가 덜 밴다는 후기.',h:'11:30~14:30 · 17:00~23:00',tip:'전석 금연 · 1인 ¥5,000~7,000대 · 12/9 예약 가능. 구글 3.9(양이 적다는 후기도).',q:'博多焼肉 ぬるぼん'},
+ oreno:{img:'f/oreno',n:'오레노 야키니쿠 하카타',k:'하카타역 지쿠시 출구 · 야키니쿠',d:'숙소에서 걸어서 3~4분. A5 와규 모둠이 인기, 얇게 썰어 나와요.',h:'11:30~15:00 · 17:00~22:30',tip:'전석 금연 · 카드 보증 없이 예약 · 2인 7~11만 원.',q:'俺の焼肉 博多'},
+ benjamin:{img:'f/benjamin',n:'야키니쿠 벤자민 케고점',k:'텐진·케고 · 야키니쿠',d:'니쿠이치 계열 35년 노포. 개별 룸 있어요.',h:'16:00~24:00 · 매일',tip:'전석 금연 · 2인 7~10만 원 · 24시간 전부터 취소료 1인 ¥5,000. 숙소에서 왕복 40~50분.',q:'焼肉ベンジャミン 警固'},
+ yakinikujo:{img:'f/yakinikujo',n:'야키니쿠 죠 (ヤキニク上)',k:'와타나베도리 · 야키니쿠',d:'구글 4.7. 태블릿 주문(한국어), 연기 적고 깔끔해요.',h:'17:00~24:00 · 매일',tip:'전석 금연 · 2인 9~13만 원 · TableCheck 카드 보증(24시간 내 취소 2인 ¥10,000).',q:'ヤキニク上 渡辺通'},
+ bakuro:{img:'f/bakuro',n:'와규 바쿠로 야쿠인본점',k:'야쿠인 · 야키니쿠',d:'개인실·영어 메뉴, 친절하다는 후기. 타베로그 3.56.',h:'11:30~15:00 · 17:00~22:00',tip:'전석 금연 · 12/9 가능 · 2인 13~17만 원.',q:'Japanese beef BAKURO 薬院'},
+ arata:{img:'f/arata',n:'야키니쿠 아라타',k:'야쿠인 · 야키니쿠',d:'구글 4.9. 코스가 좋고 직원이 친절하다는 평.',h:'16:00~24:00 · 수 휴무',tip:'전석 금연 · 2인 10~17만 원 · 수요일 휴무라 12/9 불가.',q:'焼肉 ARATA 薬院'},
+ tagyu:{img:'f/tagyu',n:'야키니쿠 타규 하카타에키미나미점',k:'하카타역 남쪽 · 숯불 와규',d:'숯불 와규. 오픈 전부터 줄 서는 곳.',h:'17:30~23:00 · 월 휴무',tip:'입구 쪽 흡연, 응대가 아쉽다는 후기(구글 3.7).',q:'焼肉 多牛 博多駅南店'},
+ hanamidori:{img:'f/hanamidori',n:'하나미도리 하카타에키마에점',k:'하카타역 앞 · 미즈타키',d:'닭백숙 전골 미즈타키 체인. 직원이 끓여 줘요.',h:'11:30~15:00 · 17:00~23:00',tip:'예슬은 미즈타키가 "돈 아까워"래요.',q:'博多華味鳥 博多駅前店'},
+ hirao:{img:'f/hirao',n:'텐푸라 히라오 다이묘점',k:'다이묘 · 튀김 정식',d:'자판기 주문, 갓 튀긴 튀김을 한 개씩 올려 줘요. 오징어 유자 젓갈 무료.',h:'10:30~20:00 · 매일',tip:'1,200엔대 · 줄 설 수 있어요.',q:'天ぷら ひらお 大名店'},
+ ichiran:{img:'f/ichiran',n:'이치란 본사 총본점',k:'나카스 · 라멘',d:'이치란 1호 건물. 1인 칸막이 자리.',h:'24시간',tip:'밤엔 30분~1시간 줄.',q:'一蘭 本社総本店'},
+ daichi:{img:'f/daichi',n:'다이치노 우동',k:'하카타역 앞 · 우동',d:'큰 우엉 튀김(고보텐) 우동. 자판기 주문(한국어).',h:'10:00~15:30 · 17:00~21:00',tip:'점심 10~15분 대기.',q:'大地のうどん 博多駅前'},
+ ichinari:{img:'f/ichinari',n:'멘도코로 이치나리 하카타점',k:'하카타역 앞 · 라멘 야식',d:'진한 돈코츠 간장 라멘. 자판기 주문.',h:'11:00~24:00',tip:'늦게까지 열어요.',q:'麺処一成 博多店'},
+ torikizoku:{img:'f/torikizoku',n:'토리키조쿠 하카타 지쿠시구치점',k:'하카타역 지쿠시 출구 · 꼬치',d:'전 메뉴 균일가 야키토리 체인. 숙소 바로 옆.',h:'16:00~04:00',tip:'전석 금연 · 저녁엔 대기.',q:'鳥貴族 博多筑紫口店'},
+ yunotakean:{img:'f/yunotakean',n:'유노타케안',k:'유후인 · 일식',d:'초가지붕 고택 식당. 분고규 숯불구이, 땅콩두부.',h:'11:00~21:00 · 매일',tip:'전석 금연 · 카드 가능 · ¥3,000~5,000대.',q:'湯の岳庵'},
+ sbohori:{img:'f/sbohori',n:'스타벅스 오호리코엔점',k:'오호리 공원 · 카페',d:'공원 안 호숫가 매장. 통창으로 호수가 보여요.',h:'7:00~21:00 · 매일',tip:'12/7 15:30.',q:'スターバックス 福岡大濠公園店'},
+ noda:{img:'f/noda',n:'코히샤 노다 다이묘 본점',k:'다이묘 · 킷사텐',d:'사이펀 커피 옛날 다방. 바 카운터가 멋져요.',h:'10:00~19:00 · 수 휴무',tip:'사진 촬영 제한, 외국인 응대가 불친절했다는 후기가 꽤 있어요.',q:'珈琲舎のだ 大名本店'},
+ cotton:{img:'f/cotton',n:'카페 코튼',k:'텐진빌딩 B1 · 카페',d:'옛날 다방 분위기, 수제 가토쇼콜라가 유명. 구글 4.7.',h:'10:30~19:00 (주말 11:00~18:00) · 수 휴무',tip:'전석 금연 · 현금만.',q:'カフェ コットン 天神'},
+ kirfebon:{img:'f/kirfebon',n:'키르페봉 후쿠오카',k:'텐진 · 타르트',d:'과일 타르트 전문점. 앉는 자리는 대기가 길어 포장도 많이 해요.',h:'11:00~18:00 (L.O. 17:00)',tip:'딸기 타르트가 인기.',q:'キルフェボン 福岡'},
+ mignon:{img:'f/mignon',n:'일 포르노 델 미뇽',k:'하카타역 1층 · 빵',d:'무게로 파는 미니 크루아상(플레인·고구마·초코).',h:'7:00~23:00',tip:'현금만 · 줄이 빨리 빠져요.',q:'il FORNO del MIGNON 博多'},
+ yurucafe:{img:'f/yurucafe',n:'YURU CAFE',k:'유후인역 앞 2층 · 카페',d:'큰 창으로 역 앞이 보이는 카페. 식사는 없고 커피·디저트.',h:'8:30~17:00',tip:'12/8 점심 뒤 쉬기.',q:'YURU CAFE 由布院'},
+ kasanoya:{img:'f/kasanoya',n:'카사노야 (우메가에모치)',k:'다자이후 · 간식',d:'참배길 대표 찹쌀떡 우메가에모치. 갓 구운 걸 하나씩.',h:'9:00~18:00',tip:'하나 ¥180 안팎.',q:'かさの家 太宰府'},
+ sbdazaifu:{img:'f/sbdazaifu',n:'스타벅스 다자이후 오모테산도점',k:'다자이후 · 카페',d:'구마 겐고가 삼나무 막대 2천 개로 지은 매장.',h:'8:00~20:00',tip:'투어 자유시간 1시간.',q:'スターバックス 太宰府天満宮表参道店'},
+ rakusuien:{img:'f/rakusuien',n:'라쿠스이엔',k:'하카타 · 일본 정원',d:'스미요시 신사 옆 작은 일본 정원. 연못·폭포를 보며 다다미방에서 말차.',h:'9:00~17:00 · 화 휴무',tip:'입장 ¥100 · 말차 세트 ¥300.',q:'楽水園'},
+ sumiyoshi:{img:'f/sumiyoshi',n:'스미요시 신사',k:'하카타 · 신사',d:'하카타에서 오래된 신사. 숲이 깊어 조용하고, 스모 선수 동상 손을 만지면 힘이 난대요.',h:'9:00~17:00',tip:'라쿠스이엔 바로 옆.',q:'住吉神社 博多'},
+ xmas:{img:'f/xmas',n:'하카타역 크리스마스 마켓',k:'하카타역 앞 광장 · 이벤트',d:'역 앞 광장 크리스마스 마켓과 일루미네이션. 2층 데크에서 내려다보기.',h:'~12/25 · 평일 16:00~23:00 · 주말 12:00~23:00',tip:'야외라 비 오면 짧게.',q:'JR博多駅前広場'},
+ onebldg:{img:'f/onebldg',n:'원 후쿠오카 빌딩',k:'텐진역 직결 · 쇼핑몰',d:'2F 나이키·살로몬·메종키츠네·MoMA / 3F 비숍·나카가와 마사시치 / 4F 스노우피크·츠타야·이토야. 3F 면세 카운터.',h:'평일 11:00~20:00 · 주말 10:00~',tip:'B1 사시스가 같은 건물.',q:'ONE FUKUOKA BLDG'},
+ iwataya:{img:'f/iwataya',n:'이와타야 본점',k:'텐진 · 백화점',d:'신관 7F에서 여권 보여주면 5% 게스트 카드. 지하 식품관 카야노야(간장·폰즈·다시팩).',h:'10:00~20:00',tip:'텐진 지하상가와 연결.',q:'岩田屋本店'}
+});
+G.push(['kiwamiya','meal','fuk',33.59110,130.41930],['yoshizuka','meal','fuk',33.59261,130.40896,[2, 3]],['ichii','meal','fuk',33.58233,130.40365,[0]],['taro','meal','fuk',33.59200,130.39506,[0]],['onoue','meal','fuk',33.59097,130.41555,[0]],['kisho','meal','fuk',33.58709,130.41623],['nikuichi','meal','fuk',33.58630,130.42189],['nurubon','meal','fuk',33.58956,130.42358],['oreno','meal','fuk',33.58919,130.42258],['benjamin','meal','fuk',33.58485,130.39178],['yakinikujo','meal','fuk',33.58243,130.40408],['bakuro','meal','fuk',33.58051,130.39942],['arata','meal','fuk',33.58044,130.39883,[3]],['tagyu','meal','fuk',33.58565,130.42375,[1]],['hanamidori','meal','fuk',33.58841,130.41697],['hirao','meal','fuk',33.58884,130.39429],['ichiran','meal','fuk',33.59324,130.40460],['daichi','meal','fuk',33.59090,130.41795],['ichinari','meal','fuk',33.59195,130.41490],['torikizoku','meal','fuk',33.58916,130.42268],['yunotakean','meal','yufu',33.26612,131.36864],['sbohori','coffee','fuk',33.58684,130.37820],['noda','coffee','fuk',33.58975,130.39282,[3]],['cotton','coffee','fuk',33.59166,130.39837,[3]],['kirfebon','snack','fuk',33.58733,130.39794],['mignon','snack','fuk',33.59023,130.42049],['yurucafe','coffee','yufu',33.26274,131.35550],['kasanoya','snack','dazai',33.51945,130.53343],['sbdazaifu','coffee','dazai',33.51972,130.53337],['rakusuien','sight','fuk',33.58688,130.41347,[2]],['sumiyoshi','sight','fuk',33.58589,130.41364],['xmas','sight','fuk',33.58996,130.41932],['onebldg','shop','fuk',33.59115,130.39945],['iwataya','shop','fuk',33.58884,130.39742]);
+
 
 const Q=s=>document.querySelector(s),QA=s=>[...document.querySelectorAll(s)];
 let RATE=8.45;
@@ -1087,12 +1161,41 @@ annotate(document.querySelector('.wrap'));calc();
 fetch('https://open.er-api.com/v6/latest/JPY').then(r=>r.json()).then(j=>{if(j&&j.rates&&j.rates.KRW){RATE=j.rates.KRW;Q('#rateSrc').textContent='100엔 = '+(RATE*100).toFixed(1)+'원 (실시간)';refreshWon()}}).catch(()=>{});
 
 
+
+// 최종 후보 카드 (먹거리·쇼핑)
+(function(){
+  const DT=['12/6(일)','12/7(월)','12/8(화)','12/9(수)','12/10(목)'];
+  const CL={};G.forEach(g=>{if(g[5])CL[g[0]]=g[5]});
+  const card=k=>{const p=P[k];if(!p)return '';const t=(p.tip||'')+' '+(p.d||'');const tg=[];
+    if(/전석 금연/.test(t))tg.push('<span class="tg ok">전석 금연</span>');
+    if(/현금만/.test(t))tg.push('<span class="tg no">현금만</span>');else if(/카드 가능/.test(t))tg.push('<span class="tg ok">카드 OK</span>');
+    if(/예약 가능|온라인 예약/.test(t))tg.push('<span class="tg">예약</span>');
+    if(CL[k])tg.push('<span class="tg no">'+CL[k].map(i=>DT[i]).join('·')+' 휴무</span>');
+    if(p.fr)tg.push('<span class="tg">👭 친구 추천</span>');
+    return '<button class="fp" data-p="'+k+'"><img src="img/'+p.img+'.jpg" alt="" loading="lazy"><div class="in"><span class="k">'+p.k+'</span><b>'+p.n+'</b><p>'+(p.d||'')+'</p><div class="hr">'+(p.h||'')+'</div>'+tg.join('')+'</div></button>'};
+  const row=(h,sub,ks)=>'<div class="fp-h"><h3>'+h+'</h3><small>'+sub+'</small></div><div class="fp-row">'+ks.map(card).join('')+'</div>';
+  const F=document.getElementById('finalPicks');
+  if(F)F.innerHTML='<p class="note" style="margin:6px 2px 0">옆으로 넘겨 보고, 누르면 자세히 · 지도가 열려요.</p>'+
+    row('🍱 장어','12/7 저녁',['bincho','yoshizuka'])+
+    row('🍣 스시','12/6·12/7 점심·12/9',['sashisu','ichii','taro','hyotan','onoue','kisho','uogashi','tagami'])+
+    row('🥩 야키니쿠','12/9 저녁 후보',['nikuichi','nurubon','oreno','benjamin','yakinikujo','bakuro','arata','tagyu'])+
+    row('🍔 함바그·라멘·우동·튀김','하카타역·텐진',['kiwamiya','ichimujin','hirao','daichi','shinshin','ichinari','ichiran','issou'])+
+    row('🍲 전골·꼬치','',['oyamahon','kagura','maedaya','hanamidori','torikizoku'])+
+    row('☕ 카페·간식 · 후쿠오카','',['sbohori','cotton','noda','kirfebon','mignon','komeda','imokin'])+
+    row('♨️ 유후인','12/8 오후 · 12/9 오전',['shin','koharu','yunotakean','yurucafe','milch','bspeak','kinsho','tenjo'])+
+    row('⛩️ 다자이후','12/9 투어 자유시간',['kasanoya','sbdazaifu']);
+  const S=document.getElementById('shopPicks');
+  if(S)S.innerHTML=row('🛍️ 텐진','12/7 · 비 오면 지하상가로',['onebldg','iwataya','minatenjin','imokin','mitsukoshi','parco','donkitenjin'])+
+    row('🛍️ 하카타역','12/6 · 12/9 저녁',['hankyu','kayanoya','fukuya','stdprod','ogadrug','kaldi'])+
+    row('🛍️ 나카스·캐널시티','12/7 밤',['canal','donki','riverain','tokineri']);
+})();
 // 지도 + 장소 목록 (먹거리·볼거리·쇼핑)
 (function(){
   const RGN={fuk:{n:'후쿠오카 · 하카타',when:'12/6(일) 저녁 · 12/7(월) 종일 · 12/9(수) 저녁 · 12/10(목) 아침',days:[0,1,3,4]},
     hita:{n:'히타',when:'이번 일정엔 없어요',days:[]},
     yufu:{n:'유후인',when:'12/8(화) 13:17 ~ 12/9(수) 13:20',days:[2,3]},
-    beppu:{n:'벳푸',when:'12/9(수) 오후 · 투어로 가마도지옥',days:[3]}};
+    beppu:{n:'벳푸',when:'12/9(수) 오후 · 투어로 가마도지옥',days:[3]},
+    dazai:{n:'다자이후',when:'12/9(수) 16:30쯤 · 투어 자유시간 1시간',days:[3]}};
   const CAT={meal:['#c8553d','🍣'],snack:['#b7791f','🍡'],coffee:['#6b4f3a','☕'],sight:['#2c3a63','⛩️'],shop:['#2f7d55','🛍️']};
   const WD='일월화수목금토',DT={0:'12/6',1:'12/7',2:'12/8',3:'12/9',4:'12/10'};
   function warn(r,off){if(!off)return '';const hit=RGN[r].days.filter(d=>off.includes(d));if(!hit.length)return '';
