@@ -421,6 +421,20 @@ footer a{color:var(--muted)}
 .fp .tg{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin:6px 4px 0 0;background:var(--best);color:#8a5a00}
 .fp .tg.ok{background:#e4f6ea;color:#1f6b43}.fp .tg.no{background:#fde8e4;color:#b3412b}
 @media (min-width:700px){.fp-row{grid-auto-columns:minmax(220px,32%)}}
+#v-shop [hidden]{display:none!important}
+.sb-g{margin:16px 2px 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sb-g h3{margin:0;font-size:15.5px}.sb-g small{color:var(--muted);font-size:12px;font-weight:700;text-align:right}
+.sb-l{list-style:none;margin:0;padding:0;background:var(--paper);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.sb-l li{display:flex;gap:11px;padding:11px 13px;border-top:1px solid var(--line);align-items:flex-start}
+.sb-l li:first-child{border-top:0}
+.sb-l input{width:20px;height:20px;accent-color:var(--accent);margin-top:2px;flex:0 0 auto}
+.sb-l .t{flex:1;min-width:0}
+.sb-l b{font-size:14.5px}.sb-l small{display:block;color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:2px}
+.sb-l .w{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.sb-l .w .pl{margin:0}
+.sb-l .wh{font-size:11.5px;font-weight:800;color:var(--soft-ink);background:var(--soft);border-radius:6px;padding:2px 7px}
+.sb-l .pr{font-size:12px;font-weight:800;color:var(--soft-ink);white-space:nowrap}
+.sb-l li.done b{text-decoration:line-through;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -689,8 +703,14 @@ footer a{color:var(--muted)}
 
   <section class="view" id="v-shop">
     <h2>🛍️ 쇼핑</h2>
-    <p class="lead">무거운 건 12/9 저녁 하카타에서. 유후인 롤케이크·유자후추는 12/8~9 오전에.</p>
-    <div id="shopPicks"></div>
+    <p class="lead">살 것을 체크하면서 다녀요. 무거운 건 12/9 저녁 하카타역에서, 유후인 것은 그날만 살 수 있어요.</p>
+    <div class="xs-seg" id="shSeg" role="tablist" aria-label="쇼핑 보기">
+      <button data-sh="buy" class="on">🛒 살 것</button><button data-sh="day">🗓️ 날짜별</button><button data-sh="where">📍 어디서</button><button data-sh="tax">🧾 면세·주의</button>
+    </div>
+    <div id="shPane-buy"><p class="xs-st" id="shCount"></p><div id="shBuy"></div><p class="note">체크는 이 휴대폰에만 저장돼요. 가게 이름을 누르면 사진·지도가 열려요.</p></div>
+    <div id="shPane-day" hidden><div id="shDay"></div></div>
+    <div id="shPane-where" hidden>
+      <div id="shopPicks"></div>
     <div class="pick-box">
       <h3>쇼핑 성지 정리</h3>
       <h4>① 텐진 · 12/7(월)</h4><ul>
@@ -711,7 +731,15 @@ footer a{color:var(--muted)}
         <li><b>돈키호테</b> 24시간<small>나카스점(12/7 빈초 근처) / 텐진 본점(더 크고 쾌적)</small></li>
         <li><b>드럭스토어</b><small>마츠모토키요시·스기약국·오가·츠루하. 한국 반입 안 되는 성분이 있으니 살 때 물어보기</small></li></ul>
     </div>
-
+    <h3>어디서 살까</h3>
+    <div id="shopBox">
+      <div class="seg sm"><button data-rg="fuk" class="on">후쿠오카</button><button data-rg="hita">히타</button><button data-rg="yufu">유후인</button></div>
+      <div class="map"></div>
+      <div class="plw"></div>
+    </div>
+    <p class="note">면세 제도 출처: 일본 관광청 「免税制度の見直し」, nippon.com (2026-11 조회).</p>
+    </div>
+    <div id="shPane-tax" hidden>
     <div class="callout"><b>11월부터 면세가 바뀌었어요</b><br>가게에서 세금 포함 가격으로 결제하고, 출국할 때 공항에서 돌려받는 방식이에요.</div>
     <div class="box">
       <ol class="steps">
@@ -726,55 +754,13 @@ footer a{color:var(--muted)}
         <li class="ok">한큐 백화점 면세 카운터는 30분~1시간 줄이 생길 수 있어요. 12/7 텐진 쇼핑 때 몰아서 사거나 12/9 저녁에.</li>
       </ul>
     </div>
-
-    <h3>뭘 살까</h3>
-    <ul class="buy">
-      <li><b>명란젓 · 다시팩</b> · 하카타<small>후쿠야(데이토스, 8:00~21:00), 쇼보안·가야노야 다시팩(데이토스 1층). 명란은 보냉 포장, 마지막 날 사기.</small></li>
-      <li><b>낱개 포장 과자 · 야메차</b> · 하카타<small>한큐 백화점 지하. 조금씩 골라 담기 좋아요.</small></li>
-      <li><b>약 · 화장품 · 과자</b> · 하카타<small>돈키호테 나카스점(24시간).</small></li>
-      <li><b>유자후추 · 롤케이크 · 쿠키</b> · 유후인<small>유노쓰보 거리. B-speak 롤케이크(보냉팩), 링곤 쿠키(개별 포장, 수 휴무).</small></li>
-    </ul>
-    <h3>유튜브에서 많이 산 것 <small style="font-weight:400;font-size:12px;opacity:.7">최근 1년 한국 영상 · 조회수 순</small></h3>
-    <div class="box">
-      <p style="margin:0 0 6px"><b>💊 드럭스토어</b> · 하카타역 걸어서 3분<br><button class="pl" data-p="ogadrug">오가드럭스토어 하카타구치점</button></p>
-      <ul class="buy" style="margin:0">
-        <li><b>파스</b><small>동전파스는 한국인만 산대요. 일본 사람들이 쓰는 파스는 약사에게 물어보기.</small></li>
-        <li><b>오타이산 소화제 · 안약</b><small>안약은 눈 피로용 로토 계열이 인기. 같은 성분 더 싼 제품도 있어요.</small></li>
-        <li><b>시세이도 선크림 · 피노 트리트먼트</b><small>피노는 한국보다 싸요.</small></li>
-        <li><b>이노치노하하(命の母)</b><small>여성 건강 영양제. 엄마랑 약사에게 상담하고 고르기.</small></li>
-        <li><b>트란시노 EX</b><small>기미약. 약사가 있을 때만 팔아요.</small></li>
+      <ul class="im" style="margin-top:10px">
+        <li class="lose">약은 성분에 따라 한국 반입이 안 되는 것도 있어요. 살 때 "한국에 가져가도 되나요?" 물어보기.</li>
+        <li class="lose">간장·사케·유자후추 같은 액체·페이스트는 기내 반입 불가(100ml 초과). 공항 세관 확인 뒤 부치는 짐에.</li>
+        <li class="lose">명란은 보냉 포장 받아서 부치는 짐에. 돌아오는 캐리어 15kg 넘지 않게.</li>
+        <li class="ok">하카타 한큐 1F·M3F, 이와타야 신관 7F에서 여권 보여주면 5% 게스트 쿠폰·카드.</li>
       </ul>
-      <p class="note" style="margin:6px 0 0">종희비행기 「약사왈 그거 관광객만 사는 거예요」(88만) · 후쿠오카 오가드럭스토어 하카타구치점 촬영. 영상 기준 5,000엔 이상 면세, 1만엔당 500엔 쿠폰(가게 인스타).</p>
     </div>
-    <div class="box" style="margin-top:10px">
-      <p style="margin:0 0 6px"><b>🛒 돈키호테</b> · 둘 다 24시간<br><button class="pl" data-p="donkitenjin">돈키호테 텐진 본점</button><button class="pl" data-p="donki">돈키호테 나카스점</button></p>
-      <ul class="buy" style="margin:0">
-        <li><b>휴족시간</b><small>종아리에 붙이는 쿨링 시트. 많이 걸은 날 밤 료칸·호텔에서.</small></li>
-        <li><b>아이봉 · 쿨링 안대</b><small>눈 세정제와 눈 피로용 안대.</small></li>
-        <li><b>민티아 · 헤어밀크</b><small>가볍고 싸서 선물용으로 조금씩.</small></li>
-      </ul>
-      <p class="note" style="margin:6px 0 0">10시엔 디붕 돈키호테 추천템(36만) · ILLIT 후쿠오카 돈키호테(343만) · 고소영 돈키호테 추천템(70만).</p>
-    </div>
-    <div class="box" style="margin-top:10px">
-      <p style="margin:0 0 6px"><b>🎁 기념품 · 브랜드</b><br><button class="pl" data-p="kayanoya">가야노야 (하카타역)</button><button class="pl" data-p="kaldi">칼디 (하카타역)</button><button class="pl" data-p="minatenjin">미나 텐진</button><button class="pl" data-p="stdprod">스탠다드 프로덕츠</button><button class="pl" data-p="imokin">이모야 킨지로</button></p>
-      <ul class="buy" style="margin:0">
-        <li><b>가야노야 다시팩</b><small>국물용 팩. 하카타역 데이토스 1층. 부모님 선물 1순위로 자주 나와요.</small></li>
-        <li><b>소금사이다 캔디 · 칼디</b><small>칼디는 커피·소스·과자 수입 식품점.</small></li>
-        <li><b>GU · 몽벨 · 스탠다드 프로덕트 · 우양산(Wpc)</b><small>미나텐진(유니클로·GU·세리아), 하카타 버스터미널(다이소·스탠다드 프로덕트).</small></li>
-        <li><b>이모야 킨지로 고구마튀김</b><small>텐진 지하상가, 10:00~20:00 연중무휴. 간식으로 먹고 선물용도 있어요.</small></li>
-      </ul>
-      <p class="note" style="margin:6px 0 0">타이거투어 쇼핑리스트 BEST14(70만) · 헤르미 후쿠오카 2박3일(70만) · 더들리 또갈집 18곳(189만).</p>
-    </div>
-    <p class="note">약은 성분에 따라 한국 반입이 안 되는 것도 있어요. 살 때 "한국에 가져가도 되나요" 물어보기 (영상에서도 확인함).</p>
-    <p class="note">간장·사케 같은 액체는 기내에 못 들고 타요. 공항 세관 확인을 받은 뒤 부치는 짐에 넣기.</p>
-
-    <h3>어디서 살까</h3>
-    <div id="shopBox">
-      <div class="seg sm"><button data-rg="fuk" class="on">후쿠오카</button><button data-rg="hita">히타</button><button data-rg="yufu">유후인</button></div>
-      <div class="map"></div>
-      <div class="plw"></div>
-    </div>
-    <p class="note">면세 제도 출처: 일본 관광청 「免税制度の見直し」, nippon.com (2026-11 조회).</p>
   </section>
 
   <section class="view" id="v-cost">
@@ -1195,6 +1181,58 @@ fetch('https://open.er-api.com/v6/latest/JPY').then(r=>r.json()).then(j=>{if(j&&
   if(S)S.innerHTML=row('🛍️ 텐진','12/7 · 비 오면 지하상가로',['onebldg','iwataya','minatenjin','imokin','mitsukoshi','parco','donkitenjin'])+
     row('🛍️ 하카타역','12/6 · 12/9 저녁',['hankyu','kayanoya','fukuya','stdprod','ogadrug','kaldi'])+
     row('🛍️ 나카스·캐널시티','12/7 밤',['canal','donki','riverain','tokineri']);
+})();
+
+// 🛒 쇼핑 리스트
+(function(){
+  const LS='jp-buy-v1';let D={};try{D=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+  const B=[
+   ['🍱 먹거리 기념품','액체·명란은 부치는 짐에',[
+    ['myeong','명란젓 (멘타이코)','후쿠오카 대표 선물. 튜브형·병조림이 들고 오기 편해요. 보냉 포장 받기','12/9 저녁',['fukuya','hankyu'],''],
+    ['kayano','카야노야 다시팩 · 간장 · 폰즈','다시팩은 부모님 선물 1순위. 원래 간장 회사라 간장·폰즈도 좋아요','12/7 이와타야 · 12/9 데이토스',['iwataya','kayanoya'],''],
+    ['hakasweets','하카타 과자 (토리몬 · 히요코 · 쓰쿠시모치 · 후쿠타로 멘베이)','데이토스 1F 미야게몬 시장에 다 모여 있어요. 낱개 포장이라 나눠 주기 좋아요','12/9 저녁',['kayanoya','hankyu'],''],
+    ['imo','이모야 킨지로 고구마 스틱','갓 튀긴 건 그 자리에서, 선물용 봉지도 있어요','12/7 텐진 지하상가',['imokin'],''],
+    ['roll','B-speak 롤케이크','유후인 대표. 보냉팩 넣어서 료칸에서 먹기(오래 못 둬요)','12/8 유후인',['bspeak'],''],
+    ['lingon','링곤 쿠키','개별 포장 쿠키. 수요일 휴무라 12/8에만','12/8 유후인',['lingon'],''],
+    ['yuzu','유자후추','유후인 기념품. 병은 부치는 짐에','12/8~9 유노쓰보',['yunotsubo'],''],
+    ['umegae','우메가에모치','다자이후 찹쌀떡. 갓 구운 걸 현장에서','12/9 투어',['kasanoya'],'¥180 안팎'],
+    ['tea','야메차 (녹차) · 과자','한큐 지하 식품관에서 조금씩 골라 담기','12/6 · 12/9',['hankyu'],''],
+    ['kaldi','칼디 소금사이다 캔디 · 커피','수입 식품점. 하카타역 마잉 · 텐진 지하상가','언제든',['kaldi'],'']]],
+   ['🎁 엄마 · 선물','',[
+    ['hanky','손수건','하카타 한큐 1F. 여권 보여주면 게스트 쿠폰 5%','12/6 · 12/9',['hankyu'],'¥1,100~'],
+    ['hakataori','하카타오리 파우치 · 지갑','전통 직물 하카타오리. 하카타역 마잉구 1F 사누이오리모노','12/9 저녁',[],''],
+    ['nakagawa','나카가와 마사시치 상점 생활용품','행주·그릇 같은 일본 생활 잡화. 원빌딩 3F','12/7',['onebldg'],''],
+    ['hands','한즈 · 무인양품 잡화','문구·주방·뷰티·규슈 잡화. 아뮤플라자 한즈, 캐널시티 무인양품','12/7 밤 · 12/8 아침',['canal'],'']]],
+   ['💊 드럭스토어','약은 "한국 가져가도 돼요?" 묻기',[
+    ['kyusoku','휴족시간','종아리 쿨링 시트. 많이 걸은 날 밤에','12/6 첫날 밤',['ogadrug','donki'],''],
+    ['eye','로토 안약 · 아이봉','눈 피로용 안약, 눈 세정제','12/6 · 12/7',['ogadrug','donki'],''],
+    ['ota','오타이산 소화제','가루 소화제','12/6 · 12/7',['ogadrug'],''],
+    ['inochi','이노치노하하 (命の母)','여성 건강 영양제. 엄마랑 약사 상담하고 고르기','12/6 · 12/7',['ogadrug'],''],
+    ['transino','트란시노 EX','기미약. 약사가 있을 때만 팔아요','12/6 · 12/7',['ogadrug'],''],
+    ['sun','시세이도 선크림 · 피노 트리트먼트','피노는 한국보다 싸요','언제든',['ogadrug','donki'],''],
+    ['pas','파스','동전파스는 관광객만 산대요. 약사에게 추천받기','12/6 · 12/7',['ogadrug'],'']]],
+   ['🛒 돈키호테 · 마트','',[
+    ['mintia','민티아 · 헤어밀크 · 과자','가볍고 싸서 나눠 주기 좋아요','12/7 밤 나카스점',['donki','donkitenjin'],''],
+    ['lopia','로피아 마트 과자 · 술 · 안주','요도바시 카메라 4F 현지인 가성비 마트, 현금만. 숙소 쪽 지쿠시 출구','12/6 · 12/9 밤',[],'']]],
+   ['👕 옷 · 신발 · 브랜드','',[
+    ['gu','유니클로 · GU · 로프트','미나 텐진. 한국보다 싼 품목 위주로','12/7',['minatenjin'],''],
+    ['shoes','아식스 · 오니츠카타이거 · ABC마트','캐널시티','12/7 밤',['canal'],''],
+    ['street','원빌딩 · 다이묘 브랜드','나이키·살로몬·메종키츠네(원빌딩 2F), 다이묘 스투시·칼하트·노스페이스','12/7',['onebldg'],'']]]
+  ];
+  const save=()=>{try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}};
+  const btn=k=>P[k]?'<button class="pl" data-p="'+k+'">'+P[k].n.replace(/ \(.*\)$/,'')+'</button>':'';
+  function render(){let tot=0,done=0;
+    document.getElementById('shBuy').innerHTML=B.map(([g,sub,L])=>'<div class="sb-g"><h3>'+g+'</h3><small>'+sub+'</small></div><ul class="sb-l">'+L.map(([id,n,d,w,ps,pr])=>{tot++;if(D[id])done++;return '<li'+(D[id]?' class="done"':'')+'><input type="checkbox" data-buy="'+id+'"'+(D[id]?' checked':'')+' aria-label="'+n+'"><div class="t"><b>'+n+'</b>'+(pr?' <span class="pr">'+pr+'</span>':'')+'<small>'+d+'</small><div class="w"><span class="wh">'+w+'</span>'+ps.map(btn).join('')+'</div></div></li>'}).join('')+'</ul>').join('');
+    document.getElementById('shCount').textContent='샀어요 '+done+' / '+tot;}
+  render();
+  const DAY=[['12/6(일) 밤 · 하카타역','도착날이라 가볍게. 드럭스토어 필수템(휴족시간·안약·소화제)부터. 한큐 지하는 20:00까지',['ogadrug','hankyu']],
+   ['12/7(월) · 텐진 → 나카스','원빌딩 · 이와타야(게스트 카드 5%, 카야노야) · 미나 텐진(GU·로프트·세리아) · 이모야 킨지로 → 밤에 캐널시티(무인양품·신발) → 돈키호테 나카스점',['onebldg','iwataya','minatenjin','imokin','canal','donki']],
+   ['12/8(화) · 유후인','B-speak 롤케이크(료칸에서 먹기), 링곤 쿠키(수 휴무라 오늘), 유자후추. 아침엔 하카타역 아뮤플라자·한즈 잠깐',['bspeak','lingon','yunotsubo']],
+   ['12/9(수) · 유후인 → 다자이후 → 하카타','오전 유노쓰보 · 다자이후 우메가에모치 → 하카타 도착 후 18:30~19:30 명란·카야노야·과자 몰아서(데이토스 21:00, 한큐 20:00까지)',['kasanoya','fukuya','kayanoya','hankyu']],
+   ['12/10(목) · 공항','짐 부치기 전에 세관 키오스크에서 면세품 확인 → 면세점은 마지막 보충만',[]]];
+  document.getElementById('shDay').innerHTML=DAY.map(([h,d,ps])=>'<div class="box" style="margin-top:10px"><b style="font-size:15px">'+h+'</b><p class="muted" style="margin:6px 0 8px;font-size:13.5px">'+d+'</p>'+ps.map(btn).join('')+'</div>').join('');
+  document.getElementById('shSeg').addEventListener('click',e=>{const sb=e.target.closest('button');if(!sb)return;document.querySelectorAll('#shSeg button').forEach(b=>b.classList.toggle('on',b===sb));['buy','day','where','tax'].forEach(k=>{document.getElementById('shPane-'+k).hidden=k!==sb.dataset.sh});if(sb.dataset.sh==='where'&&window.onShow)onShow('shop')});
+  document.getElementById('shBuy').addEventListener('change',e=>{const c=e.target.closest('[data-buy]');if(!c)return;D[c.dataset.buy]=c.checked?1:0;save();render()});
 })();
 // 지도 + 장소 목록 (먹거리·볼거리·쇼핑)
 (function(){
