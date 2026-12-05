@@ -385,6 +385,47 @@ footer a{color:var(--muted)}
 .xs-st{font-size:12px;color:var(--muted);margin:8px 4px}
 .xs-st.ok{color:var(--good)}
 #v-cost [hidden]{display:none!important}
+
+/* 💳 결제 현황 */
+#v-pay{--me:#3157d6;--mom:#b8357a;--warn:#c77700;--bad:#c8322b}
+.pw{background:var(--paper);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-bottom:12px;border-top:6px solid var(--c)}
+.pw.me{--c:var(--me)}.pw.mom{--c:var(--mom)}
+.pwh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pwh b{font-size:20px;color:var(--c)}
+.pwh .big{font-size:24px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.pwh .big small{font-size:12px;color:var(--muted);font-weight:600;margin-left:4px}
+.pm{margin-top:14px}
+.pml{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700}
+.pml span:last-child{white-space:nowrap}
+.ptr{position:relative;height:12px;background:var(--soft);border-radius:6px;margin-top:6px;overflow:hidden}
+.pf1,.pf2{position:absolute;left:0;top:0;bottom:0}
+.pf1{background:var(--c)}
+.pf2{background:repeating-linear-gradient(135deg,var(--c) 0 3px,transparent 3px 7px);opacity:.5}
+.ptk{position:absolute;top:0;bottom:0;width:2px;background:var(--warn)}
+.pticks{position:relative;height:15px;font-size:11px;color:var(--muted)}
+.pticks i{position:absolute;transform:translateX(-50%);font-style:normal;white-space:nowrap}
+.pticks i:last-child{transform:translateX(-100%)}
+.pn{font-size:12.5px;color:var(--muted);margin-top:3px}
+.pn.hot{color:var(--warn)}.pn.good{color:var(--good)}.pn.bad{color:var(--bad)}
+.pkey{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:0 2px 12px;flex-wrap:wrap}
+.pkey i{display:inline-block;width:20px;height:9px;border-radius:3px;vertical-align:middle;margin-right:5px;background:var(--ink)}
+.pkey i.h{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,transparent 3px 7px);opacity:.6}
+.pseg2{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.pseg2 button{border:0;padding:11px;font:800 15px var(--f);background:#fff;color:var(--ink);cursor:pointer}
+.pseg2 button.on[data-w=me]{background:var(--me);color:#fff}.pseg2 button.on[data-w=mom]{background:var(--mom);color:#fff}
+.pchk{display:flex!important;gap:8px;align-items:center;color:var(--ink)!important;font-size:14px!important;margin:0!important}
+.pchk input{width:20px!important;height:20px;margin:0}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--paper);border-radius:13px;padding:11px 13px;margin-bottom:6px;box-shadow:var(--shadow);cursor:pointer}
+.pdot{width:10px;height:10px;border-radius:50%}
+.prs{font-weight:800;font-size:14.5px}
+.prm{font-size:12px;color:var(--muted)}
+.prv{text-align:right;white-space:nowrap}.prv b{display:block}
+.ptag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-left:4px;color:var(--muted);font-weight:700}
+.ptag.plan{border-style:dashed}
+.pday{font-size:12.5px;color:var(--muted);font-weight:800;margin:14px 2px 6px}
+.pempty{padding:22px 14px;color:var(--muted);text-align:center;border:1px dashed var(--line);border-radius:14px;font-size:13.5px;background:var(--paper)}
+.prules{font-size:13px;color:var(--muted);line-height:1.65;background:var(--paper);border-radius:16px;padding:14px 16px 14px 30px;box-shadow:var(--shadow)}
+.pdel{border:1px solid var(--line);background:#fff;color:var(--bad);border-radius:13px;padding:12px;font:800 15px var(--f);cursor:pointer}
 @media (max-width:420px){.xs-2{grid-template-columns:1fr}}
 
 /* 예약 */
@@ -458,6 +499,7 @@ footer a{color:var(--muted)}
   <nav><div class="chips" id="chips">
     <button data-v="kyushu" class="on">📅 일정</button>
     <button data-v="cost">💴 지출</button>
+    <button data-v="pay">💳 결제</button>
     <button data-v="stay">🎫 예약</button>
     <button data-v="move">🚆 교통</button>
     <button data-v="food">🍣 먹거리</button>
@@ -818,6 +860,58 @@ footer a{color:var(--muted)}
         <button type="button" class="morelink" id="xsCancel" hidden>수정 취소</button>
       </form>
       <p class="xs-st" id="xsSt"></p>
+    </div>
+  </section>
+
+  <section class="view" id="v-pay">
+    <h2>💳 결제 현황</h2>
+    <p class="lead">엄마·나 네이버페이 계정별 스탬프 챌린지, 10% 페이백, 한국 면세 $800, 일본 면세 환급을 계산해요. 기록은 이 휴대폰에만 저장돼서 한 폰에서 둘 다 넣는 게 편해요.</p>
+    <div class="xs-seg" id="pSeg">
+      <button data-p="now" class="on">현황</button>
+      <button data-p="list">기록</button>
+      <button data-p="add" class="add">＋ 추가</button>
+      <button data-p="set">설정·기준</button>
+    </div>
+    <div id="pPane-now"><div class="pkey"><span><i></i>결제 완료</span><span><i class="h"></i>예정</span><span><i style="background:#c77700;width:3px"></i>기준선</span></div><div id="pWallets"></div><div id="pWarn"></div></div>
+    <div id="pPane-list" hidden><div id="pList"></div></div>
+    <div id="pPane-add" hidden>
+      <form class="xs-form" id="pForm" autocomplete="off">
+        <div class="pseg2" id="pWho"><button type="button" data-w="me" class="on">나</button><button type="button" data-w="mom">엄마</button></div>
+        <div><label for="pStore">가게</label><input id="pStore" required placeholder="예: 빅카메라 텐진 1호관"></div>
+        <div class="xs-2">
+          <div><label for="pDate">날짜</label><input id="pDate" type="date"></div>
+          <div><label for="pYen">엔</label><input id="pYen" inputmode="numeric" required placeholder="0"></div>
+        </div>
+        <div><label for="pKrw">실제 원화 <small>앱에 찍힌 금액 · 모르면 비워두기</small></label><input id="pKrw" inputmode="numeric" placeholder="환율로 자동 계산"></div>
+        <div><label for="pMethod">결제수단</label><select id="pMethod"><option value="qr">네이버페이 QR (포인트·머니)</option><option value="mc">네이버페이 머니카드</option><option value="wibee">위비트래블 체크</option><option value="cash">현금</option><option value="etc">다른 카드</option></select></div>
+        <div><label for="pKind">무엇을 샀나</label><select id="pKind"><option value="eat">먹고 끝 · 식당·교통·간식</option><option value="gen">한국에 가져갈 물건</option><option value="phone">아이폰·전자기기</option><option value="liq">술</option><option value="perf">향수</option></select></div>
+        <label class="pchk"><input type="checkbox" id="pTax">일본 면세로 삼 (공항에서 환급)</label>
+        <label class="pchk"><input type="checkbox" id="pPlan">아직 예정 (미리 계산만)</label>
+        <div><label for="pMemo">메모</label><input id="pMemo" placeholder="예: UnionPay 쿠폰 ¥1,000 할인"></div>
+        <button type="submit" class="xs-save" id="pSave">추가</button>
+        <button type="button" class="pdel" id="pDel" hidden>삭제</button>
+        <button type="button" class="morelink" id="pCancel" hidden>수정 취소</button>
+      </form>
+      <p class="xs-st" id="pSt"></p>
+    </div>
+    <div id="pPane-set" hidden>
+      <form class="xs-form" id="pSetF" onsubmit="return false">
+        <div class="xs-2">
+          <div><label for="psRate">100엔 = 원</label><input id="psRate" inputmode="decimal"></div>
+          <div><label for="psUsd">1달러 = 엔</label><input id="psUsd" inputmode="decimal"></div>
+          <div><label for="psPme">나 · 여행 전 스탬프 누적(원)</label><input id="psPme" inputmode="numeric" placeholder="0"></div>
+          <div><label for="psPmom">엄마 · 여행 전 스탬프 누적(원)</label><input id="psPmom" inputmode="numeric" placeholder="0"></div>
+        </div>
+        <label class="pchk"><input type="checkbox" id="psIme">나 · 보험 비교 완료 (페이백 한도 1만원)</label>
+        <label class="pchk"><input type="checkbox" id="psImom">엄마 · 보험 비교 완료 (페이백 한도 1만원)</label>
+      </form>
+      <ul class="prules" style="margin-top:12px">
+        <li>스탬프 챌린지(11/23~2/28): 네이버페이 포인트·머니로 낸 QR 결제만 누적. 70만원이면 5만, 120만원이면 5만 더(총 10만). 머니카드는 제외. 3/15 지급.</li>
+        <li>10% 페이백: QR과 머니카드 각각 한도 5,000원, 보험 비교 하면 1만원.</li>
+        <li>한국 면세: 1인 $800. 술은 따로 2병·2L·합계 $400, 향수는 100ml까지. 일본 면세로 산 건 소비세 10%를 뺀 값으로 계산.</li>
+        <li>초과 세금은 대략값: 일반 물건 20%, 휴대폰 10%(관세 0%+부가세). $800 공제는 세율 높은 물건부터, 자진신고 30% 감면(최대 20만원) 반영. 실제는 품목마다 달라요.</li>
+        <li>일본 면세: 같은 가게·같은 날 세금 빼고 ¥5,000 이상(세금 포함 약 ¥5,500). 공항 세관에서 물건을 손에 들고 환급, 짐 부치기 전에.</li>
+      </ul>
     </div>
   </section>
 
@@ -1458,6 +1552,92 @@ Q('#xsAmt').addEventListener('input',calc);Q('#xsCur').addEventListener('change'
 Q('#xsKrw').addEventListener('input',()=>{Q('#xsKrw').dataset.touched=Q('#xsKrw').value?'1':''});
 resetForm();load();
 })();
+</script>
+<script>
+// 💳 결제 현황 · 이 휴대폰에만 저장
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>Number(String(v??'').replace(/[^0-9.]/g,''))||0;
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>(n>=10000?(Math.round(n/1000)/10).toLocaleString('ko-KR')+'만':Math.round(n).toLocaleString('ko-KR'))+'원';
+const yen=n=>'¥'+Math.round(n).toLocaleString('ko-KR');
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const NAME={me:'나',mom:'엄마'},COL={me:'#3157d6',mom:'#b8357a'};
+const METH={qr:'네이버페이 QR',mc:'머니카드',wibee:'위비트래블',cash:'현금',etc:'다른 카드'};
+const KIND={eat:'먹고 끝',gen:'물건',phone:'전자기기',liq:'술',perf:'향수'};
+const LS='jp-pay-v1',DEF={rate:8.45,usdJpy:155,prior:{me:0,mom:0},ins:{me:false,mom:false}};
+let S={pays:[],set:JSON.parse(JSON.stringify(DEF))};
+try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){S.pays=v.pays||[];S.set={...S.set,...(v.set||{}),prior:{...DEF.prior,...(v.set?.prior||{})},ins:{...DEF.ins,...(v.set?.ins||{})}}}}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+let who='me',editId=null,delArm=false;
+const krwOf=p=>p.krw>0?p.krw:p.yen*S.set.rate;
+const usdOf=p=>(p.taxfree?p.yen/1.1:p.yen)/S.set.usdJpy;
+function tally(w,withPlan){
+  const t={total:0,yen:0,qr:0,mc:0,gen:0,phone:0,liq:0,refund:0};
+  for(const p of S.pays){if(p.who!==w||(!withPlan&&p.plan))continue;const k=krwOf(p);t.total+=k;t.yen+=p.yen;
+    if(p.method==='qr')t.qr+=k;if(p.method==='mc')t.mc+=k;
+    if(p.kind==='gen'||p.kind==='perf')t.gen+=usdOf(p);if(p.kind==='phone')t.phone+=usdOf(p);if(p.kind==='liq')t.liq+=usdOf(p);
+    if(p.taxfree)t.refund+=p.yen*10/110}
+  t.cap=S.set.ins[w]?10000:5000;t.stamp=(S.set.prior[w]||0)+t.qr;t.pbQ=Math.min(t.qr*.1,t.cap);t.pbM=Math.min(t.mc*.1,t.cap);
+  const left=Math.max(0,800-t.gen),tax=(Math.max(0,t.gen-800)*.2+Math.max(0,t.phone-left)*.1)*S.set.rate*S.set.usdJpy;
+  t.tax=tax-Math.min(tax*.3,200000);t.over=Math.max(0,t.gen+t.phone-800);return t;
+}
+function meter(label,val,done,all,max,marks,note,cls){
+  const w=v=>Math.max(0,Math.min(100,v/max*100)).toFixed(2)+'%';
+  return `<div class="pm"><div class="pml"><span>${label}</span><span>${val}</span></div><div class="ptr"><div class="pf2" style="width:${w(all)}"></div><div class="pf1" style="width:${w(done)}"></div>${marks.map(m=>`<div class="ptk" style="left:calc(${w(m[0])} - 1px)"></div>`).join('')}</div>${marks.length?`<div class="pticks">${marks.map(m=>`<i style="left:${w(m[0])}">${m[1]}</i>`).join('')}</div>`:''}${note?`<div class="pn ${cls||''}">${note}</div>`:''}</div>`;
+}
+function wallet(w){
+  const d=tally(w,false),a=tally(w,true),plan=a.total-d.total;
+  let sN,sC='';if(a.stamp>=1200000){sN='10만원 확보 (3/15 지급)';sC='good'}else if(a.stamp>=700000){sN=`5만원 확보 · 120만까지 ${man(1200000-a.stamp)} 더`;sC='good'}else sN=`70만까지 ${man(700000-a.stamp)} 더 내면 5만원`;
+  if(plan>0&&d.stamp!==a.stamp)sN+=' (예정 포함)';
+  let cN,cC='';if(a.over>0){cN=`${usd(a.over)} 초과 · 자진신고하면 세금 약 ${man(a.tax)}`;cC='bad'}else{cN=`${usd(800-a.gen-a.phone)} 남음`;if(a.gen+a.phone>640)cC='hot'}
+  const pbNote=(v,label)=>v>=a.cap?['한도 다 채움','good']:[`${label}로 ${man((a.cap-v)*10)} 더 내면 한도`,''];
+  const q=pbNote(a.pbQ,'QR'),m=pbNote(a.pbM,'머니카드');
+  return `<div class="pw ${w}"><div class="pwh"><b>${NAME[w]}</b><span class="big">${won(d.total)}<small>${yen(d.yen)}</small></span></div>
+  ${plan>0?`<div class="pn">예정 ${man(plan)} 더하면 ${man(a.total)}</div>`:''}
+  ${meter('스탬프 챌린지 (QR 누적)',man(a.stamp),d.stamp,a.stamp,1300000,[[700000,'70만'],[1200000,'120만']],sN,sC)}
+  ${meter('페이백 10% · QR',`${won(a.pbQ)} / ${won(a.cap)}`,d.pbQ,a.pbQ,a.cap,[],q[0],q[1])}
+  ${meter('페이백 10% · 머니카드',`${won(a.pbM)} / ${won(a.cap)}`,d.pbM,a.pbM,a.cap,[],m[0],m[1])}
+  ${meter('한국 면세 (가져가는 물건)',`${usd(a.gen+a.phone)} / $800`,d.gen+d.phone,a.gen+a.phone,Math.max(1000,(a.gen+a.phone)*1.08),[[800,'$800']],cN,cC)}
+  ${a.liq>0?meter('술 (따로 2병·$400)',`${usd(a.liq)} / $400`,d.liq,a.liq,Math.max(450,a.liq*1.08),[[400,'$400']],a.liq>400?'$400 넘으면 술도 과세':'2병·2L 이내인지 확인',a.liq>400?'bad':''):''}
+  <div class="pm"><div class="pml"><span>일본 면세 환급 예정</span><span>${yen(a.refund)} · 약 ${man(a.refund*S.set.rate)}</span></div><div class="pn">공항 세관에서 물건 들고 받기${a.pbQ+a.pbM>0?` · 페이백 합계 ${won(a.pbQ+a.pbM)}`:''}</div></div></div>`;
+}
+function render(){
+  $('#pWallets').innerHTML=wallet('me')+wallet('mom');
+  const g={};for(const p of S.pays)if(p.taxfree){const k=p.who+'|'+p.date+'|'+p.store.trim();g[k]=(g[k]||0)+p.yen}
+  $('#pWarn').innerHTML=Object.entries(g).filter(([,v])=>v<5500).map(([k,v])=>{const[w,d,s]=k.split('|');return `<p class="note" style="color:#c77700">⚠ ${esc(NAME[w])} · ${esc(s)} ${esc(d.slice(5).replace('-','/'))}: ${yen(v)}라 면세 기준(세금 포함 약 ¥5,500) 미달일 수 있어요</p>`}).join('');
+  const L=[...S.pays].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0));
+  if(!L.length){$('#pList').innerHTML='<div class="pempty">아직 기록이 없어요. ＋ 추가에서 가게와 엔 금액만 넣으면 현황 게이지가 바로 움직여요.<br>아이폰처럼 살 예정인 건 "아직 예정"으로 넣어 미리 계산해 보세요.</div>';return}
+  let h='',cur='';
+  for(const p of L){if(p.date!==cur){cur=p.date;h+=`<div class="pday">${esc((p.date||'').slice(5).replace('-','/'))}</div>`}
+    h+=`<div class="prow" data-id="${esc(p.id)}" tabindex="0"><span class="pdot" style="background:${COL[p.who]||'#999'}"></span><div><div class="prs">${esc(p.store)}${p.plan?'<span class="ptag plan">예정</span>':''}${p.taxfree?'<span class="ptag">면세</span>':''}</div><div class="prm">${esc(NAME[p.who]||'')} · ${esc(METH[p.method]||'')} · ${esc(KIND[p.kind]||'')}${p.memo?' · '+esc(p.memo):''}</div></div><div class="prv"><b>${yen(p.yen)}</b><span class="prm">${p.krw>0?won(p.krw):'약 '+won(p.yen*S.set.rate)}</span></div></div>`}
+  $('#pList').innerHTML=h;
+}
+function pane(k){$$('#pSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===k));['now','list','add','set'].forEach(x=>$('#pPane-'+x).hidden=x!==k)}
+$('#pSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pane(b.dataset.p);if(b.dataset.p==='add'&&!editId)resetForm()}});
+const setWho=w=>{who=w;$$('#pWho button').forEach(b=>b.classList.toggle('on',b.dataset.w===w))};
+$('#pWho').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setWho(b.dataset.w)});
+function resetForm(){editId=null;delArm=false;$('#pForm').reset();$('#pDate').value=today();$('#pSave').textContent='추가';$('#pDel').hidden=true;$('#pCancel').hidden=true}
+function edit(id){const p=S.pays.find(x=>x.id===id);if(!p)return;editId=id;delArm=false;setWho(p.who);
+  $('#pStore').value=p.store;$('#pDate').value=p.date;$('#pYen').value=p.yen;$('#pKrw').value=p.krw||'';$('#pMethod').value=p.method;$('#pKind').value=p.kind;$('#pTax').checked=!!p.taxfree;$('#pPlan').checked=!!p.plan;$('#pMemo').value=p.memo||'';
+  $('#pSave').textContent='저장';$('#pDel').hidden=false;$('#pDel').textContent='삭제';$('#pCancel').hidden=false;$('#pSt').textContent='';pane('add')}
+$('#pList').addEventListener('click',e=>{const r=e.target.closest('.prow');if(r)edit(r.dataset.id)});
+$('#pList').addEventListener('keydown',e=>{const r=e.target.closest('.prow');if(r&&e.key==='Enter')edit(r.dataset.id)});
+$('#pCancel').onclick=()=>{resetForm();pane('list')};
+$('#pDel').onclick=()=>{if(!delArm){delArm=true;$('#pDel').textContent='한 번 더 누르면 삭제';return}S.pays=S.pays.filter(p=>p.id!==editId);save();render();resetForm();$('#pSt').textContent='삭제했어요';pane('list')};
+$('#pForm').addEventListener('submit',e=>{e.preventDefault();
+  const p={who,store:$('#pStore').value.trim(),date:$('#pDate').value||today(),yen:num($('#pYen').value),krw:num($('#pKrw').value),method:$('#pMethod').value,kind:$('#pKind').value,taxfree:$('#pTax').checked,plan:$('#pPlan').checked,memo:$('#pMemo').value.trim()};
+  if(!p.store||!p.yen){$('#pSt').textContent='가게와 엔 금액을 넣어 주세요';return}
+  const id=editId||('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),old=S.pays.find(x=>x.id===id);p.id=id;p.at=old?.at||Date.now();
+  S.pays=S.pays.filter(x=>x.id!==id).concat(p);save();render();const was=editId;resetForm();$('#pSt').textContent=was?'저장했어요':'추가했어요 · 현황에서 확인';
+});
+function fillSet(){$('#psRate').value=(S.set.rate*100).toFixed(1);$('#psUsd').value=S.set.usdJpy;$('#psPme').value=S.set.prior.me||'';$('#psPmom').value=S.set.prior.mom||'';$('#psIme').checked=!!S.set.ins.me;$('#psImom').checked=!!S.set.ins.mom}
+$$('#pSetF input').forEach(i=>i.addEventListener(i.type==='checkbox'?'change':'input',()=>{S.set={rate:(num($('#psRate').value)||845)/100,usdJpy:num($('#psUsd').value)||155,prior:{me:num($('#psPme').value),mom:num($('#psPmom').value)},ins:{me:$('#psIme').checked,mom:$('#psImom').checked}};save();render()}));
+resetForm();fillSet();render();
+})();
+
 </script>
 </body>
 </html>
