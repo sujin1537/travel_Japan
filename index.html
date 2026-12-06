@@ -908,7 +908,7 @@ footer a{color:var(--muted)}
         <label class="pchk"><input type="checkbox" id="psImom">엄마 · 보험 비교 완료 (페이백 한도 1만원)</label>
       </form>
       <ul class="prules" style="margin-top:12px">
-        <li>스탬프 챌린지(11/23~2/28): 네이버페이 포인트·머니로 낸 QR 결제만 누적. 70만원이면 5만, 120만원이면 5만 더(총 10만). 머니카드는 제외. 3/15 지급.</li>
+        <li>스탬프 챌린지(11/23~2/28, 계정별): 네이버페이 포인트·머니로 낸 <b>일본 QR 결제만</b> 누적(한국 QR·머니카드 제외). 20만 → 1만, 40만 → 3만, 70만 → 5만(최종 구간 하나만 지급) + 120만 넘으면 5만 추가. 3/15 지급.</li>
         <li>10% 페이백: QR과 머니카드 각각 한도 5,000원, 보험 비교 하면 1만원.</li>
         <li>한국 면세: 1인 $800. 술은 따로 2병·2L·합계 $400, 향수는 100ml까지. 일본 면세로 산 건 소비세 10%를 뺀 값으로 계산.</li>
         <li>초과 세금은 대략값: 일반 물건 20%, 휴대폰 10%(관세 0%+부가세). $800 공제는 세율 높은 물건부터, 자진신고 30% 감면(최대 20만원) 반영. 실제는 품목마다 달라요.</li>
@@ -1594,14 +1594,14 @@ function meter(label,val,done,all,max,marks,note,cls){
 }
 function wallet(w){
   const d=tally(w,false),a=tally(w,true),plan=a.total-d.total;
-  let sN,sC='';if(a.stamp>=1200000){sN='10만원 확보 (3/15 지급)';sC='good'}else if(a.stamp>=700000){sN=`5만원 확보 · 120만까지 ${man(1200000-a.stamp)} 더`;sC='good'}else sN=`70만까지 ${man(700000-a.stamp)} 더 내면 5만원`;
+  const T=[[200000,10000],[400000,30000],[700000,50000]];const base=v=>T.reduce((r,t)=>v>=t[0]?t[1]:r,0);const rw=base(a.stamp)+(a.stamp>=1200000?50000:0);const nx=[...T.map(t=>t[0]),1200000].find(t=>a.stamp<t);let sN,sC=rw?'good':'';sN=(rw?`${man(rw)} 확보`:'아직 0원')+(nx?` · ${man(nx)}까지 ${man(nx-a.stamp)} 더`:' (최대, 3/15 지급)');
   if(plan>0&&d.stamp!==a.stamp)sN+=' (예정 포함)';
   let cN,cC='';if(a.over>0){cN=`${usd(a.over)} 초과 · 자진신고하면 세금 약 ${man(a.tax)}`;cC='bad'}else{cN=`${usd(800-a.gen-a.phone)} 남음`;if(a.gen+a.phone>640)cC='hot'}
   const pbNote=(v,label)=>v>=a.cap?['한도 다 채움','good']:[`${label}로 ${man((a.cap-v)*10)} 더 내면 한도`,''];
   const q=pbNote(a.pbQ,'QR'),m=pbNote(a.pbM,'머니카드');
   return `<div class="pw ${w}"><div class="pwh"><b>${NAME[w]}</b><span class="big">${won(d.total)}<small>${yen(d.yen)}</small></span></div>
   ${plan>0?`<div class="pn">예정 ${man(plan)} 더하면 ${man(a.total)}</div>`:''}
-  ${meter('스탬프 챌린지 (QR 누적)',man(a.stamp),d.stamp,a.stamp,1300000,[[700000,'70만'],[1200000,'120만']],sN,sC)}
+  ${meter('스탬프 챌린지 (QR 누적)',man(a.stamp),d.stamp,a.stamp,1300000,[[200000,'20만'],[400000,'40'],[700000,'70만'],[1200000,'120만']],sN,sC)}
   ${meter('페이백 10% · QR',`${won(a.pbQ)} / ${won(a.cap)}`,d.pbQ,a.pbQ,a.cap,[],q[0],q[1])}
   ${meter('페이백 10% · 머니카드',`${won(a.pbM)} / ${won(a.cap)}`,d.pbM,a.pbM,a.cap,[],m[0],m[1])}
   ${meter('한국 면세 (가져가는 물건)',`${usd(a.gen+a.phone)} / $800`,d.gen+d.phone,a.gen+a.phone,Math.max(1000,(a.gen+a.phone)*1.08),[[800,'$800']],cN,cC)}
