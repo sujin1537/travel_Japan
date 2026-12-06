@@ -1445,7 +1445,9 @@ fetch('https://open.er-api.com/v6/latest/JPY').then(r=>r.json()).then(j=>{if(j&&
     root.querySelectorAll('[data-rg]').forEach(b=>b.addEventListener('click',()=>{st.r=b.dataset.rg;root.querySelectorAll('[data-rg]').forEach(x=>x.classList.toggle('on',x===b));render(id)}));
     root.querySelectorAll('[data-ar]').forEach(b=>b.addEventListener('click',()=>{st.ar=b.dataset.ar;root.querySelectorAll('[data-ar]').forEach(x=>x.classList.toggle('on',x===b));render(id)}));
     render(id)}
-  function items(id){const {st}=BOX[id];return G.filter(g=>g[1]===st.cat&&(st.r==='all'||g[2]===st.r)&&(st.r!=='fuk'||st.ar==='all'||area(g)===st.ar)).sort((a,b)=>(P[b[0]]&&P[b[0]].fr?1:0)-(P[a[0]]&&P[a[0]].fr?1:0))}
+  function items(id){const {st}=BOX[id];return G.filter(g=>g[1]===st.cat&&(st.r==='all'||g[2]===st.r)&&(st.r!=='fuk'||st.ar==='all'||area(g)===st.ar)).map((g,i)=>[g,i]).sort((A,B)=>rank(B[0])-rank(A[0])||A[1]-B[1]).map(x=>x[0])}
+  let PLAN=null;const plan=()=>PLAN||(PLAN=new Set([...document.querySelectorAll('.day li')].map(li=>li.querySelector('[data-p]')).filter(Boolean).map(b=>b.dataset.p)));
+  const rank=g=>(plan().has(g[0])?2:0)+(P[g[0]]&&P[g[0]].fr?1:0);
   function render(id){const B=BOX[id],list=B.root.querySelector('.plw');const it=items(id);
     const aw=B.root.querySelector('[data-arw]');if(aw)aw.hidden=B.st.r!=='fuk';
     const sub=aw&&B.st.r==='fuk';const key=g=>sub?'fuk:'+area(g):g[2];
@@ -1453,7 +1455,7 @@ fetch('https://open.er-api.com/v6/latest/JPY').then(r=>r.json()).then(j=>{if(j&&
     const KEYS=sub?Object.keys(ARN).map(a=>'fuk:'+a):Object.keys(RGN);const HD=k=>k.startsWith('fuk:')?ARN[k.slice(4)]:[RGN[k].n,RGN[k].when];
     if(!it.length){list.innerHTML='<p class="note" style="margin:14px 2px">이 동네에는 따로 골라둔 곳이 없어요.'+(B.st.cat==='snack'&&B.st.r==='fuk'?' 하카타 간식은 🛍️ 쇼핑 탭의 한큐 백화점 지하 식품관에 모여 있어요.':'')+'</p>';drawMap(id);return}
     list.innerHTML=KEYS.filter(r=>byR[r]).map(r=>'<div class="plg"><b>'+HD(r)[0]+'</b><small>'+HD(r)[1]+'</small></div><div class="pls">'+byR[r].map(([g,no])=>{const p=P[g[0]]||{n:g[0],k:''};const c=CAT[g[1]][0];
-      return '<button class="pli" data-p="'+g[0]+'"><span class="pt">'+(p.img?'<img src="img/'+p.img+'.jpg" alt="" loading="lazy">':CAT[g[1]][1])+'<i style="background:'+c+'">'+no+'</i></span><span><b>'+p.n+'</b><small>'+(p.k||'').replace(/^[^·]*· /,'')+(p.h?' · <span class="h">'+p.h+'</span>':'')+'</small>'+(p.fr?'<span class="w fr">👭 '+p.fr+'</span>':'')+warn(g[2],g[5])+'</span><span class="go">›</span></button>'}).join('')+'</div>').join('');
+      return '<button class="pli" data-p="'+g[0]+'"><span class="pt">'+(p.img?'<img src="img/'+p.img+'.jpg" alt="" loading="lazy">':CAT[g[1]][1])+'<i style="background:'+c+'">'+no+'</i></span><span><b>'+p.n+'</b><small>'+(p.k||'').replace(/^[^·]*· /,'')+(p.h?' · <span class="h">'+p.h+'</span>':'')+'</small>'+(plan().has(g[0])?'<span class="w fr" style="background:#e6f4ea;color:#1e6b3a">📅 일정에 있음</span>':'')+(p.fr?'<span class="w fr">👭 '+p.fr+'</span>':'')+warn(g[2],g[5])+'</span><span class="go">›</span></button>'}).join('')+'</div>').join('');
     annotate(list);drawMap(id)}
   function drawMap(id){const B=BOX[id];if(!B.map||typeof L==='undefined')return;const it=items(id);
     if(B.layer)B.layer.remove();B.layer=L.layerGroup().addTo(B.map);const pts=[];
