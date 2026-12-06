@@ -1489,6 +1489,7 @@ const Q=s=>document.querySelector(s),QA=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const won=n=>'₩'+Math.round(n).toLocaleString('ko-KR');
 const yen=n=>'¥'+Math.round(n).toLocaleString('ko-KR');
+const CASH0=24000; // 12/6 저녁 현금
 const rate=()=>8.3851; // 11/29 환전 환율 100엔=838.51원
 const CAT={fly:['✈️','항공','#2c3a63'],stay:['🏨','숙소','#c8553d'],move:['🚆','교통','#2f7d55'],food:['🍜','식비','#e09a2b'],cafe:['☕','카페·간식','#c98b5a'],shop:['🛍️','쇼핑','#8a5cc2'],see:['⛩️','입장·체험','#3a8fb7'],etc:['🧾','기타','#9aa1ad']};
 const PAY=['카드','현금','트래블카드','교통카드','포인트'];
@@ -1501,7 +1502,8 @@ const SEED=[
  {id:'s-baien',date:'2026-11-29',title:'유후인 바이엔 가든 리조트 12/8 1박 (조·석식)',place:'우리 WON트래블',cat:'stay',amount:545531,cur:'KRW',krw:389149,pay:'카드+포인트',acct:'나',memo:'본관 JAPANESE WESTERN, TWIN BEDS, 3 FUTON BEDS · 연말 20% + 2만원 쿠폰 · 카드 ₩168,514 + 꿀머니 ₩220,635 · 입욕세 약 ¥500 현지 결제'},
  {id:'s-bus',date:'2026-11-29',title:'고속버스 유후인호 하카타 → 유후인 (2인)',place:'highwaybus.com',cat:'move',amount:6500,cur:'JPY',krw:54503,pay:'카드',acct:'나',memo:'12/8 11:18 하카타 버스터미널 출발 · 48212편 · 좌석 05C·10D · 1인 ¥3,250 · 원화는 환전 환율 100엔=838.51원으로 계산'},
  {id:'s-niko',date:'2026-11-30',title:'니코니코투어 12/9 유후인 → 하카타 (2인)',place:'여기어때',cat:'see',amount:105800,cur:'KRW',krw:99800,pay:'카드',acct:'나',memo:'13:20 로손 유후인 카와카미점 합류 · 가마도지옥 · 다자이후 → 하카타역 · 토스페이(우리카드) · 할인·포인트 6,000원 · 마이리얼트립 투어는 업체 취소로 대체'},
- {id:'s-green1',date:'2026-11-29',title:'하카타 그린 호텔 1호관 12/9 1박',place:'우리 WON트래블',cat:'stay',amount:231956,cur:'KRW',krw:187164,pay:'카드',acct:'나',memo:'Superior Twin Non Smoking (Room Only) · 기본 5% + 해외 10% + 1만원 쿠폰 · 환불불가'}
+ {id:'s-green1',date:'2026-11-29',title:'하카타 그린 호텔 1호관 12/9 1박',place:'우리 WON트래블',cat:'stay',amount:231956,cur:'KRW',krw:187164,pay:'카드',acct:'나',memo:'Superior Twin Non Smoking (Room Only) · 기본 5% + 해외 10% + 1만원 쿠폰 · 환불불가'},
+ {id:'d1-kiwamiya',date:'2026-12-06',ts:'2026-12-06T18:30',title:'키와미야 함바그 · S·M 세트 + 달걀 반숙 2 + 아사히 생맥주',place:'하카타역 지하가',cat:'food',amount:4616,cur:'JPY',krw:38706,pay:'현금',acct:'나',memo:'S ¥1,188 + M ¥1,518 + 세트 2 ¥990 + 달걀 반숙 볶음 2 ¥330 + 생맥주 ¥590 (모두 세금 포함)'}
 ].map(x=>({...x,_seed:1}));
 let mine=[];try{mine=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){}
 let remote=null,filter='all',editId=null;
@@ -1518,7 +1520,7 @@ function top(){
   Q('#xsTop').innerHTML='<div class="sub">지금까지 쓴 돈 · '+A.length+'건</div><div class="big">'+won(tot)+'</div>'+
    '<div class="row2"><div><span class="sub">1인으로 치면</span><b>'+won(tot/2)+'</b></div><div><span class="sub">출발 전 예약</span><b>'+won(pre)+'</b></div><div><span class="sub">여행 중</span><b>'+won(tot-pre)+'</b></div></div>'+
    '<div class="xs-bar">'+ks.map(k=>'<i style="width:'+(by[k]/tot*100)+'%;background:'+CAT[k][2]+'"></i>').join('')+'</div>'+
-   '<p class="sub" style="margin:10px 0 0">💱 환전 ¥20,000 = ₩167,702 (11/29, 100엔 = 838.51원) · 지출엔 안 넣었어요. 엔으로 적는 지출은 이 환율로 원화를 계산해요.</p>'+'<div class="xs-leg">'+ks.map(k=>'<span><i style="background:'+CAT[k][2]+'"></i>'+CAT[k][1]+' '+Math.round(by[k]/tot*100)+'%</span>').join('')+'</div>';
+   (()=>{const used=A.filter(x=>x.pay==='현금'&&x.cur==='JPY'&&x.date>='2026-12-06').reduce((s,x)=>s+Number(x.amount),0);return '<div class="box" style="margin:12px 0 0;padding:10px 12px"><b>💴 현금 지갑</b> <span class="sub">12/6 저녁 기준 ¥24,000</span><div style="display:flex;justify-content:space-between;margin-top:4px"><span>현금으로 쓴 돈 <b>'+yen(used)+'</b></span><span>남은 현금 <b style="font-size:18px">'+yen(CASH0-used)+'</b></span></div></div>'})()+'<p class="sub" style="margin:10px 0 0">💱 엔으로 적는 지출은 환전 환율 100엔 = 838.51원으로 원화를 계산해요.</p>'+'<div class="xs-leg">'+ks.map(k=>'<span><i style="background:'+CAT[k][2]+'"></i>'+CAT[k][1]+' '+Math.round(by[k]/tot*100)+'%</span>').join('')+'</div>';
 }
 function row(x){
   const c=CAT[x.cat]||CAT.etc,sub=[x.place,x.pay,x.acct==='엄마'?'엄마 계정':x.acct==='나'?'내 계정':''].filter(Boolean).join(' · ');
