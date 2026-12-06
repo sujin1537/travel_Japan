@@ -751,6 +751,7 @@ footer a{color:var(--muted)}
     <div id="foodBox">
       <div class="seg"><button data-cat="meal" class="on">🍣 식사</button><button data-cat="snack">🍡 간식</button><button data-cat="coffee">☕ 커피</button></div>
       <div class="seg sm"><button data-rg="fuk" class="on">후쿠오카</button><button data-rg="hita">히타 (이번엔 안 가요)</button><button data-rg="yufu">유후인 (12/8~9)</button><button data-rg="dazai">다자이후 (12/9)</button><button data-rg="all">전체</button></div>
+      <div class="seg sm" data-arw><button data-ar="all" class="on">후쿠오카 전체</button><button data-ar="hakata">하카타역</button><button data-ar="nakasu">나카스·가와바타·캐널</button><button data-ar="tenjin">텐진·다이묘</button><button data-ar="yakuin">야쿠인·와타나베도리</button></div>
       <div class="map"></div>
       <div class="plw"></div>
     </div>
@@ -1433,17 +1434,25 @@ fetch('https://open.er-api.com/v6/latest/JPY').then(r=>r.json()).then(j=>{if(j&&
   function warn(r,off){if(!off)return '';const hit=RGN[r].days.filter(d=>off.includes(d));if(!hit.length)return '';
     if(hit.length===RGN[r].days.length)return '<span class="w x">우리 날짜엔 휴무</span>';
     return '<span class="w">'+hit.map(d=>DT[d]+'('+WD[d]+')').join('·')+' 휴무 · 그날은 피하기</span>'}
+  const ARC={hakata:[33.5897,130.4207],nakasu:[33.5925,130.4080],tenjin:[33.5905,130.3980],yakuin:[33.5835,130.4010]};
+  const ARO={hiraoacros:'tenjin',kagura:'tenjin',harmo:'tenjin'};
+  const ARN={hakata:['하카타역 주변','호텔(지쿠시 출구)에서 걸어서'],nakasu:['나카스 · 가와바타 · 캐널시티','하카타역에서 공항선 2정거장 또는 걸어서 15분'],tenjin:['텐진 · 다이묘 · 아카사카','공항선 텐진역 · 12/7 쇼핑 동선'],yakuin:['야쿠인 · 와타나베도리','나나쿠마선 · 12/7 저녁(이치이)'],other:['그 외 (오호리·롯폰마쓰 등)','']};
+  function area(g){if(ARO[g[0]])return ARO[g[0]];let b='other',bd=1.3;for(const k in ARC){const d=Math.hypot((g[3]-ARC[k][0])*111,(g[4]-ARC[k][1])*92.6);if(d<bd){bd=d;b=k}}return b}
   const BOX={};
   function build(id,cats){const root=Q('#'+id);if(!root)return;
-    const r0=root.querySelector('[data-rg].on');const st={cat:cats[0],r:r0?r0.dataset.rg:'all'};BOX[id]={root,st,cats,map:null,layer:null};
+    const r0=root.querySelector('[data-rg].on');const st={cat:cats[0],r:r0?r0.dataset.rg:'all',ar:'all'};BOX[id]={root,st,cats,map:null,layer:null};
     root.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{st.cat=b.dataset.cat;root.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('on',x===b));render(id)}));
     root.querySelectorAll('[data-rg]').forEach(b=>b.addEventListener('click',()=>{st.r=b.dataset.rg;root.querySelectorAll('[data-rg]').forEach(x=>x.classList.toggle('on',x===b));render(id)}));
+    root.querySelectorAll('[data-ar]').forEach(b=>b.addEventListener('click',()=>{st.ar=b.dataset.ar;root.querySelectorAll('[data-ar]').forEach(x=>x.classList.toggle('on',x===b));render(id)}));
     render(id)}
-  function items(id){const {st}=BOX[id];return G.filter(g=>g[1]===st.cat&&(st.r==='all'||g[2]===st.r)).sort((a,b)=>(P[b[0]]&&P[b[0]].fr?1:0)-(P[a[0]]&&P[a[0]].fr?1:0))}
+  function items(id){const {st}=BOX[id];return G.filter(g=>g[1]===st.cat&&(st.r==='all'||g[2]===st.r)&&(st.r!=='fuk'||st.ar==='all'||area(g)===st.ar)).sort((a,b)=>(P[b[0]]&&P[b[0]].fr?1:0)-(P[a[0]]&&P[a[0]].fr?1:0))}
   function render(id){const B=BOX[id],list=B.root.querySelector('.plw');const it=items(id);
-    const byR={};it.forEach((g,i)=>{(byR[g[2]]=byR[g[2]]||[]).push([g,i+1])});
+    const aw=B.root.querySelector('[data-arw]');if(aw)aw.hidden=B.st.r!=='fuk';
+    const sub=aw&&B.st.r==='fuk';const key=g=>sub?'fuk:'+area(g):g[2];
+    const byR={};it.forEach((g,i)=>{(byR[key(g)]=byR[key(g)]||[]).push([g,i+1])});
+    const KEYS=sub?Object.keys(ARN).map(a=>'fuk:'+a):Object.keys(RGN);const HD=k=>k.startsWith('fuk:')?ARN[k.slice(4)]:[RGN[k].n,RGN[k].when];
     if(!it.length){list.innerHTML='<p class="note" style="margin:14px 2px">이 동네에는 따로 골라둔 곳이 없어요.'+(B.st.cat==='snack'&&B.st.r==='fuk'?' 하카타 간식은 🛍️ 쇼핑 탭의 한큐 백화점 지하 식품관에 모여 있어요.':'')+'</p>';drawMap(id);return}
-    list.innerHTML=Object.keys(RGN).filter(r=>byR[r]).map(r=>'<div class="plg"><b>'+RGN[r].n+'</b><small>'+RGN[r].when+'</small></div><div class="pls">'+byR[r].map(([g,no])=>{const p=P[g[0]]||{n:g[0],k:''};const c=CAT[g[1]][0];
+    list.innerHTML=KEYS.filter(r=>byR[r]).map(r=>'<div class="plg"><b>'+HD(r)[0]+'</b><small>'+HD(r)[1]+'</small></div><div class="pls">'+byR[r].map(([g,no])=>{const p=P[g[0]]||{n:g[0],k:''};const c=CAT[g[1]][0];
       return '<button class="pli" data-p="'+g[0]+'"><span class="pt">'+(p.img?'<img src="img/'+p.img+'.jpg" alt="" loading="lazy">':CAT[g[1]][1])+'<i style="background:'+c+'">'+no+'</i></span><span><b>'+p.n+'</b><small>'+(p.k||'').replace(/^[^·]*· /,'')+(p.h?' · <span class="h">'+p.h+'</span>':'')+'</small>'+(p.fr?'<span class="w fr">👭 '+p.fr+'</span>':'')+warn(g[2],g[5])+'</span><span class="go">›</span></button>'}).join('')+'</div>').join('');
     annotate(list);drawMap(id)}
   function drawMap(id){const B=BOX[id];if(!B.map||typeof L==='undefined')return;const it=items(id);
