@@ -1493,7 +1493,7 @@ const yen=n=>'¥'+Math.round(n).toLocaleString('ko-KR');
 const CASH0=24000; // 12/6 저녁 현금
 const rate=()=>8.3851; // 11/29 환전 환율 100엔=838.51원
 const CAT={fly:['✈️','항공','#2c3a63'],stay:['🏨','숙소','#c8553d'],move:['🚆','교통','#2f7d55'],food:['🍜','식비','#e09a2b'],cafe:['☕','카페·간식','#c98b5a'],shop:['🛍️','쇼핑','#8a5cc2'],see:['⛩️','입장·체험','#3a8fb7'],etc:['🧾','기타','#9aa1ad']};
-const PAY=['카드','현금','트래블카드','교통카드','포인트'];
+const PAY=['네이버페이 QR','머니카드','카드','현금','트래블카드','교통카드','포인트'];
 const ACCT=['나','엄마'];
 const DAYS={'2026-12-06':'1일차 · 하카타 도착','2026-12-07':'2일차 · 후쿠오카 시내','2026-12-08':'3일차 · 유후인','2026-12-09':'4일차 · 유후인·투어·하카타','2026-12-10':'5일차 · 귀국'};
 const SEED=[
@@ -1504,7 +1504,9 @@ const SEED=[
  {id:'s-bus',date:'2026-11-29',title:'고속버스 유후인호 하카타 → 유후인 (2인)',place:'highwaybus.com',cat:'move',amount:6500,cur:'JPY',krw:54503,pay:'카드',acct:'나',memo:'12/8 11:18 하카타 버스터미널 출발 · 48212편 · 좌석 05C·10D · 1인 ¥3,250 · 원화는 환전 환율 100엔=838.51원으로 계산'},
  {id:'s-niko',date:'2026-11-30',title:'니코니코투어 12/9 유후인 → 하카타 (2인)',place:'여기어때',cat:'see',amount:105800,cur:'KRW',krw:99800,pay:'카드',acct:'나',memo:'13:20 로손 유후인 카와카미점 합류 · 가마도지옥 · 다자이후 → 하카타역 · 토스페이(우리카드) · 할인·포인트 6,000원 · 마이리얼트립 투어는 업체 취소로 대체'},
  {id:'s-green1',date:'2026-11-29',title:'하카타 그린 호텔 1호관 12/9 1박',place:'우리 WON트래블',cat:'stay',amount:231956,cur:'KRW',krw:187164,pay:'카드',acct:'나',memo:'Superior Twin Non Smoking (Room Only) · 기본 5% + 해외 10% + 1만원 쿠폰 · 환불불가'},
- {id:'d1-kiwamiya',date:'2026-12-06',ts:'2026-12-06T18:30',title:'키와미야 함바그 · S·M 세트 + 달걀 반숙 2 + 아사히 생맥주',place:'하카타역 지하가',cat:'food',amount:4616,cur:'JPY',krw:38706,pay:'현금',acct:'나',memo:'S ¥1,188 + M ¥1,518 + 세트 2 ¥990 + 달걀 반숙 볶음 2 ¥330 + 생맥주 ¥590 (모두 세금 포함)'}
+ {id:'d1-kiwamiya',date:'2026-12-06',ts:'2026-12-06T19:32',title:'키와미야 함바그 · S·M 세트 + 달걀 반숙 2 + 생맥주',place:'하카타역 지하가',cat:'food',amount:4616,cur:'JPY',krw:38706,pay:'머니카드',acct:'나',memo:'S ¥1,080 + M ¥1,380 + 달걀 반숙 2 ¥300 + 세트 2 ¥900 + 생맥주 ¥537 (세전) + 소비세 ¥419 · 네이버페이 머니카드 페이백 10% 대상'},
+ {id:'d1-uniqlo',date:'2026-12-06',ts:'2026-12-06T21:08',title:'유니클로 · 저지 배럴 레그 팬츠 2 · 메리노 립 터틀넥 · 보아 후리스 콤비 재킷 · 웜 보아 스웨트 와이드 팬츠',place:'하카타역 유니클로',cat:'shop',amount:20980,cur:'JPY',krw:175919,pay:'네이버페이 QR',acct:'나',memo:'팬츠 ¥4,990×2 · 터틀넥 ¥3,990 · 후리스 재킷 ¥2,990 · 와이드 팬츠 ¥3,990 · 쇼핑백 ¥30 · Alipay+ · 면세 등록(소비세 ¥1,907, 공항에서 환급, 수수료 있음) · 12/10 짐 부치기 전에 옷 들고 세관'},
+ {id:'d1-famima',date:'2026-12-06',ts:'2026-12-06T21:50',title:'패밀리마트 · 메론 우유 · 딸기 우유 · 저지 우유 푸딩 2 · 자가리코 규슈 간장',place:'데이토스 아넥스점',cat:'cafe',amount:1251,cur:'JPY',krw:10490,pay:'네이버페이 QR',acct:'나',memo:'¥298 + ¥298 + ¥221×2 + ¥213 · Alipay+'}
 ].map(x=>({...x,_seed:1}));
 let mine=[];try{mine=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){}
 let remote=null,filter='all',editId=null;
@@ -1599,10 +1601,17 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const NAME={me:'나',mom:'엄마'},COL={me:'#3157d6',mom:'#b8357a'};
 const METH={qr:'네이버페이 QR',mc:'머니카드',wibee:'위비트래블',cash:'현금',etc:'다른 카드'};
 const KIND={eat:'먹고 끝',gen:'물건',phone:'전자기기',liq:'술',perf:'향수'};
-const LS='jp-pay-v1',DEF={rate:8.45,usdJpy:155,prior:{me:0,mom:0},ins:{me:false,mom:false}};
+const LS='jp-pay-v1',DEF={rate:8.3851,usdJpy:155,prior:{me:0,mom:0},ins:{me:true,mom:false}};
 let S={pays:[],set:JSON.parse(JSON.stringify(DEF))};
 try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){S.pays=v.pays||[];S.set={...S.set,...(v.set||{}),prior:{...DEF.prior,...(v.set?.prior||{})},ins:{...DEF.ins,...(v.set?.ins||{})}}}}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+// 사이트에 적어 둔 실제 결제(Claude 기록). 이 폰 기록과 합쳐서 보여요. 고치면 그 폰 기록으로 바뀌어요.
+const PSEED=[
+ {id:'s1-kiwamiya',who:'me',store:'키와미야 함바그',date:'2026-12-06',yen:4616,krw:0,method:'mc',kind:'eat',taxfree:false,plan:false,memo:'',at:1},
+ {id:'s1-uniqlo',who:'me',store:'유니클로 하카타역',date:'2026-12-06',yen:20980,krw:0,method:'qr',kind:'gen',taxfree:true,plan:false,memo:'Alipay+ · 옷 5점',at:2},
+ {id:'s1-famima',who:'me',store:'패밀리마트 데이토스',date:'2026-12-06',yen:1251,krw:0,method:'qr',kind:'eat',taxfree:false,plan:false,memo:'Alipay+',at:3}];
+S.del=S.del||[];
+PSEED.forEach(q=>{const k=S.pays.findIndex(x=>x.id===q.id);if(S.del.includes(q.id))return;if(k<0)S.pays.push({...q,seed:1});else if(S.pays[k].seed)S.pays[k]={...q,seed:1}});
 let who='me',editId=null,delArm=false;
 const krwOf=p=>p.krw>0?p.krw:p.yen*S.set.rate;
 const usdOf=p=>(p.taxfree?p.yen/1.1:p.yen)/S.set.usdJpy;
@@ -1658,7 +1667,7 @@ function edit(id){const p=S.pays.find(x=>x.id===id);if(!p)return;editId=id;delAr
 $('#pList').addEventListener('click',e=>{const r=e.target.closest('.prow');if(r)edit(r.dataset.id)});
 $('#pList').addEventListener('keydown',e=>{const r=e.target.closest('.prow');if(r&&e.key==='Enter')edit(r.dataset.id)});
 $('#pCancel').onclick=()=>{resetForm();pane('list')};
-$('#pDel').onclick=()=>{if(!delArm){delArm=true;$('#pDel').textContent='한 번 더 누르면 삭제';return}S.pays=S.pays.filter(p=>p.id!==editId);save();render();resetForm();$('#pSt').textContent='삭제했어요';pane('list')};
+$('#pDel').onclick=()=>{if(!delArm){delArm=true;$('#pDel').textContent='한 번 더 누르면 삭제';return}if(PSEED.some(q=>q.id===editId))S.del.push(editId);S.pays=S.pays.filter(p=>p.id!==editId);save();render();resetForm();$('#pSt').textContent='삭제했어요';pane('list')};
 $('#pForm').addEventListener('submit',e=>{e.preventDefault();
   const p={who,store:$('#pStore').value.trim(),date:$('#pDate').value||today(),yen:num($('#pYen').value),krw:num($('#pKrw').value),method:$('#pMethod').value,kind:$('#pKind').value,taxfree:$('#pTax').checked,plan:$('#pPlan').checked,memo:$('#pMemo').value.trim()};
   if(!p.store||!p.yen){$('#pSt').textContent='가게와 엔 금액을 넣어 주세요';return}
